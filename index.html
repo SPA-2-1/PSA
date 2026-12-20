@@ -4858,3 +4858,126 @@ body{padding-bottom:112px!important}
   #psaServiceCatalog .psa-service-card {height:156px!important;min-height:156px!important}
 }
 </style>
+
+
+<style id="psa-mobile-reference-final-fix">
+@media (max-width:600px) {
+  /* HERO: stable two-column composition; text and service list never collide */
+  .banner.hero-banner{
+    height:278px!important;min-height:278px!important;max-height:278px!important;
+    padding:16px 14px!important;overflow:hidden!important;
+    display:block!important;position:relative!important;
+  }
+  .banner.hero-banner .hero-kicker{
+    width:max-content!important;max-width:100%!important;
+    height:30px!important;min-height:30px!important;
+    margin:0 0 12px!important;padding:0 9px!important;
+    font-size:7.5px!important;letter-spacing:.015em!important;
+    white-space:nowrap!important;
+  }
+  .banner.hero-banner h1{
+    width:53%!important;margin:0 0 5px!important;
+    font-size:clamp(39px,10.5vw,46px)!important;line-height:.92!important;
+  }
+  .banner.hero-banner>p{
+    width:51%!important;max-width:51%!important;
+    margin:0!important;font-size:10px!important;line-height:1.34!important;
+    overflow-wrap:normal!important;
+  }
+  .banner.hero-banner .hero-pills{
+    position:absolute!important;left:auto!important;right:10px!important;
+    top:43%!important;bottom:auto!important;transform:none!important;
+    width:38%!important;max-width:38%!important;
+    display:flex!important;flex-direction:column!important;
+    gap:11px!important;margin:0!important;padding:0!important;
+  }
+  .banner.hero-banner .hero-pills>span{
+    display:flex!important;align-items:flex-start!important;
+    width:100%!important;min-width:0!important;
+    font-size:8px!important;line-height:1.22!important;
+    gap:4px!important;white-space:normal!important;
+    text-shadow:0 1px 3px rgba(0,0,0,.65)!important;
+  }
+  /* Remove duplicate decorative glyphs; each service gets only its own text glyph */
+  .banner.hero-banner .hero-pills>span:before{content:none!important;display:none!important}
+  .banner.hero-banner .hero-actions{
+    position:absolute!important;left:14px!important;right:auto!important;
+    top:auto!important;bottom:15px!important;
+    width:54%!important;max-width:54%!important;
+    display:grid!important;grid-template-columns:1fr 1fr!important;
+    gap:6px!important;margin:0!important;padding:0!important;
+  }
+  .banner.hero-banner .hero-actions .btn{
+    width:100%!important;height:36px!important;min-height:36px!important;
+    padding:4px 5px!important;font-size:8px!important;line-height:1.1!important;
+    white-space:normal!important;text-align:center!important;
+  }
+  .banner.hero-banner .hero-actions .ai-video-compact{display:none!important}
+
+  /* Catalogue filters: keep all five choices visible without clipping */
+  #psaServiceCatalog .psa-service-filters{
+    display:flex!important;flex-wrap:nowrap!important;gap:4px!important;
+    width:100%!important;overflow:visible!important;
+    margin:0 0 18px!important;padding:0!important;
+  }
+  #psaServiceCatalog .psa-service-filters button{
+    flex:1 1 0!important;min-width:0!important;width:auto!important;
+    height:35px!important;min-height:35px!important;
+    padding:0 4px!important;font-size:8.5px!important;
+    letter-spacing:-.02em!important;white-space:nowrap!important;
+  }
+
+  /* Cards: equal heights, restrained artwork and consistent gutters */
+  #psaServiceCatalog .psa-service-grid{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;align-items:stretch!important;
+  }
+  #psaServiceCatalog .psa-service-card{
+    height:150px!important;min-height:150px!important;
+    padding:12px 10px!important;border-radius:18px!important;
+  }
+  #psaServiceCatalog .psa-service-card>div{
+    width:78%!important;max-width:78%!important;
+  }
+  #psaServiceCatalog .psa-service-card h3{
+    font-size:11.5px!important;line-height:1.18!important;margin:0 0 6px!important;
+  }
+  #psaServiceCatalog .psa-service-card p{
+    font-size:9px!important;line-height:1.28!important;
+  }
+  #psaServiceCatalog .psa-service-card .psa-art{
+    right:7px!important;bottom:7px!important;
+    width:27%!important;height:32%!important;
+  }
+
+  /* Bottom navigation sits below content and uses neutral monochrome icons */
+  body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+  #shop.panel{padding-bottom:150px!important;margin-bottom:24px!important}
+  nav.bottom.pdm-icon-nav,.bottom.pdm-icon-nav{
+    left:12px!important;right:12px!important;
+    bottom:calc(8px + env(safe-area-inset-bottom))!important;
+    height:68px!important;min-height:68px!important;
+    padding:4px 5px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    border-radius:36px!important;
+  }
+  .bottom.pdm-icon-nav button{
+    height:58px!important;min-width:0!important;padding:3px 1px!important;
+    gap:3px!important;font-size:9px!important;
+  }
+  .bottom.pdm-icon-nav button img,.bottom.pdm-icon-nav button svg{
+    width:21px!important;height:21px!important;
+    max-width:21px!important;max-height:21px!important;
+    filter:grayscale(1) brightness(.15)!important;
+  }
+  .bottom.pdm-icon-nav button.active img,.bottom.pdm-icon-nav button.active svg{
+    filter:grayscale(1) brightness(0) invert(1)!important;
+  }
+}
+@media(max-width:380px){
+  .banner.hero-banner{height:286px!important;min-height:286px!important;max-height:286px!important}
+  .banner.hero-banner .hero-pills{right:8px!important;width:37%!important;max-width:37%!important;gap:10px!important}
+  .banner.hero-banner .hero-pills>span{font-size:7.5px!important}
+  .banner.hero-banner .hero-actions{width:55%!important;max-width:55%!important}
+  #psaServiceCatalog .psa-service-filters button{font-size:7.8px!important;padding:0 2px!important}
+}
+</style>
