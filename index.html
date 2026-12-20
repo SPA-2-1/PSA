@@ -1018,9 +1018,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  </div>
 </div>
 
-<header class="pdm-main-header">
- <button class="pdm-menu-trigger" type="button" aria-label="Mở menu" onclick="togglePdmDrawer(true)">☰</button>
- <div class="logo psa-brand"><span class="psa-monogram" aria-label="PSA"><b>P</b><b>S</b><b>A</b><i></i></span><span class="psa-wordmark">PSA</span></div>
+<header class="pdm-main-header psa-header-v2">
+ <button class="pdm-menu-trigger" type="button" aria-label="Mở menu" onclick="togglePdmDrawer(true)"><span class="psa-hamburger" aria-hidden="true"></span></button>
+ <div class="logo psa-brand psa-brand-centered" aria-label="PSA">
+  <span class="psa-monogram" aria-hidden="true"><b>P</b><b>S</b><b>A</b><i></i><em></em><small>✦</small></span>
+ </div>
+ <div class="psa-header-actions">
+  <button class="psa-header-icon" type="button" aria-label="Thông báo" onclick="openTab('notifications')">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i></i>
+  </button>
+  <button class="psa-header-icon" type="button" aria-label="Tài khoản" onclick="openTab('account')">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4 3.3-6 8-6s7.3 2 8 6"/></svg>
+  </button>
+ </div>
 </header>
 
 <div id="pdmDrawerBackdrop" class="pdm-drawer-backdrop" onclick="togglePdmDrawer(false)"></div>
@@ -3764,5 +3774,86 @@ nav.bottom.pdm-icon-nav button.active,.bottom.pdm-icon-nav button.active,.pdm-ic
   .hero-banner>p{max-width:75%!important}
   .hero-pills{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   #shop.panel{max-width:950px!important;margin:0 auto!important}
+}
+</style>
+
+<style id="psa-header-reference-v2">
+/* Header PSA theo ảnh tham chiếu số 2 */
+header.pdm-main-header.psa-header-v2{
+ position:sticky!important;top:0!important;z-index:1000!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:0!important;width:100%!important;height:94px!important;min-height:94px!important;
+ padding:10px 16px!important;background:linear-gradient(110deg,#fbfaff 0%,#f5f3fb 52%,#fff 100%)!important;
+ border:0!important;box-shadow:0 5px 20px rgba(20,12,35,.07)!important;
+}
+.psa-header-v2 .pdm-menu-trigger{
+ position:relative!important;display:grid!important;place-items:center!important;
+ width:58px!important;height:58px!important;min-width:58px!important;flex:0 0 58px!important;
+ padding:0!important;border:0!important;border-radius:50%!important;
+ color:#111!important;background:#fff!important;box-shadow:0 4px 15px rgba(20,12,35,.09)!important;
+}
+.psa-hamburger,.psa-hamburger:before,.psa-hamburger:after{
+ display:block!important;width:24px!important;height:3px!important;border-radius:3px!important;
+ background:#111!important;content:""!important;position:relative!important;
+}
+.psa-hamburger:before{position:absolute!important;top:-7px!important;left:0!important}
+.psa-hamburger:after{position:absolute!important;top:7px!important;left:0!important}
+.psa-header-v2 .psa-brand-centered{
+ position:absolute!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;margin:0!important;padding:0!important;
+ width:220px!important;height:78px!important;display:flex!important;
+ justify-content:center!important;align-items:center!important;gap:0!important;
+}
+.psa-header-v2 .psa-monogram{
+ position:relative!important;display:block!important;width:210px!important;height:76px!important;
+ flex:0 0 210px!important;transform:none!important;
+}
+.psa-header-v2 .psa-monogram b{
+ position:absolute!important;font-family:Georgia,'Times New Roman',serif!important;
+ font-weight:900!important;font-style:italic!important;color:#050505!important;
+ line-height:.9!important;letter-spacing:-.11em!important;
+ text-shadow:none!important;
+}
+.psa-header-v2 .psa-monogram b:nth-child(1){left:10px!important;top:17px!important;font-size:65px!important;z-index:2!important}
+.psa-header-v2 .psa-monogram b:nth-child(2){left:65px!important;top:16px!important;font-size:67px!important;z-index:3!important}
+.psa-header-v2 .psa-monogram b:nth-child(3){left:119px!important;top:17px!important;font-size:65px!important;z-index:2!important}
+.psa-header-v2 .psa-monogram i{
+ position:absolute!important;left:47px!important;top:16px!important;width:112px!important;height:52px!important;
+ border:0!important;border-top:7px solid #f13e59!important;border-bottom:7px solid #f13e59!important;
+ border-radius:50%!important;transform:rotate(-22deg)!important;z-index:4!important;
+ pointer-events:none!important;
+}
+.psa-header-v2 .psa-monogram em{
+ position:absolute!important;left:42px!important;top:12px!important;width:132px!important;height:54px!important;
+ border-top:0!important;border-bottom:0!important;z-index:1!important;
+}
+.psa-header-v2 .psa-monogram small{
+ position:absolute!important;left:85px!important;top:0!important;z-index:5!important;
+ color:#080808!important;font-size:21px!important;line-height:1!important;
+}
+.psa-header-actions{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ gap:14px!important;margin-left:auto!important;
+}
+.psa-header-v2 .psa-header-icon{
+ position:relative!important;display:grid!important;place-items:center!important;
+ width:58px!important;height:58px!important;min-width:58px!important;padding:0!important;
+ border:0!important;border-radius:50%!important;background:#fff!important;color:#090909!important;
+ box-shadow:0 4px 15px rgba(20,12,35,.09)!important;
+}
+.psa-header-icon svg{width:27px!important;height:27px!important;fill:none!important;
+ stroke:#080808!important;stroke-width:2.1!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.psa-header-icon i{position:absolute!important;right:7px!important;top:7px!important;
+ width:12px!important;height:12px!important;border-radius:50%!important;background:#bd43ec!important;
+ border:2px solid #fff!important}
+@media(max-width:390px){
+ header.pdm-main-header.psa-header-v2{height:82px!important;min-height:82px!important;padding:8px 12px!important}
+ .psa-header-v2 .pdm-menu-trigger,.psa-header-v2 .psa-header-icon{width:50px!important;height:50px!important;min-width:50px!important}
+ .psa-header-v2 .psa-brand-centered{width:175px!important;height:66px!important}
+ .psa-header-v2 .psa-monogram{transform:scale(.82)!important;transform-origin:center!important}
+ .psa-header-actions{gap:8px!important}
+}
+@media(min-width:700px){
+ header.pdm-main-header.psa-header-v2{padding-left:max(24px,calc((100vw - 1100px)/2))!important;padding-right:max(24px,calc((100vw - 1100px)/2))!important}
 }
 </style>
