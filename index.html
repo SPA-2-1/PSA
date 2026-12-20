@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PSA">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#171717">
 <title>PSA</title>
 <style>
 *{box-sizing:border-box}
@@ -3281,6 +3281,96 @@ nav.bottom.pdm-icon-nav,.bottom.pdm-icon-nav,.pdm-icon-nav{background:rgba(255,2
  }
 })();
 </script>
+
+
+<!-- SPA OBSIDIAN GOLD THEME v1 -->
+<style id="spa-obsidian-gold-theme">
+:root{
+ --spa-obsidian:#171717;--spa-charcoal:#242424;--spa-gold:#b89452;
+ --spa-gold-light:#d8bd83;--spa-silver:#f1f1ef;--spa-white:#fff;
+ --spa-ink:#242321;--spa-muted:#77756f;--spa-line:#dedbd3;
+ --spa-card:#fff;--spa-shadow:0 12px 30px rgba(25,22,16,.09);
+}
+html,body{background:var(--spa-silver)!important;color:var(--spa-ink)!important}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important}
+header,.header,.topbar,.app-header{
+ background:var(--spa-obsidian)!important;color:#f8f7f3!important;
+ border-bottom:1px solid rgba(184,148,82,.48)!important;box-shadow:0 5px 18px #00000018!important
+}
+.logo,.logo span,.brand,.brand-name{color:var(--spa-gold-light)!important}
+button,.btn,.button,.primary-btn,.submit-btn,.action-btn{
+ background:linear-gradient(145deg,#c5a66b,#98743b)!important;color:#171511!important;
+ border:1px solid #9e7c43!important;box-shadow:0 5px 12px rgba(72,54,23,.13)!important;
+ text-shadow:none!important
+}
+button:hover,.btn:hover,.button:hover{background:linear-gradient(145deg,#d6bd8a,#ad8950)!important;filter:none!important}
+.banner,.hero,.hero-banner,.welcome-banner{
+ background:linear-gradient(125deg,#171717 0%,#30302d 68%,#6d5733 100%)!important;
+ color:#f7f5ef!important;border:1px solid rgba(184,148,82,.55)!important;
+ box-shadow:var(--spa-shadow)!important
+}
+.banner h1,.banner h2,.hero h1,.hero h2{color:#e0c58f!important}
+.panel{background:transparent!important;color:var(--spa-ink)!important}
+.card,.product,.category-card,.account-tile,.support-card,.wallet-card,.stat-card,
+.modal-content,.drawer-card,.settings-card,.notification-card,.chatbox,.form-card{
+ background:var(--spa-white)!important;color:var(--spa-ink)!important;
+ border:1px solid var(--spa-line)!important;box-shadow:var(--spa-shadow)!important
+}
+.category,.tab,.filter-btn,.chip{
+ background:#fff!important;color:#34322d!important;border:1px solid #d5d0c5!important
+}
+.category.active,.tab.active,.filter-btn.active,.chip.active{
+ background:#262522!important;color:var(--spa-gold-light)!important;
+ border-color:var(--spa-gold)!important
+}
+input,select,textarea,.search input,.field input,.field select,.field textarea{
+ background:#fff!important;color:#242321!important;border:1px solid #d3cec2!important;
+ box-shadow:inset 0 1px 2px #00000008!important
+}
+input:focus,select:focus,textarea:focus{
+ outline:2px solid rgba(184,148,82,.25)!important;border-color:var(--spa-gold)!important
+}
+.thumb,.product-thumb,.game-thumb,.visual-card{
+ background:linear-gradient(145deg,#282724,#62543b)!important;color:#f5e9cf!important
+}
+.thumb.pink,.pink,.purple,.neon,.neon-card{
+ background:linear-gradient(145deg,#262522,#8c7042)!important;color:#f6edda!important
+}
+.bottom,.bottom-nav,.mobile-nav,.pdm-bottom-nav{
+ background:rgba(24,24,23,.97)!important;color:#f7f5ef!important;
+ border-top:1px solid rgba(184,148,82,.6)!important;box-shadow:0 -6px 22px #00000016!important
+}
+.bottom button,.bottom-nav button,.mobile-nav button,.pdm-bottom-nav button{
+ background:transparent!important;color:#d7d3ca!important;border:0!important;box-shadow:none!important
+}
+.bottom button.active,.bottom-nav button.active,.mobile-nav button.active,.pdm-bottom-nav button.active{
+ color:var(--spa-gold-light)!important
+}
+.pdm-side-drawer,.pdm-drawer,.drawer,.sidebar{
+ background:#20201e!important;color:#f3f0e8!important;border-color:#9f804a!important
+}
+.pdm-side-drawer button,.pdm-drawer button,.drawer button,.sidebar button{
+ color:#f1eee6!important
+}
+.pdm-drawer-auth{background:#282723!important;color:#f6f1e6!important;border:1px solid var(--spa-gold)!important}
+.pdm-drawer-social a,.pdm-drawer-social a small{color:#e0c58f!important;border-color:#76613d!important}
+a{color:#876a36}
+.badge,.status-badge,.tag{border-color:#c4a66e!important}
+hr,.divider{border-color:var(--spa-line)!important}
+*{text-shadow:none!important}
+#spa-topup .spa-topup-hero{background:linear-gradient(125deg,#171717,#34322c 68%,#705a35)!important;border-color:#b89452!important}
+#spa-topup .spa-topup-card{background:#fff!important;color:#242321!important;border-color:#dedbd3!important;box-shadow:var(--spa-shadow)!important}
+#spa-topup .spa-game{background:#f7f6f2!important;color:#282621!important;border-color:#d5cbb7!important}
+#spa-topup .spa-game[aria-pressed=true]{background:#292824!important;color:#e1c58b!important;border-color:#b89452!important;box-shadow:inset 0 0 0 1px #b89452!important}
+#spa-topup input,#spa-topup select{background:#fff!important;color:#242321!important;border-color:#d5d0c5!important}
+#spa-topup .spa-primary{background:linear-gradient(145deg,#c5a66b,#98743b)!important;color:#171511!important}
+#spa-topup .spa-note{background:#f5f0e5!important;border-color:#c6ad7b!important;color:#54452a!important}
+#spa-topup .spa-result{background:#f1f1ed!important;border-color:#a9a28e!important;color:#34332d!important}
+@media(prefers-reduced-motion:no-preference){
+ .card,.product,.account-tile,.support-card,.spa-game{transition:transform .2s ease,box-shadow .2s ease}
+ .card:hover,.product:hover,.account-tile:hover,.support-card:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(25,22,16,.13)!important}
+}
+</style>
 
 </body>
 </html>
