@@ -4261,4 +4261,146 @@ header.pdm-main-header.psa-header-v2{
   #psaServiceCatalog .psa-service-card p{font-size:14px!important}
 }
 
+
+/* PSA HERO — final proportional layout, following the supplied reference */
+.banner.hero-banner{
+  position:relative!important;isolation:isolate!important;display:block!important;
+  box-sizing:border-box!important;width:calc(100% - 32px)!important;
+  max-width:1180px!important;min-height:0!important;height:390px!important;
+  margin:18px auto 14px!important;padding:34px 34px!important;
+  overflow:hidden!important;border:1px solid #e5e1eb!important;
+  border-radius:30px!important;
+  background:linear-gradient(112deg,#fbfaff 0%,#f1eef9 44%,#d8d1e4 57%,#29262f 72%,#050506 100%)!important;
+  box-shadow:0 5px 16px rgba(20,12,35,.09)!important;
+}
+.banner.hero-banner:before{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  right:-13%!important;top:-34%!important;width:69%!important;height:150%!important;
+  border-radius:48% 0 0 48%!important;
+  background:linear-gradient(130deg,rgba(255,255,255,.95),rgba(194,184,211,.62) 35%,rgba(22,20,27,.96) 69%,#050506 100%)!important;
+  transform:rotate(14deg)!important;pointer-events:none!important;
+}
+.banner.hero-banner:after{
+  content:""!important;position:absolute!important;z-index:0!important;
+  right:-9%!important;bottom:12%!important;width:47%!important;height:39%!important;
+  border:2px solid #bd43ff!important;border-left-color:transparent!important;
+  border-radius:50%!important;transform:rotate(-19deg)!important;
+  box-shadow:0 0 9px rgba(190,63,255,.5),inset 0 0 14px rgba(170,55,255,.12)!important;
+  pointer-events:none!important;
+}
+.banner.hero-banner>*{position:relative!important;z-index:2!important}
+.banner.hero-banner .hero-kicker{
+  display:inline-flex!important;align-items:center!important;max-width:64%!important;
+  margin:0 0 24px!important;padding:9px 15px!important;
+  border:1px solid #ece8f1!important;border-radius:999px!important;
+  background:rgba(255,255,255,.94)!important;color:#111!important;
+  font-size:10px!important;line-height:1.2!important;letter-spacing:.09em!important;
+  white-space:normal!important;box-shadow:0 3px 10px rgba(0,0,0,.06)!important;
+}
+.banner.hero-banner .psa-kicker-dot{
+  flex:0 0 9px!important;width:9px!important;height:9px!important;
+  margin-right:9px!important;border-radius:50%!important;background:#bd38f4!important;
+}
+.banner.hero-banner h1{
+  width:58%!important;margin:0 0 8px!important;color:#050505!important;
+  font-size:clamp(58px,8vw,82px)!important;font-weight:950!important;
+  line-height:.98!important;letter-spacing:-.065em!important;
+}
+.banner.hero-banner>p{
+  width:58%!important;max-width:580px!important;margin:0!important;
+  color:#17151b!important;font-size:clamp(13px,1.6vw,18px)!important;
+  line-height:1.48!important;
+}
+.banner.hero-banner .hero-actions{
+  display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
+  gap:10px!important;width:59%!important;margin:22px 0 0!important;
+}
+.banner.hero-banner .hero-actions .btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:1 1 0!important;min-width:0!important;min-height:46px!important;
+  padding:10px 13px!important;border:1px solid transparent!important;
+  border-radius:999px!important;font-size:clamp(11px,1.25vw,14px)!important;
+  line-height:1.2!important;font-weight:750!important;white-space:nowrap!important;
+  box-shadow:0 3px 9px rgba(0,0,0,.08)!important;
+}
+.banner.hero-banner .hero-actions .hero-primary{
+  background:#050505!important;color:#fff!important;
+}
+.banner.hero-banner .hero-actions .hero-secondary{
+  background:#fff!important;color:#080808!important;border-color:#eee!important;
+}
+.banner.hero-banner .hero-actions .ai-video-compact{display:none!important}
+.banner.hero-banner .hero-pills{
+  position:absolute!important;z-index:3!important;right:3.2%!important;top:48%!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;gap:13px!important;width:34%!important;
+  margin:0!important;padding:0!important;transform:translateY(-5%)!important;
+}
+.banner.hero-banner .hero-pills>span{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  width:100%!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#fff!important;
+  font-size:clamp(10px,1.25vw,14px)!important;line-height:1.3!important;
+  font-weight:500!important;white-space:normal!important;box-shadow:none!important;
+}
+.banner.hero-banner .hero-pills>span:before{
+  flex:0 0 20px!important;width:20px!important;height:20px!important;
+  color:#fff!important;font-size:17px!important;text-align:center!important;
+}
+.banner.hero-banner .hero-pills>span:nth-child(1):before{content:"♢"!important}
+.banner.hero-banner .hero-pills>span:nth-child(2):before{content:"▦"!important}
+.banner.hero-banner .hero-pills>span:nth-child(3):before{content:"▱"!important}
+.banner.hero-banner .hero-pills>span:nth-child(4):before{content:"</>"!important;font-size:13px!important}
+@media(max-width:600px){
+  .banner.hero-banner{
+    width:calc(100% - 24px)!important;height:300px!important;min-height:300px!important;
+    margin:12px auto 12px!important;padding:20px 17px!important;border-radius:27px!important;
+  }
+  .banner.hero-banner:before{
+    right:-23%!important;top:-22%!important;width:77%!important;height:145%!important;
+  }
+  .banner.hero-banner:after{
+    right:-15%!important;bottom:13%!important;width:49%!important;height:35%!important;
+  }
+  .banner.hero-banner .hero-kicker{
+    max-width:70%!important;margin-bottom:19px!important;padding:8px 10px!important;
+    font-size:8px!important;letter-spacing:.045em!important;
+  }
+  .banner.hero-banner .psa-kicker-dot{flex-basis:7px!important;width:7px!important;height:7px!important;margin-right:7px!important}
+  .banner.hero-banner h1{
+    width:57%!important;margin-bottom:8px!important;font-size:clamp(52px,14vw,66px)!important;
+  }
+  .banner.hero-banner>p{
+    width:57%!important;max-width:none!important;font-size:12px!important;line-height:1.42!important;
+  }
+  .banner.hero-banner .hero-actions{
+    width:59%!important;gap:7px!important;margin-top:17px!important;
+  }
+  .banner.hero-banner .hero-actions .btn{
+    min-height:40px!important;padding:8px 8px!important;font-size:10px!important;
+  }
+  .banner.hero-banner .hero-pills{
+    right:3%!important;top:51%!important;width:36%!important;gap:12px!important;
+  }
+  .banner.hero-banner .hero-pills>span{
+    gap:5px!important;font-size:9px!important;line-height:1.25!important;
+  }
+  .banner.hero-banner .hero-pills>span:before{
+    flex-basis:16px!important;width:16px!important;height:16px!important;font-size:14px!important;
+  }
+}
+@media(max-width:380px){
+  .banner.hero-banner{height:310px!important;min-height:310px!important;padding:18px 14px!important}
+  .banner.hero-banner .hero-kicker{font-size:7px!important}
+  .banner.hero-banner h1{font-size:50px!important}
+  .banner.hero-banner>p{font-size:11px!important}
+  .banner.hero-banner .hero-actions{width:61%!important;gap:5px!important}
+  .banner.hero-banner .hero-actions .btn{font-size:9px!important;padding:7px 5px!important}
+  .banner.hero-banner .hero-pills{width:37%!important;gap:11px!important}
+  .banner.hero-banner .hero-pills>span{font-size:8px!important}
+}
+@media(min-width:900px){
+  .banner.hero-banner{height:420px!important;padding:42px 48px!important}
+}
+
 </style>
