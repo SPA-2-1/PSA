@@ -3156,3 +3156,32 @@ function renderFishing(){const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}
 .pdm-fish-pond.is-bite button{animation:pdmBiteShake .12s linear infinite;font-size:88px}
 @keyframes pdmRodIdle{50%{transform:translateY(-6px) rotate(-4deg)}}@keyframes pdmRodWait{50%{transform:translateY(-3px) rotate(3deg)}}@keyframes pdmBiteShake{0%{transform:rotate(-9deg) scale(1.02)}100%{transform:rotate(9deg) scale(1.08)}}@keyframes pdmWaterBite{to{filter:brightness(1.25)}}
 </style>
+
+
+<style id="pdm-premium-graphite-gold-theme">
+/* Premium graphite + ivory + muted champagne gold; non-neon, square geometry preserved */
+:root{color-scheme:dark;--pdm-bg:#111315;--pdm-surface:#1b1e21;--pdm-surface-2:#222629;--pdm-border:#3b4145;--pdm-text:#f2f0e9;--pdm-muted:#aaa79f;--pdm-accent:#c5a66b;--pdm-accent-dark:#a88950}
+html,body{background:var(--pdm-bg)!important;color:var(--pdm-text)!important}
+header,.bottom{background:#151719!important;color:var(--pdm-text)!important;border-color:var(--pdm-border)!important;box-shadow:0 3px 12px #0005!important}
+.logo,.logo span{color:var(--pdm-accent)!important}
+.banner{background:linear-gradient(120deg,#24282b,#171a1c)!important;color:var(--pdm-text)!important;border:1px solid #555047!important;box-shadow:none!important}
+.panel,.panel h2,.panel h3,.info,.playerinfo{color:var(--pdm-text)!important}
+.card,#products .product,.category,.search input,.field input,.field select,.field textarea,
+.chatbox,.message,.chatinput input{background:var(--pdm-surface)!important;color:var(--pdm-text)!important;border:1px solid var(--pdm-border)!important;box-shadow:none!important}
+.category.active{background:#3a3326!important;color:#e0c58e!important;border-color:var(--pdm-accent)!important;box-shadow:none!important}
+.btn,.buy,.chatinput button,.pdm-fp-btn{background:var(--pdm-accent)!important;color:#171717!important;border:1px solid var(--pdm-accent)!important;box-shadow:none!important}
+.bottom button{color:#aaa79f!important}
+.bottom button.active{color:var(--pdm-accent)!important}
+.price,.tag{color:var(--pdm-accent)!important}
+.old,.muted,.notice,.pdm-fp-muted{color:var(--pdm-muted)!important}
+.message.mine{background:#34312a!important;color:var(--pdm-text)!important}
+.avatar{background:#292d30!important;color:var(--pdm-text)!important;border:1px solid var(--pdm-border)!important}
+.tag{background:#302b22!important;border:1px solid #746344!important}
+.thumb,.thumb.pink,.thumb.gold{background:linear-gradient(135deg,#343a3e,#202426)!important;color:#e5d7b9!important;filter:none!important}
+input::placeholder,textarea::placeholder{color:#88877f!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pdm-accent)!important;outline-offset:2px}
+.pdm-fish-pond{background:radial-gradient(circle at 50% 38%,#536c70 0,#30494d 45%,#202e33 100%)!important;border-color:#7e9a96!important}
+.pdm-fish-pond.is-bite{box-shadow:inset 0 0 0 2px var(--pdm-accent)!important;animation:none!important}
+.pdm-heading-icon{filter:none!important}
+</style>
+
