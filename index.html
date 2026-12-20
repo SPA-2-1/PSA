@@ -5119,3 +5119,23 @@ body{padding-bottom:112px!important}
   .psa-header-v2 .psa-header-icon svg{width:13px!important;height:13px!important}
 }
 </style>
+
+<style id="psa-mobile-spacing-nudge-v8">
+@media(max-width:600px){
+  /* Nudge the compact top bar contents slightly upward without changing its size. */
+  header.pdm-main-header.psa-header-v2{transform:translateY(-2px)!important}
+  /* Bring the hero closer to the header and lift its inner content slightly. */
+  .banner.hero-banner{margin-top:8px!important}
+  .banner.hero-banner .hero-kicker,
+  .banner.hero-banner h1,
+  .banner.hero-banner>p{transform:translateY(-3px)!important}
+  .banner.hero-banner .hero-pills{top:41%!important}
+  .banner.hero-banner .hero-actions{bottom:19px!important}
+  /* Move the Featured Services heading upward by reducing the gap above it. */
+  #shop.panel>h2{margin-top:14px!important}
+  /* Lift the fixed bottom bar a few pixels, keeping it fixed and centered. */
+  nav.bottom.pdm-icon-nav,.bottom.pdm-icon-nav{
+    bottom:calc(12px + env(safe-area-inset-bottom))!important
+  }
+}
+</style>
