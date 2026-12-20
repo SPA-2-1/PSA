@@ -3857,3 +3857,125 @@ header.pdm-main-header.psa-header-v2{
  header.pdm-main-header.psa-header-v2{padding-left:max(24px,calc((100vw - 1100px)/2))!important;padding-right:max(24px,calc((100vw - 1100px)/2))!important}
 }
 </style>
+
+<style id="psa-hero-banner-reference-v3">
+/* Thay bố cục hero dạng thẻ nổi bằng banner PSA ngang theo ảnh tham chiếu thứ hai */
+.banner.hero-banner{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  box-sizing:border-box!important;width:calc(100% - 28px)!important;max-width:1120px!important;
+  min-height:390px!important;height:auto!important;margin:18px auto 12px!important;
+  padding:34px 30px 58px!important;border:1px solid rgba(255,255,255,.28)!important;
+  border-radius:34px!important;
+  background:linear-gradient(115deg,#fbfaff 0%,#f3effb 42%,#17151c 69%,#050506 100%)!important;
+  box-shadow:0 12px 30px rgba(20,12,35,.12)!important;
+}
+.banner.hero-banner:before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+  background:
+   radial-gradient(ellipse at 79% 48%,rgba(181,50,255,.18),transparent 36%),
+   linear-gradient(137deg,transparent 0 43%,rgba(255,255,255,.68) 44%,rgba(190,165,220,.25) 49%,transparent 57%),
+   linear-gradient(145deg,transparent 0 58%,rgba(0,0,0,.88) 59% 100%)!important;
+  pointer-events:none!important;
+}
+.banner.hero-banner:after{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  width:74%!important;height:42%!important;right:-10%!important;top:31%!important;
+  border-top:2px solid #d45cff!important;border-radius:50%!important;
+  transform:rotate(-19deg)!important;filter:drop-shadow(0 0 5px #c63dff) drop-shadow(0 0 12px #9b28ff)!important;
+  box-shadow:0 -20px 0 -18px rgba(255,255,255,.8),0 38px 0 -36px rgba(212,92,255,.8)!important;
+  pointer-events:none!important;
+}
+.banner.hero-banner>*{position:relative!important;z-index:1!important}
+.hero-kicker{
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  width:fit-content!important;max-width:100%!important;margin:0 0 26px!important;
+  padding:10px 15px!important;border:1px solid #eee9f4!important;border-radius:999px!important;
+  background:rgba(255,255,255,.92)!important;color:#111!important;
+  font-size:11px!important;font-weight:800!important;letter-spacing:.04em!important;
+  line-height:1.25!important;white-space:normal!important;
+}
+.psa-kicker-dot{display:inline-block!important;width:10px!important;height:10px!important;
+ border-radius:50%!important;background:#bb39ee!important;flex:0 0 10px!important}
+.hero-banner h1{
+  width:62%!important;margin:0 0 8px!important;color:#050505!important;
+  font-size:clamp(64px,10vw,104px)!important;line-height:.92!important;
+  letter-spacing:-.07em!important;font-weight:950!important;
+}
+.hero-banner>p{
+  width:62%!important;max-width:660px!important;margin:0 0 24px!important;
+  color:#111!important;font-size:clamp(15px,2vw,20px)!important;
+  line-height:1.48!important;overflow-wrap:break-word!important;
+}
+.hero-banner>p strong{font-weight:850!important}
+.hero-actions{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:12px!important;width:62%!important;max-width:660px!important;margin:0!important;
+}
+.hero-actions .btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;min-width:0!important;min-height:54px!important;
+  width:auto!important;flex:0 1 auto!important;padding:13px 20px!important;
+  border-radius:999px!important;font-size:clamp(13px,1.5vw,16px)!important;
+  line-height:1.2!important;white-space:normal!important;text-align:center!important;
+}
+.hero-actions .hero-primary{background:#050505!important;color:#fff!important;border:1px solid #050505!important}
+.hero-actions .hero-secondary{background:#fff!important;color:#080808!important;border:1px solid #eee!important}
+.hero-actions .ai-video-compact{display:none!important}
+.hero-pills{
+  position:absolute!important;right:24px!important;top:50%!important;bottom:auto!important;
+  transform:translateY(-35%)!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;gap:13px!important;
+  width:34%!important;max-width:390px!important;margin:0!important;padding:0!important;
+}
+.hero-pills>span{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:11px!important;min-width:0!important;min-height:0!important;
+  padding:4px 0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#fff!important;box-shadow:none!important;
+  font-size:clamp(11px,1.4vw,16px)!important;line-height:1.35!important;
+  font-weight:500!important;white-space:normal!important;
+}
+.hero-pills>span:before{
+  content:""!important;display:inline-block!important;flex:0 0 23px!important;
+  width:23px!important;height:23px!important;margin:0!important;
+  border:2px solid currentColor!important;border-radius:5px!important;
+  background:transparent!important;color:#fff!important;
+}
+.hero-pills>span:nth-child(1):before{content:"✓"!important;display:grid!important;place-items:center!important;font-size:15px!important}
+.hero-pills>span:nth-child(2):before{content:"▦"!important;display:grid!important;place-items:center!important;font-size:19px!important;border:0!important}
+.hero-pills>span:nth-child(3):before{content:"▱"!important;display:grid!important;place-items:center!important;font-size:22px!important;border:0!important}
+.hero-pills>span:nth-child(4):before{content:"</>"!important;display:grid!important;place-items:center!important;font-size:13px!important;border:0!important}
+.promo-strip{margin-top:10px!important}
+@media(max-width:600px){
+ .banner.hero-banner{
+  width:calc(100% - 24px)!important;min-height:355px!important;
+  margin:14px 12px 10px!important;padding:22px 18px 48px!important;
+  border-radius:28px!important;
+  background:linear-gradient(115deg,#fbfaff 0%,#f1edf8 43%,#16141b 68%,#050506 100%)!important;
+ }
+ .banner.hero-banner:after{width:75%!important;height:35%!important;right:-18%!important;top:37%!important}
+ .hero-kicker{font-size:9px!important;letter-spacing:.025em!important;padding:8px 10px!important;margin-bottom:22px!important}
+ .hero-banner h1{width:62%!important;font-size:clamp(55px,15vw,76px)!important;margin-bottom:8px!important}
+ .hero-banner>p{width:61%!important;font-size:clamp(12px,3.35vw,14px)!important;line-height:1.45!important;margin-bottom:18px!important}
+ .hero-actions{width:64%!important;gap:8px!important}
+ .hero-actions .btn{min-height:43px!important;padding:10px 12px!important;font-size:clamp(10px,2.9vw,12px)!important}
+ .hero-pills{right:13px!important;top:55%!important;transform:translateY(-15%)!important;
+  width:34%!important;gap:12px!important}
+ .hero-pills>span{gap:6px!important;font-size:clamp(9px,2.45vw,11px)!important;line-height:1.25!important}
+ .hero-pills>span:before{flex-basis:17px!important;width:17px!important;height:17px!important;font-size:12px!important}
+}
+@media(max-width:380px){
+ .banner.hero-banner{min-height:340px!important;padding:20px 15px 44px!important}
+ .hero-kicker{font-size:8px!important}
+ .hero-banner h1{font-size:54px!important}
+ .hero-banner>p{font-size:11px!important}
+ .hero-actions{width:65%!important;gap:6px!important}
+ .hero-actions .btn{padding:9px 8px!important;font-size:10px!important}
+ .hero-pills{right:10px!important;width:35%!important;gap:10px!important}
+ .hero-pills>span{font-size:8.5px!important}
+}
+@media(min-width:900px){
+ .banner.hero-banner{min-height:430px!important;padding:42px 48px 62px!important}
+ .hero-pills{right:48px!important;width:34%!important}
+}
+</style>
