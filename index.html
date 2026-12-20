@@ -5308,3 +5308,143 @@ body{padding-bottom:112px!important}
   #psaServiceCatalog .psa-service-filters button{padding-left:9px!important;padding-right:9px!important;font-size:9px!important}
 }
 </style>
+
+
+<style id="psa-secondary-panels-reference-v1">
+/* PSA reference system — secondary screens */
+:root{--psa-ink:#111014;--psa-muted:#77737e;--psa-line:#e6e2eb;--psa-purple:#a33be8;--psa-purple-2:#d64ab7;--psa-lilac:#f4effb;--psa-white:#fff}
+body{background:#fbfaff!important;color:var(--psa-ink)!important}
+.panel{color:var(--psa-ink)!important}
+.panel h2,.panel h3,.panel b,.panel strong{color:var(--psa-ink)}
+.panel .muted,.panel .notice{color:var(--psa-muted)!important}
+.panel>.muted{font-size:15px;line-height:1.55}
+.panel>h2{font-weight:850;letter-spacing:-.035em}
+.panel .card,.panel .support-card{
+ background:#fff!important;color:var(--psa-ink)!important;
+ border:1px solid #ded9e5!important;border-radius:24px!important;
+ box-shadow:0 5px 18px rgba(34,20,50,.055)!important;
+}
+.panel .card h3,.panel .card p,.panel .card label{color:var(--psa-ink)}
+.field label{display:block;color:#17141b!important;font-weight:750!important}
+.field input,.field select,.field textarea,
+#chattext{
+ background:#fff!important;color:#17141b!important;
+ border:1px solid #d5d0db!important;border-radius:18px!important;
+ box-shadow:none!important;min-height:52px;padding:13px 16px;
+}
+.field input::placeholder,.field textarea::placeholder,#chattext::placeholder{color:#99949f!important}
+.field input:focus,.field select:focus,.field textarea:focus,#chattext:focus{
+ outline:none!important;border-color:#b34be4!important;box-shadow:0 0 0 3px rgba(179,75,228,.12)!important
+}
+.field textarea{min-height:145px;resize:vertical}
+.panel .btn,.panel .wallet-action,.panel .field .btn{
+ background:#09090b!important;color:#fff!important;border:1px solid #09090b!important;
+ border-radius:17px!important;box-shadow:none!important;font-weight:800!important;
+}
+.panel .btn:active,.panel .wallet-action:active{transform:scale(.985)}
+/* World chat */
+#chat .chatbox{
+ min-height:360px!important;height:46vh!important;max-height:560px!important;
+ padding:16px!important;border:1.5px solid #c14be8!important;border-radius:24px!important;
+ background:radial-gradient(ellipse at 12% 0%,#41134f 0%,#21102f 42%,#160d24 100%)!important;
+ box-shadow:inset 0 0 22px rgba(189,67,231,.13),0 5px 18px rgba(50,18,70,.08)!important;
+}
+#chat .message{
+ max-width:82%!important;width:max-content!important;
+ padding:12px 15px!important;border-radius:18px!important;
+ background:linear-gradient(120deg,#7627a8,#c32b91)!important;
+ color:#fff!important;border:1px solid #e18ae8!important;
+ box-shadow:0 4px 14px rgba(188,54,199,.2)!important;line-height:1.45!important;
+}
+#chat .message b{color:#fff!important}
+#chat .chatinput{display:flex!important;gap:10px!important;align-items:center!important;margin-top:12px!important}
+#chat .chatinput input{flex:1!important;min-width:0!important;height:54px!important}
+#chat .chat-send-btn{
+ width:58px!important;height:54px!important;min-width:58px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ background:linear-gradient(135deg,#a72bd2,#d22a9c)!important;border:0!important;
+ border-radius:17px!important;box-shadow:0 5px 16px rgba(185,45,196,.24)!important;
+}
+#chat .chat-send-btn svg{width:28px!important;height:28px!important;fill:none!important;stroke:#170b20!important;stroke-width:2.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#chat .notice{font-size:13px!important;line-height:1.55!important;margin-top:14px!important}
+/* Find teammates */
+#find>.card{padding:22px!important}
+#find .field{display:flex!important;flex-direction:column!important;gap:10px!important}
+#find .field label:not(:first-child){margin-top:12px!important}
+#find .field .btn{align-self:flex-start!important;min-height:52px!important;padding:0 24px!important;margin-top:8px!important}
+#find #players{margin-top:24px!important}
+#find #players h3{display:flex;align-items:center;gap:10px;font-size:22px!important}
+/* Account dashboard: repair dark-on-dark unreadable tiles */
+#account .account-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+#account .account-tile{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ min-width:0!important;min-height:158px!important;padding:18px!important;text-align:left!important;
+ background:linear-gradient(145deg,#fff 0%,#fbf8ff 100%)!important;
+ color:#17131d!important;border:1px solid #e3dce9!important;border-radius:22px!important;
+ box-shadow:0 5px 16px rgba(40,20,55,.055)!important;
+}
+#account .account-tile b{display:block!important;margin:12px 0 6px!important;color:#17131d!important;font-size:15px!important;line-height:1.25!important}
+#account .account-tile small{display:block!important;color:#716b78!important;font-size:12px!important;line-height:1.45!important}
+#account .account-icon{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:42px!important;height:42px!important;border-radius:13px!important;
+ background:#f1e5fa!important;border:1px solid #ead8f7!important;
+}
+#account .account-icon img{width:27px!important;height:27px!important;object-fit:contain!important;filter:none!important}
+/* Customer support and notifications */
+#support .support-card{padding:22px!important}
+#support .support-card h3{font-size:24px!important;line-height:1.2!important;margin:0 0 10px!important}
+#support .support-card>p{font-size:14px!important;line-height:1.5!important}
+#support .support-card .field{display:flex!important;flex-direction:column!important;gap:10px!important}
+#support .support-card .field label:not(:first-child){margin-top:12px!important}
+#support .support-card .wallet-action{width:100%!important;min-height:54px!important;margin-top:16px!important}
+#support #mySupportTickets .card,#notifications #notificationList .card{
+ background:#fff!important;color:#17131d!important;border:1px solid #e3dce9!important;
+ border-radius:18px!important;box-shadow:0 4px 14px rgba(30,20,40,.045)!important;
+}
+#notifications>h2{margin-bottom:10px!important}
+#notifications>.btn{min-height:50px!important;padding:0 24px!important;margin-top:14px!important}
+/* Drawer: clean white PSA menu like the supplied reference */
+.pdm-side-drawer{
+ background:#fff!important;color:#111!important;border-right:1px solid #e3dce9!important;
+ box-shadow:15px 0 45px rgba(20,10,30,.18)!important;
+}
+.pdm-drawer-top{border-bottom:1px solid #d9c5e8!important}
+.pdm-drawer-close{background:#080808!important;color:#fff!important;border:0!important;border-radius:50%!important}
+.pdm-drawer-account{
+ background:#f5f3f6!important;color:#17131d!important;border:1px solid #ddd8e1!important;
+ border-radius:18px!important;
+}
+.pdm-drawer-account-copy small,.pdm-drawer-account-copy small b{color:#6d6872!important}
+.pdm-drawer-links button,.pdm-service-link{
+ color:#17131d!important;background:#fff!important;border:0!important;
+ border-bottom:1px solid #e5e2e8!important;border-radius:0!important;
+}
+.pdm-drawer-links button:hover,.pdm-drawer-links button:active,.pdm-service-link:hover{
+ color:#8d2bc1!important;background:#faf6ff!important;border-color:#e5d4f1!important;
+}
+.pdm-drawer-section-title{
+ color:#17131d!important;border-top:1px solid #6c4b7e!important;
+ padding-top:18px!important;letter-spacing:.18em!important;font-weight:900!important;
+}
+.pdm-drawer-social{border-top:1px solid #6c4b7e!important}
+.pdm-drawer-social-title{color:#625d66!important}
+.pdm-drawer-social a{color:#17131d!important;border-bottom:1px solid #e5e2e8!important}
+.pdm-drawer-social a small{color:#17131d!important}
+.pdm-drawer-auth{
+ background:#080808!important;color:#fff!important;border:1px solid #a23bd1!important;
+ border-radius:18px!important;
+}
+@media(max-width:600px){
+ #chat.panel,#find.panel,#account.panel,#support.panel,#notifications.panel{padding-left:14px!important;padding-right:14px!important}
+ #account .account-grid{gap:10px!important}
+ #account .account-tile{min-height:145px!important;padding:14px!important}
+ #account .account-tile b{font-size:13px!important}
+ #account .account-tile small{font-size:11px!important}
+ #support .support-card{padding:18px!important}
+ #support .support-card h3{font-size:21px!important}
+ #chat .chatbox{height:42vh!important;min-height:300px!important}
+ #find>.card{padding:18px!important}
+ .pdm-side-drawer{width:min(88vw,340px)!important;padding-left:15px!important;padding-right:15px!important}
+}
+</style>
