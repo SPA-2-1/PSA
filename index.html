@@ -2777,15 +2777,15 @@ async function updateAuthButtons(){
 }
 async function showPdmWelcome(){
   if(sessionStorage.getItem('pdm_welcome_seen'))return;sessionStorage.setItem('pdm_welcome_seen','1');
-  let title='Chào mừng đến với PSA!',message='Mua bán tài khoản game, kết nối đồng đội và nhận hỗ trợ từ đội ngũ PSA.';
-  try{const {data}=await window.sb.from('site_announcements').select('title,message').eq('is_active',true).order('created_at',{ascending:false}).limit(1);if(data?.[0]){title=data[0].title;message=data[0].message;}}catch(e){}
+  let title='Chào mừng đến với PSA!',message='PSA đồng hành cùng bạn với các giải pháp Tài chính, Booking, MMO và Thiết kế Website – giúp tiếp cận dịch vụ số, tối ưu công việc và mở rộng cơ hội thu nhập.';
+  try{const {data}=await window.sb.from('site_announcements').select('title,message').eq('is_active',true).order('created_at',{ascending:false}).limit(1);if(data?.[0]){title=data[0].title;const remoteMessage=String(data[0].message||'').trim();if(remoteMessage&&!/mua bán tài khoản game|kết nối đồng đội|đội ngũ PSA/i.test(remoteMessage))message=remoteMessage;}}catch(e){}
   const box=document.createElement('div');box.id='welcomeModal';box.style.cssText='position:fixed;inset:0;background:#000c;z-index:100020;display:grid;place-items:center;padding:20px';box.innerHTML=`<style>
 #welcomeModal{background:rgba(0,0,0,.62)!important;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 #welcomeModal .psa-welcome-card{position:relative;width:min(100%,420px);box-sizing:border-box;background:#fff!important;color:#111!important;border:1px solid #171717!important;padding:38px 30px 30px!important;border-radius:18px!important;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.28)!important;animation:psaWelcomeIn .28s ease-out}
 #welcomeModal .psa-welcome-kicker{font:700 11px/1.4 system-ui,sans-serif;letter-spacing:3px;color:#666!important;margin:0 0 17px!important}
 #welcomeModal .psa-welcome-card h2{font:800 clamp(25px,6vw,32px)/1.2 system-ui,sans-serif!important;letter-spacing:-.8px;color:#111!important;margin:0 0 18px!important}
 #welcomeModal .psa-welcome-rule{height:1px;width:54px;background:#111;margin:0 auto 20px}
-#welcomeModal .psa-welcome-card p{font:400 16px/1.7 system-ui,sans-serif!important;color:#444!important;margin:0 0 27px!important}
+#welcomeModal .psa-welcome-card p{width:100%;max-width:100%;box-sizing:border-box;text-align:center;overflow-wrap:break-word;font:400 15.5px/1.65 system-ui,sans-serif!important;color:#444!important;margin:0 auto 27px!important}
 #welcomeModal .psa-welcome-start{display:flex!important;align-items:center;justify-content:center;gap:12px;width:100%;min-height:56px;padding:15px 20px!important;background:#111!important;color:#fff!important;border:1px solid #111!important;border-radius:10px!important;font:700 16px/1.2 system-ui,sans-serif!important;letter-spacing:.2px;cursor:pointer;transition:transform .2s,background .2s}
 #welcomeModal .psa-welcome-start:active{transform:scale(.98)}
 #welcomeModal .psa-welcome-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid #ddd!important;border-radius:50%!important;background:#fff!important;color:#333!important;font-size:20px!important;line-height:1!important;cursor:pointer}
