@@ -3046,7 +3046,8 @@ async function initPdmExtras(){
     Object.entries(map).forEach(([id,v])=>{const el=document.getElementById(id);if(el&&v!=null)el.value=v;});renderMyProfile();
   }
   await loadProducts();await updateAuthButtons();subscribeWorldChat();
-  showPdmWelcome();
+  // Đã tắt popup chào mừng phủ lên website khi tải trang theo yêu cầu.
+  document.getElementById('welcomeModal')?.remove();
   window.sb.auth.onAuthStateChange(()=>{updateAuthButtons();});
 }
 // PHATS AI VIDEO — giao diện gọi RPC bảo mật, không tự trừ số dư ở trình duyệt.
