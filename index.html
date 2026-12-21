@@ -6109,3 +6109,29 @@ body{background:#fbfaff!important;color:var(--psa-ink)!important}
  .pdm-side-drawer{width:min(88vw,340px)!important;padding-left:15px!important;padding-right:15px!important}
 }
 </style>
+
+<style id="psa-finance-card-render-fix">
+/* Must be last: override the many legacy card backgrounds above. */
+#psaServiceCatalog .psa-service-card[data-service="finance"]{
+  background:#101115 url("./assets/psa-finance-card.svg") center center / cover no-repeat!important;
+  border:1px solid #c6a45b!important;border-radius:24px!important;
+  overflow:hidden!important;position:relative!important;
+  color:transparent!important;
+}
+#psaServiceCatalog .psa-service-card[data-service="finance"]>div{
+  position:absolute!important;inset:0!important;z-index:5!important;
+  width:100%!important;max-width:100%!important;height:100%!important;
+  display:block!important;background:transparent!important;
+}
+#psaServiceCatalog .psa-service-card[data-service="finance"]>div h3,
+#psaServiceCatalog .psa-service-card[data-service="finance"]>div p,
+#psaServiceCatalog .psa-service-card[data-service="finance"]>div a{
+  display:none!important;visibility:hidden!important;
+}
+#psaServiceCatalog .psa-service-card[data-service="finance"]>.psa-art,
+#psaServiceCatalog .psa-service-card[data-service="finance"]::before,
+#psaServiceCatalog .psa-service-card[data-service="finance"]::after{
+  display:none!important;content:none!important;
+}
+</style>
+
