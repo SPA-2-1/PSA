@@ -2944,30 +2944,69 @@ async function updateAuthButtons(){
   if(session){await refreshAdminVisibility();}
 }
 async function showPdmWelcome(){
-  if(sessionStorage.getItem('pdm_welcome_seen'))return;sessionStorage.setItem('pdm_welcome_seen','1');
+  if(sessionStorage.getItem('pdm_welcome_seen'))return;
+  sessionStorage.setItem('pdm_welcome_seen','1');
   let title='Chào mừng đến với PSA!',message='PSA đồng hành cùng bạn với các giải pháp Tài chính, Booking, MMO và Thiết kế Website – giúp tiếp cận dịch vụ số, tối ưu công việc và mở rộng cơ hội thu nhập.';
-  try{const {data}=await window.sb.from('site_announcements').select('title,message').eq('is_active',true).order('created_at',{ascending:false}).limit(1);if(data?.[0]){title=data[0].title;const remoteMessage=String(data[0].message||'').trim();if(remoteMessage&&!/mua bán tài khoản game|kết nối đồng đội|đội ngũ PSA/i.test(remoteMessage))message=remoteMessage;}}catch(e){}
-  const box=document.createElement('div');box.id='welcomeModal';box.style.cssText='position:fixed;inset:0;background:#000c;z-index:100020;display:grid;place-items:center;padding:20px';box.innerHTML=`<style>
-#welcomeModal{background:rgba(0,0,0,.62)!important;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
-#welcomeModal .psa-welcome-card{position:relative;width:min(100%,420px);box-sizing:border-box;background:#fff!important;color:#111!important;border:1px solid #171717!important;padding:38px 30px 30px!important;border-radius:18px!important;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.28)!important;animation:psaWelcomeIn .28s ease-out}
-#welcomeModal .psa-welcome-kicker{font:700 11px/1.4 system-ui,sans-serif;letter-spacing:3px;color:#666!important;margin:0 0 17px!important}
-#welcomeModal .psa-welcome-card h2{font:800 clamp(25px,6vw,32px)/1.2 system-ui,sans-serif!important;letter-spacing:-.8px;color:#111!important;margin:0 0 18px!important}
-#welcomeModal .psa-welcome-rule{height:1px;width:54px;background:#111;margin:0 auto 20px}
-#welcomeModal .psa-welcome-card p{width:100%;max-width:100%;box-sizing:border-box;text-align:center;overflow-wrap:break-word;font:400 15.5px/1.65 system-ui,sans-serif!important;color:#444!important;margin:0 auto 27px!important}
-#welcomeModal .psa-welcome-start{display:flex!important;align-items:center;justify-content:center;gap:12px;width:100%;min-height:56px;padding:15px 20px!important;background:#111!important;color:#fff!important;border:1px solid #111!important;border-radius:10px!important;font:700 16px/1.2 system-ui,sans-serif!important;letter-spacing:.2px;cursor:pointer;transition:transform .2s,background .2s}
-#welcomeModal .psa-welcome-start:active{transform:scale(.98)}
-#welcomeModal .psa-welcome-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid #ddd!important;border-radius:50%!important;background:#fff!important;color:#333!important;font-size:20px!important;line-height:1!important;cursor:pointer}
+  try{
+    const {data}=await window.sb.from('site_announcements').select('title,message').eq('is_active',true).order('created_at',{ascending:false}).limit(1);
+    if(data?.[0]){
+      title=data[0].title||title;
+      const remoteMessage=String(data[0].message||'').trim();
+      if(remoteMessage&&!/mua bán tài khoản game|kết nối đồng đội|đội ngũ PSA/i.test(remoteMessage))message=remoteMessage;
+    }
+  }catch(e){}
+  const box=document.createElement('div');
+  box.id='welcomeModal';
+  box.innerHTML=`<style>
+#welcomeModal{position:fixed;inset:0;z-index:100020;display:grid;place-items:center;padding:16px;background:rgba(8,8,9,.78)!important;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-sizing:border-box}
+#welcomeModal .psa-welcome-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,430px);max-height:min(92dvh,780px);overflow-y:auto;box-sizing:border-box;padding:0 25px 26px!important;border:1px solid #c6a45b!important;border-radius:28px!important;text-align:center;color:#151412!important;background:linear-gradient(145deg,#fff 0%,#f3f1eb 48%,#e6e2d8 100%)!important;box-shadow:0 25px 80px #0009,inset 0 1px #fff!important;animation:psaWelcomeIn .3s ease-out}
+#welcomeModal .psa-welcome-card:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 23%,#fff 0%,#fff0 56%),linear-gradient(130deg,transparent 54%,#c6a45b13 55%,transparent 72%)}
+#welcomeModal .psa-welcome-art{position:relative;margin:0 -25px 8px;height:240px;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#fff 0%,#e7e4dc 56%,#d0cbc0 100%)}
+#welcomeModal .psa-welcome-art:before{content:"";position:absolute;left:-12%;right:-12%;bottom:-66px;height:125px;border-top:3px solid #c6a45b;border-radius:50%;transform:rotate(-7deg);box-shadow:0 -7px 0 #171717,0 -11px 0 #c6a45b}
+#welcomeModal .psa-welcome-art:after{content:"";position:absolute;left:-8%;right:-8%;bottom:-94px;height:145px;background:linear-gradient(165deg,#111 0 36%,#c6a45b 37% 40%,#292725 42% 100%);clip-path:polygon(0 30%,28% 58%,55% 34%,76% 62%,100% 22%,100% 100%,0 100%)}
+#welcomeModal .psa-welcome-kicker{position:relative;z-index:2;padding-top:28px;font:800 11px/1.4 system-ui,sans-serif;letter-spacing:4px;color:#191817!important}
+#welcomeModal .psa-welcome-laurel{position:absolute;top:20px;color:#a9843e;font:28px Georgia,serif}
+#welcomeModal .psa-welcome-laurel.left{left:12%}.psa-welcome-laurel.right{right:12%}
+#welcomeModal .psa-welcome-logo{position:absolute;left:50%;top:83px;transform:translateX(-50%);width:86%;height:128px;display:grid;place-items:center}
+#welcomeModal .psa-welcome-logo svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 4px #0004)}
+#welcomeModal .psa-welcome-title{font:italic 900 clamp(38px,11vw,58px)/1 Georgia,serif;letter-spacing:-3px;fill:#171513;stroke:#c6a45b;stroke-width:1.5px;paint-order:stroke fill}
+#welcomeModal .psa-welcome-heading{font:italic 850 clamp(24px,6.5vw,31px)/1.18 system-ui,sans-serif;letter-spacing:-1px;color:#111!important;margin:8px 0 14px!important}
+#welcomeModal .psa-welcome-heading span{background:linear-gradient(180deg,#f4dfaa,#b58a3c 65%,#76531d);-webkit-background-clip:text;background-clip:text;color:transparent}
+#welcomeModal .psa-welcome-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 17px;width:76%}
+#welcomeModal .psa-welcome-rule:before,#welcomeModal .psa-welcome-rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#a78037)}
+#welcomeModal .psa-welcome-rule:after{background:linear-gradient(90deg,#a78037,transparent)}
+#welcomeModal .psa-welcome-rule i{width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,#f5dfa2,#9c702b);border:1px solid #fff;box-shadow:0 1px 4px #0004}
+#welcomeModal .psa-welcome-card p{max-width:350px;margin:0 auto 22px!important;font:400 14.5px/1.55 system-ui,sans-serif!important;color:#292825!important;text-align:center;overflow-wrap:break-word}
+#welcomeModal .psa-welcome-start{position:relative;display:flex!important;align-items:center;justify-content:center;gap:14px;width:100%;min-height:62px;padding:13px 20px!important;border:2px solid #d8b76e!important;border-radius:999px!important;background:linear-gradient(180deg,#2a2927,#090909 58%,#1d1c1a)!important;color:#fff!important;font:800 17px/1.2 system-ui,sans-serif!important;box-shadow:0 5px 0 #8d682d,0 10px 20px #0003,inset 0 1px #fff6!important;cursor:pointer}
+#welcomeModal .psa-welcome-rocket{font-size:23px;filter:drop-shadow(0 2px 2px #000)}
+#welcomeModal .psa-welcome-arrow{color:#e8c779;font-size:27px;margin-left:auto}
+#welcomeModal .psa-welcome-close{position:absolute;z-index:5;top:14px;right:14px;width:38px;height:38px;border:1px solid #b18b48!important;border-radius:50%!important;background:linear-gradient(145deg,#fff,#e4dfd2)!important;color:#171717!important;font-size:25px!important;line-height:1!important;box-shadow:0 2px 6px #0003!important;cursor:pointer}
 @keyframes psaWelcomeIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:480px){#welcomeModal{padding:18px!important}#welcomeModal .psa-welcome-card{padding:36px 22px 24px!important}}
+@media(max-width:480px){#welcomeModal{padding:12px!important}#welcomeModal .psa-welcome-card{border-radius:23px!important;padding:0 19px 22px!important}#welcomeModal .psa-welcome-art{margin:0 -19px 7px;height:215px}#welcomeModal .psa-welcome-logo{top:74px;height:116px}#welcomeModal .psa-welcome-kicker{padding-top:24px}#welcomeModal .psa-welcome-card p{font-size:13.5px!important;margin-bottom:18px!important}#welcomeModal .psa-welcome-start{min-height:57px;font-size:15px!important}}
 </style>
 <div class="psa-welcome-card">
-<button class="psa-welcome-close" aria-label="Đóng" onclick="document.getElementById('welcomeModal').remove()">×</button>
-<div class="psa-welcome-kicker">CHÀO MỪNG • PSA</div>
-<h2>${pdmText(title)}</h2>
-<div class="psa-welcome-rule"></div>
+<button class="psa-welcome-close" aria-label="Đóng" onclick="document.getElementById('welcomeModal')?.remove()">×</button>
+<div class="psa-welcome-art">
+ <div class="psa-welcome-kicker">CHÀO MỪNG • PSA</div>
+ <span class="psa-welcome-laurel left">❧</span><span class="psa-welcome-laurel right">❧</span>
+ <div class="psa-welcome-logo" aria-label="PSA">
+  <svg viewBox="0 0 360 150" role="img" aria-hidden="true">
+   <defs><linearGradient id="psaWelcomeGold" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#fff0b5"/><stop offset=".35" stop-color="#d6ad58"/><stop offset=".65" stop-color="#8b6427"/><stop offset="1" stop-color="#f5d98f"/></linearGradient></defs>
+   <ellipse cx="180" cy="119" rx="142" ry="17" fill="#171717"/>
+   <ellipse cx="180" cy="112" rx="142" ry="16" fill="url(#psaWelcomeGold)" stroke="#76551f" stroke-width="2"/>
+   <ellipse cx="180" cy="108" rx="128" ry="10" fill="#181817"/>
+   <path d="M42 95 Q180 8 315 78" fill="none" stroke="url(#psaWelcomeGold)" stroke-width="7" stroke-linecap="round"/>
+   <text x="180" y="91" text-anchor="middle" class="psa-welcome-title">PSA</text>
+   <g fill="url(#psaWelcomeGold)" opacity=".9"><path d="M18 103V63h13v40zm18 0V45h13v58zm18 0V72h13v31zm246 0V61h13v42zm18 0V36h13v67zm18 0V53h13v50z"/></g>
+  </svg>
+ </div>
+</div>
+<h2 class="psa-welcome-heading">${pdmText(title).replace(/PSA!?/g,'<span>PSA!</span>')}</h2>
+<div class="psa-welcome-rule"><i></i></div>
 <p>${pdmText(message)}</p>
-<button class="psa-welcome-start" onclick="document.getElementById('welcomeModal').remove()">Bắt đầu khám phá <span aria-hidden="true">→</span></button>
-</div>`;document.body.appendChild(box);
+<button class="psa-welcome-start" onclick="document.getElementById('welcomeModal')?.remove()"><span class="psa-welcome-rocket">🚀</span><span>Bắt đầu khám phá</span><span class="psa-welcome-arrow">❯</span></button>
+</div>`;
+  document.body.appendChild(box);
 }
 async function initPdmExtras(){
   // Tải hồ sơ cache trước, sau đó đồng bộ hồ sơ mới nhất từ Supabase.
