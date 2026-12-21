@@ -3849,6 +3849,26 @@ nav.bottom.pdm-icon-nav button.active span,nav.bottom.pdm-icon-nav button.active
 #spa-topup .spa-primary{background:linear-gradient(145deg,#d8bd83,#a17c42)!important;color:#171717!important}
 </style>
 
+
+<style id="psa-disable-welcome-overlay">
+/* Hard stop: the legacy welcome splash must never cover the live storefront. */
+#welcomeModal{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+</style>
+<script id="psa-remove-legacy-welcome-overlay">
+(function(){
+  function removeLegacyWelcome(){
+    var modal=document.getElementById('welcomeModal');
+    if(modal) modal.remove();
+  }
+  removeLegacyWelcome();
+  if(document.body){
+    new MutationObserver(removeLegacyWelcome).observe(document.body,{childList:true,subtree:true});
+  }else{
+    document.addEventListener('DOMContentLoaded',removeLegacyWelcome,{once:true});
+  }
+})();
+</script>
+
 </body>
 </html>
 
