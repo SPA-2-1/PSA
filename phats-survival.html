@@ -65,7 +65,34 @@ button{font:inherit;cursor:pointer}
 @media(orientation:portrait) and (max-width:600px){#rotate{display:flex}#top{top:max(5px,env(safe-area-inset-top))}#brand{min-width:94px;padding:7px}#brand b{font-size:10px}#stats{gap:3px;padding:7px} .stat label{font-size:8px}}
 @media(max-height:430px){#bottom{height:126px}#joy{width:100px;height:100px}#stick{left:31px;top:31px}#actions{grid-template-columns:repeat(2,56px)}.act{height:52px}#hint{bottom:132px}}
 </style>
-</head>
+\n<style id="obsidian-gold-survival">\n
+/* OBSIDIAN GOLD — PHATS SURVIVAL HUD */
+:root{--glass:rgba(23,23,23,.84);--line:rgba(198,164,91,.58);--txt:#f4f4f2;--muted:#c7c3b9;--green:#c6a45b;--red:#b96b61;--gold:#c6a45b}
+.panel,.hudglass{background:rgba(23,23,23,.86)!important;border:1px solid rgba(198,164,91,.58)!important;backdrop-filter:blur(12px)!important;box-shadow:0 7px 20px rgba(0,0,0,.24)!important}
+#mapPanel,#teamPanel,.weapon,.coin,#bottomStatus{border-radius:9px!important}
+.mapHead span{color:#e0c783!important}
+#miniMap{border-color:rgba(198,164,91,.55)!important}
+.mapFoot{color:#d5d2c9!important}
+.tiny,.btn{background:linear-gradient(135deg,#c6a45b,#a98746)!important;color:#171717!important;border:1px solid #92733c!important;box-shadow:none!important}
+.coin{color:#e0c783!important}
+.weapon small{color:#d2cbbd!important}
+.mini{background:#222!important;color:#f4f4f2!important;border-color:rgba(198,164,91,.5)!important}
+.hudButton,.roundAction,.act{background:rgba(23,23,23,.88)!important;border:1px solid rgba(198,164,91,.62)!important;color:#f4f4f2!important;box-shadow:0 5px 15px rgba(0,0,0,.24)!important}
+.act.primary{background:rgba(198,164,91,.92)!important;color:#171717!important;border-color:#e0c783!important}
+#stick{background:rgba(198,164,91,.72)!important;border-color:#f4e3b8!important;box-shadow:none!important}
+.hpTrack{background:#ffffff35!important}.hpTrack .fill{background:#c6a45b!important}
+.survivalMini{color:#e6e2d8!important}
+#hint{color:#f4f4f2cc!important}
+#toast{background:#171717!important;color:#f4f4f2!important;border:1px solid #c6a45b!important}
+.overlay{background:rgba(10,10,10,.84)!important}
+.dialog{background:#222!important;color:#f4f4f2!important;border:1px solid #c6a45b!important}
+.dialog h2,.dialog p{color:#f4f4f2!important}
+.item{background:#2b2b2b!important;border-color:#6f5b35!important;color:#f4f4f2!important}
+#start{background:rgba(10,10,10,.9)!important}
+#start .logo{color:#e0c783!important}
+#start .btn{background:linear-gradient(135deg,#c6a45b,#a98746)!important;color:#171717!important}
+#rotate{background:#171717!important;color:#f4f4f2!important}
+\n</style>\n</head>
 <body>
 <canvas id="game"></canvas><div id="shade"></div>
 <div id="top">
