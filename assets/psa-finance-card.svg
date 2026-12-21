@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08090d"/><stop offset=".58" stop-color="#17191f"/><stop offset="1" stop-color="#050609"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff0b7"/><stop offset=".28" stop-color="#e7bd61"/><stop offset=".58" stop-color="#9d6b20"/><stop offset=".82" stop-color="#ffe6a0"/><stop offset="1" stop-color="#b27b2b"/></linearGradient>
+ <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1bd"/><stop offset=".35" stop-color="#e8bd64"/><stop offset="1" stop-color="#80531b"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect x="3" y="3" width="634" height="414" rx="40" fill="url(#bg)" stroke="url(#gold)" stroke-width="5"/>
+<path d="M390 0H640V420H510C575 320 555 210 390 0Z" fill="#fff" opacity=".025"/>
+<path d="M0 330C170 360 330 350 640 170" fill="none" stroke="url(#shine)" stroke-width="38"/>
+<path d="M0 380C180 360 420 355 640 230" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".65"/>
+<!-- wallet -->
+<g transform="translate(52 62)" filter="url(#shadow)" opacity=".55"><rect x="12" y="17" width="102" height="70" rx="12" fill="#000"/></g>
+<g transform="translate(52 50)" stroke="#4b3518" stroke-width="4" stroke-linejoin="round">
+ <path d="M13 23 88 2Q101 0 101 14V35H20Q8 35 8 48V91Q8 103 21 103H111Q123 103 123 91V48Q123 36 111 36H25Q10 36 10 48" fill="url(#gold)"/>
+ <path d="M18 35V17Q18 8 29 5L91 0Q101 0 101 12V36" fill="#17191e" stroke="url(#gold)" stroke-width="5"/>
+ <path d="M80 56H124V84H80Q67 84 67 70Q67 56 80 56Z" fill="url(#gold)"/>
+ <circle cx="91" cy="70" r="4" fill="#17191e" stroke="none"/>
+</g>
+<text x="205" y="100" fill="#fff" font-family="Arial,sans-serif" font-size="43" font-weight="700">Dịch vụ Tài chính</text>
+<text x="52" y="188" fill="#f6f4ee" font-family="Arial,sans-serif" font-size="31">Hỗ trợ quản lý tài chính,</text>
+<text x="52" y="232" fill="#f6f4ee" font-family="Arial,sans-serif" font-size="31">thanh toán và các giải pháp</text>
+<text x="52" y="276" fill="#f6f4ee" font-family="Arial,sans-serif" font-size="31">phát triển tài sản hiệu quả.</text>
+<!-- rising bars -->
+<g opacity=".96">
+ <rect x="390" y="319" width="37" height="70" rx="7" fill="url(#bar)" stroke="#ffe8aa" stroke-width="3"/>
+ <rect x="448" y="280" width="37" height="109" rx="7" fill="url(#bar)" stroke="#ffe8aa" stroke-width="3"/>
+ <rect x="506" y="235" width="37" height="154" rx="7" fill="url(#bar)" stroke="#ffe8aa" stroke-width="3"/>
+ <rect x="564" y="185" width="37" height="204" rx="7" fill="url(#bar)" stroke="#ffe8aa" stroke-width="3"/>
+ <path d="M372 315Q448 290 500 237T590 140" fill="none" stroke="#e8bd64" stroke-width="13" stroke-linecap="round"/>
+ <path d="m562 145 39-15-5 42" fill="none" stroke="#fff0b7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M53 338H190L270 402H30Z" fill="#fff" opacity=".055"/>
+</svg>
