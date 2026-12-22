@@ -5392,5 +5392,50 @@ body::before{
 }
 </style>
 
+
+<style id="psa-final-polish-v3">
+@media(max-width:600px){
+ /* Complete the gold orbit around the PSA wordmark instead of leaving a detached arc. */
+ header.pdm-main-header.psa-header-v2 .psa-monogram{width:148px!important;min-width:148px!important}
+ header.pdm-main-header.psa-header-v2 .psa-monogram i{
+  left:-1px!important;right:auto!important;top:1px!important;
+  width:145px!important;height:55px!important;
+  border:3px solid #c6a45b!important;
+  border-left-color:transparent!important;border-bottom-color:transparent!important;
+  border-radius:50%!important;transform:rotate(-17deg)!important;
+  box-shadow:0 1px 2px #8d682b55!important
+ }
+ header.pdm-main-header.psa-header-v2 .psa-monogram b{
+  z-index:2!important;transform:translateX(-2px)!important
+ }
+ /* Replace the saturated yellow cart treatment with restrained metallic gold. */
+ #shop.panel>h2 img.shop-cart-reference-icon{
+  filter:grayscale(1) brightness(.72) sepia(1) saturate(3.2) hue-rotate(4deg) contrast(1.08)!important;
+  opacity:.96!important
+ }
+ /* The active home PNG contains purple pixels; recolor the bitmap itself. */
+ nav.bottom.pdm-icon-nav>button.active img,
+ .bottom.pdm-icon-nav>button.active img{
+  filter:brightness(0) saturate(100%) invert(70%) sepia(38%) saturate(550%) hue-rotate(5deg) brightness(91%) contrast(88%)!important;
+  -webkit-filter:brightness(0) saturate(100%) invert(70%) sepia(38%) saturate(550%) hue-rotate(5deg) brightness(91%) contrast(88%)!important;
+  drop-shadow:none!important
+ }
+ nav.bottom.pdm-icon-nav>button.active,
+ .bottom.pdm-icon-nav>button.active{color:#9b762f!important}
+ nav.bottom.pdm-icon-nav>button.active:after,
+ .bottom.pdm-icon-nav>button.active:after{
+  box-shadow:inset 0 0 0 1px #c6a45b!important
+ }
+ /* Keep the hero crown in the right visual column and clear of the kicker. */
+ .banner.hero-banner .psa-hero-crown{
+  right:4.5%!important;top:16%!important;width:31%!important;height:30%!important;
+  background:transparent!important;border:0!important;box-shadow:none!important
+ }
+ .banner.hero-banner .psa-hero-crown svg{
+  overflow:visible!important;filter:drop-shadow(0 4px 5px #0009)!important
+ }
+}
+</style>
+
 </body>
 </html>
