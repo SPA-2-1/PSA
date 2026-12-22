@@ -330,3 +330,72 @@ header.pdm-main-header.psa-header-v2{
   #psaServiceCatalog .psa-service-grid{gap:16px!important}
   #psaServiceCatalog .psa-service-card{min-height:190px!important}
 }
+
+
+/* PSA full-bleed viewport correction — eliminate pale side gutters on iPhone. */
+html,body{
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;overflow-x:hidden!important;
+  background:#ececea!important;
+}
+body{
+  min-height:100vh!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.96),transparent 52%),
+    linear-gradient(180deg,#f4f4f2 0%,#e9e9e6 100%)!important;
+}
+#shop.panel,.panel{
+  width:100%!important;max-width:none!important;
+  margin-left:0!important;margin-right:0!important;
+}
+.banner.hero-banner{
+  width:calc(100% - 28px)!important;
+  max-width:none!important;
+  margin-left:auto!important;margin-right:auto!important;
+}
+#psaServiceCatalog{
+  width:calc(100% - 28px)!important;
+  max-width:none!important;
+  margin-left:auto!important;margin-right:auto!important;
+}
+#shop.panel>h2{
+  width:calc(100% - 28px)!important;
+  max-width:none!important;margin-left:auto!important;margin-right:auto!important;
+}
+.promo-strip{
+  width:calc(100% - 28px)!important;max-width:none!important;
+  margin-left:auto!important;margin-right:auto!important;
+}
+nav.bottom.pdm-icon-nav,.bottom.pdm-icon-nav,.pdm-icon-nav{
+  left:12px!important;right:12px!important;width:auto!important;
+  max-width:none!important;margin:0!important;
+}
+@media(max-width:800px){
+  .panel{padding-left:0!important;padding-right:0!important}
+  .banner.hero-banner{
+    display:grid!important;
+    grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)!important;
+    grid-template-areas:"kicker kicker" "title pills" "desc pills" "actions pills"!important;
+    width:calc(100% - 24px)!important;
+    max-width:none!important;height:auto!important;min-height:0!important;
+    margin:12px auto 18px!important;
+  }
+  #shop.panel>h2,#psaServiceCatalog,.promo-strip{
+    width:calc(100% - 28px)!important;max-width:none!important;
+  }
+  #psaServiceCatalog .psa-service-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  nav.bottom.pdm-icon-nav,.bottom.pdm-icon-nav,.pdm-icon-nav{
+    position:fixed!important;left:12px!important;right:12px!important;
+    bottom:calc(7px + env(safe-area-inset-bottom))!important;
+    width:auto!important;height:70px!important;min-height:70px!important;
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    border-radius:36px!important;
+  }
+}
+@media(min-width:801px){
+  .panel{max-width:1180px!important;margin-left:auto!important;margin-right:auto!important}
+  .banner.hero-banner{max-width:1180px!important}
+  #psaServiceCatalog{max-width:1180px!important}
+}
