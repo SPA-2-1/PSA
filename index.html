@@ -4197,30 +4197,21 @@ function renderFishing(){const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}
 
 
 
-<script id="psa-overlay-guard-v12-js">
+<script id="psa-overlay-guard-v13-js">
 (function(){
- function clearLegacyLayers(){
-  ['welcomeModal','pdmWelcomeModal'].forEach(function(id){
-   var el=document.getElementById(id);
-   if(el) el.remove();
-  });
-  document.querySelectorAll('.pdm-welcome-overlay,.legacy-welcome-overlay').forEach(function(el){el.remove();});
-  var feature=document.getElementById('pdmFeatureOverlay');
-  if(feature&&!feature.classList.contains('open')){
-   feature.setAttribute('aria-hidden','true');
-   feature.style.removeProperty('display');
-   feature.style.pointerEvents='none';
-  }
+ function removeLegacyWelcome(root){
+  if(!root||root.nodeType!==1)return;
+  if(root.matches&&root.matches('#welcomeModal,#pdmWelcomeModal,.pdm-welcome-overlay,.legacy-welcome-overlay'))root.remove();
+  if(root.querySelectorAll)root.querySelectorAll('#welcomeModal,#pdmWelcomeModal,.pdm-welcome-overlay,.legacy-welcome-overlay').forEach(function(el){el.remove();});
  }
- clearLegacyLayers();
- if(document.body){
-  new MutationObserver(function(){clearLegacyLayers();}).observe(document.body,{childList:true,subtree:true});
- }else{
-  document.addEventListener('DOMContentLoaded',function(){
-   clearLegacyLayers();
-   new MutationObserver(function(){clearLegacyLayers();}).observe(document.body,{childList:true,subtree:true});
-  },{once:true});
+ function install(){
+  removeLegacyWelcome(document.documentElement);
+  /* Observe only newly inserted nodes; do not rewrite live overlay styles on every DOM update. */
+  new MutationObserver(function(records){
+   records.forEach(function(record){record.addedNodes.forEach(removeLegacyWelcome);});
+  }).observe(document.body,{childList:true,subtree:true});
  }
+ if(document.body)install();else document.addEventListener('DOMContentLoaded',install,{once:true});
 })();
 </script>
 
@@ -4868,5 +4859,27 @@ function renderFishing(){const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}
 }
 </style>
 
+
+<style id="psa-overlay-flicker-fix-v13">
+/* Stabilize closed overlays: no opacity/visibility transition flashes on iOS Safari. */
+.pdm-drawer-backdrop{
+ display:none!important;opacity:1!important;visibility:visible!important;
+ transition:none!important;animation:none!important;backdrop-filter:none!important;
+}
+.pdm-drawer-backdrop.open{display:block!important}
+.pdm-side-drawer{transition:transform .18s ease-out!important;will-change:transform}
+.pdm-service-modal,#pdmServiceModal,#pdmFeatureOverlay{
+ animation:none!important;transition:none!important;
+}
+.pdm-service-modal:not(.open),#pdmServiceModal:not(.open),#pdmFeatureOverlay:not(.open){
+ display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+.pdm-service-modal.open,#pdmServiceModal.open,#pdmFeatureOverlay.open{
+ visibility:visible!important;pointer-events:auto!important;
+}
+#welcomeModal,#pdmWelcomeModal,.pdm-welcome-overlay,.legacy-welcome-overlay{
+ display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}
+</style>
 </body>
 </html>
