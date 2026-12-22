@@ -2,31 +2,7 @@
 <html lang="vi">
 <head>
 <!-- PSA: clear legacy offline app shell/cache left by older deployments. -->
-<script id="psa-legacy-cache-cleanup">
-(function(){
-  try {
-    var key='psa_legacy_cache_cleanup_v1';
-    if(sessionStorage.getItem(key)==='done') return;
-    var tasks=[];
-    if('serviceWorker' in navigator){
-      tasks.push(navigator.serviceWorker.getRegistrations().then(function(regs){
-        return Promise.all(regs.map(function(reg){return reg.unregister();}));
-      }).then(function(results){return results.some(Boolean);}));
-    }
-    if('caches' in window){
-      tasks.push(caches.keys().then(function(keys){
-        if(!keys.length) return false;
-        return Promise.all(keys.map(function(name){return caches.delete(name);})).then(function(){return true;});
-      }));
-    }
-    Promise.all(tasks).then(function(changed){
-      sessionStorage.setItem(key,'done');
-      if(changed.some(Boolean)) window.location.reload();
-    }).catch(function(){sessionStorage.setItem(key,'done');});
-  } catch(e) {}
-})();
-</script>
-
+<!-- Removed forced cache purge/reload: it caused a visible flash and could interrupt page rendering. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- PSA: iPhone Home Screen / PWA icons -->
@@ -3998,6 +3974,48 @@ body{
  #psaServiceCatalog .psa-service-card{border-radius:22px!important}
 }
 </style>
+
+
+<style id="psa-overlay-guard-v12">
+/* Prevent legacy splash layers from covering the live PSA storefront. */
+#welcomeModal,
+#pdmWelcomeModal,
+.pdm-welcome-overlay,
+.legacy-welcome-overlay{
+ display:none!important;visibility:hidden!important;opacity:0!important;
+ pointer-events:none!important;
+}
+#pdmFeatureOverlay{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#pdmFeatureOverlay.open{
+ display:block!important;visibility:visible!important;pointer-events:auto!important;
+}
+</style>
+<script id="psa-overlay-guard-v12-js">
+(function(){
+ function clearLegacyLayers(){
+  ['welcomeModal','pdmWelcomeModal'].forEach(function(id){
+   var el=document.getElementById(id);
+   if(el) el.remove();
+  });
+  document.querySelectorAll('.pdm-welcome-overlay,.legacy-welcome-overlay').forEach(function(el){el.remove();});
+  var feature=document.getElementById('pdmFeatureOverlay');
+  if(feature&&!feature.classList.contains('open')){
+   feature.setAttribute('aria-hidden','true');
+   feature.style.removeProperty('display');
+   feature.style.pointerEvents='none';
+  }
+ }
+ clearLegacyLayers();
+ if(document.body){
+  new MutationObserver(function(){clearLegacyLayers();}).observe(document.body,{childList:true,subtree:true});
+ }else{
+  document.addEventListener('DOMContentLoaded',function(){
+   clearLegacyLayers();
+   new MutationObserver(function(){clearLegacyLayers();}).observe(document.body,{childList:true,subtree:true});
+  },{once:true});
+ }
+})();
+</script>
 
 </body>
 </html>
