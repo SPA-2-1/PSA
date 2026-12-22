@@ -5527,5 +5527,72 @@ body::before{
 }
 </style>
 
+
+<style id="psa-ios-home-scroll-v7">
+/* iOS Safari: keep the document itself scrollable; only the open drawer/modal may lock it. */
+html{
+ height:auto!important;min-height:100%!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ -webkit-overflow-scrolling:touch!important;
+}
+body{
+ height:auto!important;min-height:100vh!important;
+ overflow-x:hidden!important;overflow-y:visible!important;
+ position:relative!important;
+ touch-action:pan-y pinch-zoom!important;
+ -webkit-overflow-scrolling:touch!important;
+ overscroll-behavior-y:auto!important;
+}
+body.pdm-drawer-open{
+ overflow-y:hidden!important;
+}
+body:not(.pdm-drawer-open){
+ overflow-y:visible!important;
+}
+#shop.panel.active{
+ display:block!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ overflow:visible!important;overflow-y:visible!important;
+ touch-action:pan-y pinch-zoom!important;
+}
+#psaServiceCatalog,#psaServiceCatalog .psa-service-grid{
+ overflow:visible!important;max-height:none!important;
+}
+</style>
+
+
+<script id="psa-ios-home-scroll-v7-js">
+(function(){
+ function restoreHomeScroll(){
+  var drawer=document.getElementById('pdmSideDrawer');
+  var backdrop=document.getElementById('pdmDrawerBackdrop');
+  var service=document.getElementById('pdmServiceModal');
+  var feature=document.getElementById('pdmFeatureOverlay');
+  var drawerOpen=!!(drawer&&drawer.classList.contains('open'));
+  var modalOpen=!!((service&&service.classList.contains('open'))||(feature&&feature.classList.contains('open')));
+  if(!drawerOpen){
+   document.body.classList.remove('pdm-drawer-open');
+   if(backdrop)backdrop.classList.remove('open');
+   if(drawer)drawer.setAttribute('aria-hidden','true');
+  }
+  if(!drawerOpen&&!modalOpen){
+   document.body.style.removeProperty('overflow');
+   document.documentElement.style.removeProperty('overflow');
+  }
+ }
+ function enableScroll(){
+  restoreHomeScroll();
+  document.documentElement.style.setProperty('overflow-y','auto','important');
+  document.body.style.setProperty('overflow-y','visible','important');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enableScroll,{once:true});
+ else enableScroll();
+ window.addEventListener('pageshow',enableScroll);
+ window.addEventListener('focus',restoreHomeScroll);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)enableScroll();});
+ window.addEventListener('orientationchange',function(){setTimeout(enableScroll,120);});
+})();
+</script>
+
 </body>
 </html>
