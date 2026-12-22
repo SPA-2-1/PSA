@@ -628,3 +628,138 @@ header.pdm-main-header.psa-header-v2{
  #psaServiceCatalog .psa-service-grid{gap:9px!important}
  #psaServiceCatalog .psa-service-card{min-height:175px!important}
 }
+
+
+/* FINAL MOBILE ART-DIRECTION FIX — match reference image 1 */
+.banner.hero-banner{
+ width:calc(100% - 24px)!important;
+ max-width:1180px!important;
+}
+@media(max-width:600px){
+ .banner.hero-banner{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)!important;
+  grid-template-areas:"kicker kicker" "title crown" "desc pills" "actions pills"!important;
+  align-items:center!important;
+  column-gap:9px!important;row-gap:7px!important;
+  width:calc(100% - 24px)!important;
+  min-height:0!important;height:auto!important;max-height:none!important;
+  aspect-ratio:auto!important;
+  padding:13px 13px 14px!important;
+  margin:10px auto 16px!important;
+  border-radius:25px!important;
+ }
+ .banner.hero-banner .hero-kicker{
+  grid-area:kicker!important;min-height:30px!important;
+  padding:6px 9px!important;font-size:8px!important;
+  letter-spacing:.035em!important;line-height:1.2!important;
+ }
+ .banner.hero-banner h1{
+  grid-area:title!important;font-size:clamp(42px,11vw,51px)!important;
+  line-height:.9!important;margin:0!important;
+ }
+ .psa-hero-crown{
+  grid-area:crown!important;position:relative!important;inset:auto!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:58px!important;margin:0!important;
+ }
+ .psa-hero-crown svg{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:150px!important;overflow:visible!important;
+  filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))!important;
+ }
+ .psa-hero-crown i{display:none!important}
+ .banner.hero-banner>p{
+  grid-area:desc!important;width:100%!important;max-width:100%!important;
+  margin:0!important;font-size:clamp(10px,2.85vw,11.5px)!important;
+  line-height:1.34!important;
+ }
+ .banner.hero-banner .hero-pills{
+  grid-area:pills!important;position:relative!important;inset:auto!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  gap:5px!important;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:0!important;
+ }
+ .banner.hero-banner .hero-pills>span{
+  display:flex!important;align-items:center!important;
+  min-height:34px!important;height:auto!important;
+  padding:5px 6px!important;font-size:clamp(8px,2.35vw,9.5px)!important;
+  line-height:1.16!important;border-radius:10px!important;
+ }
+ .banner.hero-banner .hero-pills>span:before{
+  flex:0 0 11px!important;width:11px!important;height:11px!important;
+  font-size:10px!important;
+ }
+ .banner.hero-banner .hero-actions{
+  grid-area:actions!important;display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:5px!important;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:0!important;
+ }
+ .banner.hero-banner .hero-actions .btn{
+  min-width:0!important;width:100%!important;min-height:38px!important;
+  padding:6px 4px!important;font-size:9px!important;line-height:1.12!important;
+  border-radius:20px!important;
+ }
+ #psaServiceCatalog .psa-featured-heading{
+  margin:0 0 11px!important;font-size:19px!important;
+ }
+ #psaServiceCatalog .psa-service-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+ }
+ #psaServiceCatalog .psa-service-card{
+  min-height:145px!important;height:145px!important;
+  padding:11px 9px!important;border-radius:20px!important;
+ }
+ #psaServiceCatalog .psa-service-card>div{
+  width:76%!important;max-width:76%!important;
+ }
+ #psaServiceCatalog .psa-service-card h3{
+  font-size:clamp(12px,3.25vw,14px)!important;line-height:1.17!important;
+  margin-bottom:6px!important;
+ }
+ #psaServiceCatalog .psa-service-card p{
+  font-size:clamp(9px,2.45vw,10px)!important;line-height:1.25!important;
+  margin-bottom:5px!important;
+ }
+ #psaServiceCatalog .psa-service-card .psa-art{
+  width:42%!important;height:43%!important;right:1%!important;bottom:1%!important;
+ }
+ nav.bottom.pdm-icon-nav,.bottom.pdm-icon-nav,.pdm-icon-nav{
+  position:fixed!important;display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  left:12px!important;right:12px!important;top:auto!important;
+  bottom:calc(8px + env(safe-area-inset-bottom))!important;
+  width:auto!important;max-width:none!important;height:68px!important;
+  min-height:68px!important;margin:0!important;padding:4px!important;
+  transform:none!important;translate:none!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  border:1px solid #c6a45b!important;border-radius:36px!important;
+  background:rgba(255,255,255,.97)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.13)!important;
+  z-index:999999!important;
+ }
+ nav.bottom.pdm-icon-nav button,.bottom.pdm-icon-nav button,.pdm-icon-nav button{
+  display:flex!important;position:static!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:58px!important;margin:0!important;padding:2px 0!important;
+  align-items:center!important;justify-content:center!important;
+  flex-direction:column!important;gap:2px!important;
+  transform:none!important;white-space:nowrap!important;
+  overflow:hidden!important;font-size:9px!important;
+  color:#171717!important;
+ }
+ nav.bottom.pdm-icon-nav button img,.bottom.pdm-icon-nav button img{
+  width:23px!important;height:23px!important;max-width:23px!important;
+  object-fit:contain!important;filter:grayscale(1) brightness(.15)!important;
+ }
+ nav.bottom.pdm-icon-nav button.active,.bottom.pdm-icon-nav button.active{
+  color:#e4c77e!important;background:linear-gradient(145deg,#171717,#050505)!important;
+  border:1px solid #c6a45b!important;border-radius:28px!important;
+ }
+ nav.bottom.pdm-icon-nav button.active img,.bottom.pdm-icon-nav button.active img{
+  filter:brightness(0) saturate(100%) invert(82%) sepia(35%) saturate(510%) hue-rotate(2deg)!important;
+ }
+ body{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}
+}
