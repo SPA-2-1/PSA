@@ -4814,9 +4814,24 @@ function renderFishing(){const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}
  #psaServiceCatalog .psa-service-card .psa-art svg{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
  #psaServiceCatalog .psa-service-card[data-service="finance"]{color:#fff!important;background:linear-gradient(145deg,#191a1b,#080909)!important}
  #psaServiceCatalog .psa-service-card[data-service="finance"]>div{position:relative!important;inset:auto!important;width:68%!important;height:auto!important}
- #psaServiceCatalog .psa-service-card[data-service="finance"]>div h3,
- #psaServiceCatalog .psa-service-card[data-service="finance"]>div p{opacity:1!important;visibility:visible!important;color:#efd797!important}
- #psaServiceCatalog .psa-service-card[data-service="finance"]>.psa-art{display:flex!important}
+ /* Finance tile: earlier artwork CSS hid its text with display:none!important. */
+ #shop #psaServiceCatalog .psa-service-card[data-service="finance"]{
+  background-image:none!important;background-color:#111!important;color:#fff!important
+ }
+ #shop #psaServiceCatalog .psa-service-card[data-service="finance"]>div{
+  position:relative!important;inset:auto!important;display:block!important;
+  width:68%!important;max-width:68%!important;height:auto!important;z-index:6!important
+ }
+ #shop #psaServiceCatalog .psa-service-card[data-service="finance"]>div h3,
+ #shop #psaServiceCatalog .psa-service-card[data-service="finance"]>div p{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:7!important;color:#efd797!important
+ }
+ #shop #psaServiceCatalog .psa-service-card[data-service="finance"]>div a{
+  display:inline-flex!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:8!important
+ }
+ #shop #psaServiceCatalog .psa-service-card[data-service="finance"]>.psa-art{display:flex!important;z-index:2!important}
  #psaServiceCatalog .psa-service-card a{position:relative!important;z-index:5!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;margin-top:6px!important;border:1px solid #c6a45b!important;border-radius:50%!important;background:linear-gradient(145deg,#f7e4ae,#b58b3e)!important;color:#171511!important}
  #psaServiceCatalog .psa-service-card:nth-child(even) a{color:#765a25!important}
  nav.bottom.pdm-icon-nav,.bottom.pdm-icon-nav{
