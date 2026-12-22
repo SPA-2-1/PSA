@@ -7914,5 +7914,52 @@ function renderFishing(){const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}
 .pdm-side-drawer .pdm-game-accounts-menu-entry i{margin-left:auto!important;font-style:normal!important}
 </style>
 
+
+<style id="psa-mobile-balanced-gutters-v25">
+@media(max-width:600px){
+ html,body{overflow-x:hidden!important}
+ /* Balanced 16px gutters: no edge-to-edge stretching, no oversized side whitespace. */
+ header.pdm-main-header.psa-header-v2{
+  width:calc(100% - 32px)!important;max-width:calc(100% - 32px)!important;
+  margin:4px auto 12px!important;left:auto!important;right:auto!important;
+  transform:none!important;border:1px solid #e0ddd5!important;
+  border-radius:28px!important;box-sizing:border-box!important
+ }
+ .banner.hero-banner{
+  width:calc(100% - 32px)!important;max-width:calc(100% - 32px)!important;
+  margin:0 auto 20px!important;left:auto!important;right:auto!important;
+  transform:none!important;box-sizing:border-box!important;
+  border:1px solid #c6a45b!important;border-radius:24px!important;
+  overflow:hidden!important
+ }
+ #shop.panel{
+  width:calc(100% - 32px)!important;max-width:calc(100% - 32px)!important;
+  margin:0 auto!important;left:auto!important;right:auto!important;
+  transform:none!important;box-sizing:border-box!important;
+  padding-left:0!important;padding-right:0!important
+ }
+ #shop.panel>h2{
+  width:100%!important;max-width:100%!important;
+  margin-left:0!important;margin-right:0!important;
+  padding-left:4px!important;padding-right:4px!important;box-sizing:border-box!important
+ }
+ #psaServiceCatalog{
+  width:100%!important;max-width:100%!important;
+  margin:0!important;padding-left:4px!important;padding-right:4px!important;
+  box-sizing:border-box!important
+ }
+ #psaServiceCatalog .psa-service-search,
+ #psaServiceCatalog .psa-service-filters,
+ #psaServiceCatalog .psa-featured-heading,
+ #psaServiceCatalog .psa-service-grid{width:100%!important;max-width:100%!important}
+ #psaServiceCatalog .psa-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:360px){
+ header.pdm-main-header.psa-header-v2,
+ .banner.hero-banner,
+ #shop.panel{width:calc(100% - 24px)!important;max-width:calc(100% - 24px)!important}
+}
+</style>
+
 </body>
 </html>
