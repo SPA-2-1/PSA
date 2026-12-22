@@ -5032,5 +5032,32 @@ nav.bottom.pdm-icon-nav>button.active img,
 }
 </style>
 
+
+<style id="psa-user-white-wave-background-v1">
+/* User-provided silver-white flowing background for the entire PSA site. */
+html{min-height:100%;background:#eeedef!important}
+body{
+ min-height:100vh!important;
+ background:transparent!important;
+ background-color:transparent!important;
+ position:relative!important;
+ isolation:isolate!important;
+}
+body::before{
+ content:""!important;
+ position:fixed!important;
+ inset:0!important;
+ z-index:-1!important;
+ pointer-events:none!important;
+ background-image:url("./assets/psa-white-wave-bg.webp")!important;
+ background-position:center top!important;
+ background-repeat:no-repeat!important;
+ background-size:cover!important;
+}
+@media(max-width:600px){
+ body::before{background-position:center top!important;background-size:100% 100%!important}
+}
+</style>
+
 </body>
 </html>
