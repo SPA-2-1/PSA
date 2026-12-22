@@ -5802,5 +5802,29 @@ html.psa-home-locked #shop .game-logo-categories{
 }
 </style>
 
+
+<style id="psa-mobile-side-gutter-v22">
+@media(max-width:600px){
+ /* Add a comfortable, even gutter on both sides so content never hugs the screen edge. */
+ .banner.hero-banner,
+ #shop.panel{
+  width:calc(100% - 28px)!important;
+  max-width:calc(100% - 28px)!important;
+  margin-left:auto!important;margin-right:auto!important;
+  left:auto!important;right:auto!important;
+  box-sizing:border-box!important
+ }
+ #shop.panel{padding-left:5px!important;padding-right:5px!important}
+ #psaServiceCatalog{
+  width:100%!important;max-width:100%!important;
+  margin-left:auto!important;margin-right:auto!important;
+  box-sizing:border-box!important
+ }
+ #psaServiceCatalog .psa-service-search,
+ #psaServiceCatalog .psa-service-filters,
+ #psaServiceCatalog .psa-service-grid{max-width:100%!important;box-sizing:border-box!important}
+}
+</style>
+
 </body>
 </html>
