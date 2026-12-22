@@ -2214,7 +2214,7 @@ input,select,textarea{
     <div><b>Chat NTP</b><small>Trợ lý hướng dẫn sử dụng PSA · Giải thích từng bước</small></div>
     <span class="psa-ntp-online">● Hỗ trợ tự động</span>
    </div>
-   <div class="psa-ntp-intro"><b>Xin chào! Mình là NTP 👋</b><p>Bạn chưa hiểu cách sử dụng mục nào trên PSA? Hãy hỏi bằng ngôn ngữ tự nhiên. Mình sẽ hướng dẫn từng bước, ngắn gọn và dễ làm theo.</p></div>
+   <div class="psa-ntp-intro"><b>Xin chào! Mình là NTP 👋</b><p>Bạn chưa hiểu cách sử dụng mục nào trên PSA? Hãy hỏi bằng ngôn ngữ tự nhiên. Mình sẽ hướng dẫn từng bước, ngắn gọn và dễ làm theo.</p></div>\n   <button type="button" id="psaNtpNewChat" class="psa-ntp-newchat">＋ Cuộc trò chuyện mới</button>
    <div class="psa-ntp-suggestions">
     <button type="button" data-q="Hướng dẫn tôi đăng ký và đăng nhập tài khoản PSA">Đăng ký tài khoản</button>
     <button type="button" data-q="Hướng dẫn tôi nạp tiền vào ví PSA">Nạp tiền vào ví</button>
@@ -5885,7 +5885,7 @@ html.psa-home-locked #shop .game-logo-categories{
 #chat .psa-chat-switch{display:flex;gap:8px;padding:5px;margin:0 0 14px;border:1px solid #ddd7ca;border-radius:16px;background:#f4f2ed}
 #chat .psa-chat-switch button{flex:1;min-height:40px;border:0;border-radius:12px;background:transparent;color:#252525;font-weight:750}
 #chat .psa-chat-switch button.active{background:linear-gradient(135deg,#171819,#303030);color:#f2d995;box-shadow:0 2px 7px #0002}
-#chat .psa-ntp-head{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #d9c18a;border-radius:17px;background:linear-gradient(135deg,#202020,#090909);color:#f4dda1}
+#chat .psa-ntp-newchat{display:block;margin:0 0 10px auto;padding:8px 12px;border:1px solid #d7c49a;border-radius:20px;background:#fff;color:#60491f;font-size:12px;font-weight:700}#chat .psa-ntp-compose button:disabled{opacity:.55;cursor:wait}\n#chat .psa-ntp-head{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #d9c18a;border-radius:17px;background:linear-gradient(135deg,#202020,#090909);color:#f4dda1}
 #chat .psa-ntp-avatar{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#f7e4ad,#b18436);color:#171717;font-weight:900;font-size:13px}
 #chat .psa-ntp-head>div:nth-child(2){display:flex;flex-direction:column;gap:3px;min-width:0}
 #chat .psa-ntp-head small{font-size:11px;color:#eee4cc}
@@ -5907,9 +5907,12 @@ html.psa-home-locked #shop .game-logo-categories{
 #chat .psa-ntp-note{font-size:10px;line-height:1.45;color:#777;margin:8px 3px}
 @media(max-width:600px){#chat .psa-ntp-messages{height:44vh;min-height:220px}}
 </style>
-<script id="psa-chat-ntp-v1-js">
+<script id="psa-chat-ntp-v2-js">
 (function(){
  const $=id=>document.getElementById(id);
+ let history=[];
+ let busy=false;
+ const welcome='Chào bạn! Mình là NTP. Bạn đang cần hỗ trợ điều gì trên PSA? Mình sẽ giải thích từng bước, chờ bạn làm xong rồi mới hướng dẫn tiếp nhé.';
  window.psaSwitchChat=function(which){
   const world=which==='world';
   $('psaWorldChatView').hidden=!world;
@@ -5925,29 +5928,53 @@ html.psa-home-locked #shop .game-logo-categories{
   if(who==='bot'){const badge=document.createElement('span');badge.className='psa-ntp-mini';badge.textContent='NTP';row.appendChild(badge);}
   const bubble=document.createElement('div');bubble.textContent=text;row.appendChild(bubble);
   $('psaNtpMessages').appendChild(row);$('psaNtpMessages').scrollTop=$('psaNtpMessages').scrollHeight;
+  return row;
  }
- function answer(question){
-  const q=question.toLowerCase();
-  if(/(xin chào|hello|chào bạn|bắt đầu)/.test(q))return 'Chào bạn! Bạn đang cần mình hướng dẫn phần nào trên PSA? Bạn có thể hỏi về tài khoản, ví, mua/bán acc game, dịch vụ, booking hoặc chat cộng đồng.';
-  if(/(đăng ký|đăng nhập|tạo tài khoản|quên mật khẩu|mật khẩu)/.test(q))return 'Mình hướng dẫn bạn nhé:\n1. Nhấn biểu tượng Tài khoản hoặc nút Đăng ký tài khoản trên trang chủ.\n2. Chọn Đăng ký nếu bạn chưa có tài khoản; nhập email và mật khẩu theo biểu mẫu.\n3. Mở email để xác nhận nếu hệ thống yêu cầu.\n4. Quay lại PSA và đăng nhập bằng tài khoản vừa tạo.\nNếu bạn đang gặp lỗi, hãy gửi nguyên văn thông báo lỗi (đừng gửi mật khẩu hoặc mã OTP).';
-  if(/(nạp tiền|ví|số dư|chuyển khoản|top.?up)/.test(q))return 'Cách nạp tiền vào ví PSA:\n1. Đăng nhập tài khoản PSA.\n2. Mở mục Tài khoản hoặc Ví PSA.\n3. Chọn Nạp tiền và nhập số tiền theo mức tối thiểu hiển thị.\n4. Tạo yêu cầu nạp tiền, sau đó làm theo thông tin chuyển khoản được hệ thống cung cấp.\n5. Chờ quản trị viên xác nhận; số dư chỉ tăng sau khi giao dịch được kiểm tra.\nBạn đang dừng ở bước nào?';
-  if(/(mua|tìm|acc game|tài khoản game|roblox|liên quân|free fire|pubg)/.test(q))return 'Để mua tài khoản game:\n1. Mở mục Kho Acc Game trên menu.\n2. Chọn trò chơi bạn muốn mua.\n3. Xem thông tin, giá và mô tả của từng tài khoản.\n4. Chỉ thanh toán qua phương thức hiển thị chính thức trên PSA.\n5. Nếu cần hỗ trợ, gửi tên game và tên/mã sản phẩm để mình chỉ đúng chỗ.\nLưu ý: đừng gửi mật khẩu tài khoản cá nhân trong khung chat.';
-  if(/(bán|đăng bán|người bán|đăng ký bán|đăng sản phẩm)/.test(q))return 'Cách đăng ký bán trên PSA:\n1. Mở khu vực Kho Acc Game hoặc mục dành cho người bán.\n2. Chọn Đăng ký bán acc/Trở thành người bán.\n3. Điền thông tin được yêu cầu và gửi đăng ký.\n4. Chờ hệ thống/quản trị viên xét duyệt trước khi đăng sản phẩm.\nNếu bạn muốn bán dịch vụ khác acc game, hãy nói rõ loại dịch vụ để mình hướng dẫn đúng mục.';
-  if(/(booking|đặt vé|đặt phòng|khách sạn|du lịch)/.test(q))return 'Để đặt dịch vụ Booking:\n1. Mở danh mục Booking trên trang chủ.\n2. Chọn loại dịch vụ bạn cần (vé, khách sạn hoặc tour).\n3. Nhập ngày đi, điểm đến và số lượng khách nếu biểu mẫu yêu cầu.\n4. Kiểm tra kỹ giá, điều kiện đổi/huỷ trước khi xác nhận.\n5. Nếu chưa thấy dịch vụ phù hợp, cho mình biết điểm đến và ngày dự kiến.';
-  if(/(mmo|kiếm tiền|thu nhập online)/.test(q))return 'Mục MMO tập hợp nội dung và công cụ hỗ trợ kiếm tiền online. Bạn hãy:\n1. Mở danh mục MMO.\n2. Chọn hướng dẫn/công cụ phù hợp.\n3. Đọc điều kiện, chi phí và rủi ro trước khi tham gia.\n4. Không chuyển tiền cho cá nhân hoặc bên thứ ba nếu chưa xác minh.\nBạn muốn tìm hiểu MMO theo cách nào: làm nhiệm vụ, tiếp thị liên kết hay bán hàng online?';
-  if(/(website|thiết kế web|làm web|tạo web)/.test(q))return 'Để tìm dịch vụ thiết kế website:\n1. Chọn danh mục Thiết kế trên trang chủ.\n2. Mở dịch vụ để xem phạm vi và mô tả.\n3. Chuẩn bị yêu cầu: loại website, tính năng, ngân sách và thời hạn.\n4. Gửi yêu cầu tư vấn qua kênh liên hệ được công bố trên PSA.\nBạn cần website bán hàng, giới thiệu doanh nghiệp hay hệ thống thành viên?';
-  if(/(chat|nhắn tin|bạn bè|đồng đội)/.test(q))return 'PSA có các khu vực trò chuyện khác nhau:\n1. Chat thế giới: trao đổi chung với cộng đồng.\n2. Chat TPS: nhắn tin riêng với người đã kết bạn thành công.\n3. Đồng đội: tìm người chơi game cùng.\nBạn muốn mở chat cộng đồng hay nhắn tin riêng?';
-  if(/(lỗi|không được|không thể|không vào|không thấy|bị lỗi|trục trặc)/.test(q))return 'Mình sẽ cùng bạn kiểm tra từng bước nhé. Bạn cho mình biết:\n1. Bạn đang ở mục nào trên PSA?\n2. Bạn vừa bấm nút nào trước khi xảy ra lỗi?\n3. Màn hình hiện thông báo gì, hoặc bạn có thể gửi ảnh chụp màn hình.\nĐừng gửi mật khẩu, mã OTP hoặc thông tin thanh toán nhạy cảm.';
-  return 'Mình muốn chỉ đúng từng bước cho bạn. Bạn đang hỏi về mục nào trên PSA: Tài khoản, Ví/Nạp tiền, Kho Acc Game, Booking, MMO, Thiết kế Website hay Chat? Hãy nói tên mục hoặc gửi ảnh màn hình, mình sẽ hướng dẫn cụ thể hơn nhé.';
+ function setBusy(value){
+  busy=value;
+  const button=$('psaNtpForm').querySelector('button[type="submit"]');
+  button.disabled=value;
+  button.textContent=value?'…':'➤';
+  $('psaNtpInput').disabled=value;
  }
- function submit(text){
-  const value=(text||$('psaNtpInput').value).trim();if(!value)return;
+ async function submit(text){
+  const value=(text||$('psaNtpInput').value).trim();
+  if(!value||busy)return;
+  if(value.length>1200){addMessage('Câu hỏi hơi dài. Bạn rút gọn còn tối đa 1.200 ký tự nhé.','bot');return;}
+  const {data:{session}}=await window.sb.auth.getSession();
+  if(!session){
+   addMessage('Bạn cần đăng nhập tài khoản PSA trước khi trò chuyện với trợ lý AI NTP. Nhấn Tài khoản → Đăng nhập, sau đó quay lại đây nhé.','bot');
+   return;
+  }
   addMessage(value,'user');$('psaNtpInput').value='';
-  const reply=answer(value);
-  window.setTimeout(()=>addMessage(reply,'bot'),350);
+  history.push({role:'user',content:value});
+  setBusy(true);
+  const typing=addMessage('NTP đang đọc câu hỏi và chuẩn bị hướng dẫn…','bot');
+  try{
+   const {data,error}=await window.sb.functions.invoke('psa-chat-ntp',{body:{messages:history.slice(-12)}});
+   if(error)throw error;
+   if(!data||!data.reply)throw new Error(data?.error||'NTP chưa trả lời được.');
+   typing.querySelector('div').textContent=data.reply;
+   history.push({role:'assistant',content:data.reply});
+   if(history.length>12)history=history.slice(-12);
+   $('psaNtpMessages').scrollTop=$('psaNtpMessages').scrollHeight;
+  }catch(err){
+   const message=err?.context?.error||err?.message||'Không kết nối được máy chủ AI.';
+   typing.querySelector('div').textContent='Mình chưa kết nối được AI: '+message+'. Bạn thử lại sau nhé.';
+   history.pop();
+  }finally{setBusy(false);$('psaNtpInput').focus({preventScroll:true});}
  }
  $('psaNtpForm').addEventListener('submit',e=>{e.preventDefault();submit();});
  document.querySelectorAll('#psaNtpChatView [data-q]').forEach(btn=>btn.addEventListener('click',()=>submit(btn.dataset.q)));
+ const newBtn=$('psaNtpNewChat');
+ if(newBtn)newBtn.addEventListener('click',()=>{
+  if(busy)return;
+  history=[];
+  $('psaNtpMessages').innerHTML='';
+  addMessage(welcome,'bot');
+  $('psaNtpInput').value='';
+  $('psaNtpInput').focus({preventScroll:true});
+ });
 })();
 </script>
 
