@@ -399,3 +399,26 @@ nav.bottom.pdm-icon-nav,.bottom.pdm-icon-nav,.pdm-icon-nav{
   .banner.hero-banner{max-width:1180px!important}
   #psaServiceCatalog{max-width:1180px!important}
 }
+
+
+/* PSA — My Games gallery */
+.pdm-games-panel{padding:22px 14px 110px!important;max-width:1180px!important;margin:0 auto!important}
+.pdm-games-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 20px}
+.pdm-games-eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;color:#a17d3f}
+.pdm-games-heading h2{font-size:25px!important;margin:5px 0!important;color:#171717!important}
+.pdm-games-heading p{margin:0;color:#777;font-size:13px}
+.pdm-games-count{flex:0 0 auto;padding:8px 11px;border:1px solid #c6a45b;border-radius:30px;color:#8c6b31;font-size:10px;font-weight:900;letter-spacing:1px}
+.pdm-games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pdm-game-card{min-width:0;overflow:hidden;border:1px solid rgba(177,145,78,.55);border-radius:19px;background:linear-gradient(145deg,#fff,#f0efeb);box-shadow:0 10px 28px rgba(22,20,14,.09);color:#171717}
+.pdm-game-art{height:150px;display:grid;place-items:center;padding:12px;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.14),transparent 55%),linear-gradient(135deg,#171717,#292824 65%,#51432d)}
+.pdm-game-art svg{display:block;width:100%;height:100%;max-width:320px}
+.pdm-game-copy{padding:14px}
+.pdm-game-tag{font-size:9px;letter-spacing:1.1px;font-weight:900;color:#9a793d}
+.pdm-game-copy h3{margin:7px 0 3px;font-size:16px;line-height:1.25;color:#171717}
+.pdm-game-copy p{margin:0 0 13px;color:#777;font-size:12px}
+.pdm-game-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;padding:9px 10px;border:1px solid #b89452;border-radius:11px;background:linear-gradient(120deg,#171717,#34312b);color:#f5e5bd;text-decoration:none;text-align:center;font-size:12px;font-weight:850}
+.pdm-game-btn.is-disabled,.pdm-game-btn:disabled{opacity:.58;cursor:not-allowed;background:#dedbd3;color:#666;border-color:#c9c4b8}
+.pdm-games-note{margin:16px 2px 0;padding:12px 13px;border-left:3px solid #b89452;background:rgba(255,255,255,.62);color:#777;font-size:11px;line-height:1.5}
+.pdm-games-menu-entry .pdm-game-menu-icon{background:linear-gradient(135deg,#b89452,#f1d99d)!important;color:#171717}
+@media(max-width:420px){.pdm-games-grid{gap:10px}.pdm-game-art{height:118px;padding:8px}.pdm-game-copy{padding:11px}.pdm-game-copy h3{font-size:14px}.pdm-game-btn{font-size:11px}}
+@media(min-width:700px){.pdm-games-panel{padding-left:24px!important;padding-right:24px!important}.pdm-games-grid{gap:18px}.pdm-game-art{height:190px}}
