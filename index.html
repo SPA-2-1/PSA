@@ -8360,5 +8360,20 @@ function renderFishing(){const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}
 @media(min-width:601px){body{background:#f1f1ef!important;color:#171819!important}.banner.hero-banner{background:radial-gradient(ellipse at 78% 40%,#665431 0,#29251e 28%,transparent 55%),linear-gradient(120deg,#111213,#202123 60%,#090a0b)!important;border:1px solid #c6a45b!important}}
 </style>
 
+
+<style id="psa-hero-overlap-hotfix">
+@media(max-width:600px){
+ .banner.hero-banner h1{
+  font-size:clamp(34px,9vw,40px)!important;
+  line-height:.84!important;
+  transform:translateY(-7px)!important;
+  letter-spacing:-.065em!important;
+ }
+ .banner.hero-banner .hero-actions{bottom:5%!important}
+ .banner.hero-banner .hero-actions .btn{height:31px!important;min-height:31px!important}
+ #shop.panel{padding-bottom:calc(145px + env(safe-area-inset-bottom))!important}
+}
+</style>
+
 </body>
 </html>
