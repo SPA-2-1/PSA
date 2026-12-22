@@ -4177,20 +4177,7 @@ function renderFishing(){const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}
 
 
 
-<script id="psa-remove-legacy-welcome-overlay">
-(function(){
-  function removeLegacyWelcome(){
-    var modal=document.getElementById('welcomeModal');
-    if(modal) modal.remove();
-  }
-  removeLegacyWelcome();
-  if(document.body){
-    new MutationObserver(removeLegacyWelcome).observe(document.body,{childList:true,subtree:true});
-  }else{
-    document.addEventListener('DOMContentLoaded',removeLegacyWelcome,{once:true});
-  }
-})();
-</script>
+<!-- Removed duplicate legacy MutationObserver; psa-overlay-guard-v13-js handles legacy splash nodes. -->
 
 
 
