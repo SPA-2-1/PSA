@@ -4495,6 +4495,258 @@ button,a{ -webkit-tap-highlight-color:transparent}
 }
 </style>
 
+<style>
+#welcomeModal{position:fixed;inset:0;z-index:100020;display:grid;place-items:center;padding:16px;background:rgba(8,8,9,.78)!important;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-sizing:border-box}
+#welcomeModal .psa-welcome-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,430px);max-height:min(92dvh,780px);overflow-y:auto;box-sizing:border-box;padding:0 25px 26px!important;border:1px solid #c6a45b!important;border-radius:28px!important;text-align:center;color:#151412!important;background:linear-gradient(145deg,#fff 0%,#f3f1eb 48%,#e6e2d8 100%)!important;box-shadow:0 25px 80px #0009,inset 0 1px #fff!important;animation:psaWelcomeIn .3s ease-out}
+#welcomeModal .psa-welcome-card:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 23%,#fff 0%,#fff0 56%),linear-gradient(130deg,transparent 54%,#c6a45b13 55%,transparent 72%)}
+#welcomeModal .psa-welcome-art{position:relative;margin:0 -25px 8px;height:240px;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#fff 0%,#e7e4dc 56%,#d0cbc0 100%)}
+#welcomeModal .psa-welcome-art:before{content:"";position:absolute;left:-12%;right:-12%;bottom:-66px;height:125px;border-top:3px solid #c6a45b;border-radius:50%;transform:rotate(-7deg);box-shadow:0 -7px 0 #171717,0 -11px 0 #c6a45b}
+#welcomeModal .psa-welcome-art:after{content:"";position:absolute;left:-8%;right:-8%;bottom:-94px;height:145px;background:linear-gradient(165deg,#111 0 36%,#c6a45b 37% 40%,#292725 42% 100%);clip-path:polygon(0 30%,28% 58%,55% 34%,76% 62%,100% 22%,100% 100%,0 100%)}
+#welcomeModal .psa-welcome-kicker{position:relative;z-index:2;padding-top:28px;font:800 11px/1.4 system-ui,sans-serif;letter-spacing:4px;color:#191817!important}
+#welcomeModal .psa-welcome-laurel{position:absolute;top:20px;color:#a9843e;font:28px Georgia,serif}
+#welcomeModal .psa-welcome-laurel.left{left:12%}.psa-welcome-laurel.right{right:12%}
+#welcomeModal .psa-welcome-logo{position:absolute;left:50%;top:83px;transform:translateX(-50%);width:86%;height:128px;display:grid;place-items:center}
+#welcomeModal .psa-welcome-logo svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 4px #0004)}
+#welcomeModal .psa-welcome-title{font:italic 900 clamp(38px,11vw,58px)/1 Georgia,serif;letter-spacing:-3px;fill:#171513;stroke:#c6a45b;stroke-width:1.5px;paint-order:stroke fill}
+#welcomeModal .psa-welcome-heading{font:italic 850 clamp(24px,6.5vw,31px)/1.18 system-ui,sans-serif;letter-spacing:-1px;color:#111!important;margin:8px 0 14px!important}
+#welcomeModal .psa-welcome-heading span{background:linear-gradient(180deg,#f4dfaa,#b58a3c 65%,#76531d);-webkit-background-clip:text;background-clip:text;color:transparent}
+#welcomeModal .psa-welcome-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 17px;width:76%}
+#welcomeModal .psa-welcome-rule:before,#welcomeModal .psa-welcome-rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#a78037)}
+#welcomeModal .psa-welcome-rule:after{background:linear-gradient(90deg,#a78037,transparent)}
+#welcomeModal .psa-welcome-rule i{width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,#f5dfa2,#9c702b);border:1px solid #fff;box-shadow:0 1px 4px #0004}
+#welcomeModal .psa-welcome-card p{max-width:350px;margin:0 auto 22px!important;font:400 14.5px/1.55 system-ui,sans-serif!important;color:#292825!important;text-align:center;overflow-wrap:break-word}
+#welcomeModal .psa-welcome-start{position:relative;display:flex!important;align-items:center;justify-content:center;gap:14px;width:100%;min-height:62px;padding:13px 20px!important;border:2px solid #d8b76e!important;border-radius:999px!important;background:linear-gradient(180deg,#2a2927,#090909 58%,#1d1c1a)!important;color:#fff!important;font:800 17px/1.2 system-ui,sans-serif!important;box-shadow:0 5px 0 #8d682d,0 10px 20px #0003,inset 0 1px #fff6!important;cursor:pointer}
+#welcomeModal .psa-welcome-rocket{font-size:23px;filter:drop-shadow(0 2px 2px #000)}
+#welcomeModal .psa-welcome-arrow{color:#e8c779;font-size:27px;margin-left:auto}
+#welcomeModal .psa-welcome-close{position:absolute;z-index:5;top:14px;right:14px;width:38px;height:38px;border:1px solid #b18b48!important;border-radius:50%!important;background:linear-gradient(145deg,#fff,#e4dfd2)!important;color:#171717!important;font-size:25px!important;line-height:1!important;box-shadow:0 2px 6px #0003!important;cursor:pointer}
+@keyframes psaWelcomeIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){#welcomeModal{padding:12px!important}#welcomeModal .psa-welcome-card{border-radius:23px!important;padding:0 19px 22px!important}#welcomeModal .psa-welcome-art{margin:0 -19px 7px;height:215px}#welcomeModal .psa-welcome-logo{top:74px;height:116px}#welcomeModal .psa-welcome-kicker{padding-top:24px}#welcomeModal .psa-welcome-card p{font-size:13.5px!important;margin-bottom:18px!important}#welcomeModal .psa-welcome-start{min-height:57px;font-size:15px!important}}
+</style>
+<style>body{font-family:Arial;margin:0;padding:24px;background:#100b19;color:white}main{max-width:760px;margin:auto;padding:24px;border-radius:18px;background:#211431}button{padding:12px 18px;border:0;border-radius:10px;background:#a33bd3;color:white}</style>
+<style id="spa-obsidian-gold-final">\n
+/* OBSIDIAN GOLD — final global component pass */
+:root{--og-obsidian:#171717;--og-charcoal:#222;--og-gold:#c6a45b;--og-gold-light:#e0c783;--og-gold-deep:#92733c;--og-silver:#f4f4f2;--og-steel:#aeb3b8;--og-ink:#242424;--og-muted:#777b80;--og-line:#d8d9d8}
+html{color-scheme:light}
+body{background:var(--og-silver)!important;color:var(--og-ink)!important}
+header,.bottom{background:rgba(244,244,242,.98)!important;color:var(--og-ink)!important;border-color:var(--og-line)!important;box-shadow:0 5px 18px #17171710!important;backdrop-filter:blur(16px)}
+.logo,.logo span{color:#171717!important}.logo span{color:#92733c!important}
+.card,#products .product,.account-tile,.random-info,.chatbox,.message{background:#fff!important;color:#242424!important;border:1px solid var(--og-line)!important;box-shadow:0 8px 22px #1717170e!important}
+.card h2,.card h3,.panel h2,.panel h3,.info{color:#242424!important}
+.banner,.hero-banner,.seller-commission,.wallet-balance{position:relative;overflow:hidden;color:#fff!important;background:linear-gradient(120deg,#171717,#292929 58%,#51452e)!important;border:1px solid #c6a45b!important;box-shadow:0 14px 32px #17171720!important}
+.banner:after,.hero-banner:after{content:"";position:absolute;right:-38px;top:-75px;width:210px;height:210px;border:1px solid #e0c78388;border-radius:38%;transform:rotate(34deg);box-shadow:inset 0 0 0 18px #c6a45b12,inset 0 0 0 38px #ffffff08;pointer-events:none}
+.banner h1,.hero-banner h1,.hero-banner p{color:#fff!important}.hero-kicker,.eyebrow{color:#e0c783!important}
+.hero-primary,.btn,.buy,.wallet-action,.pdm-menu-trigger,.pdm-drawer-auth{background:linear-gradient(135deg,#c6a45b,#a98746)!important;color:#171717!important;border:1px solid #92733c!important;box-shadow:0 4px 10px #17171712!important}
+.hero-secondary{background:#ffffff18!important;color:#fff!important;border:1px solid #ffffff55!important}
+.hero-pills span{background:#ffffff16!important;border:1px solid #e0c78355!important;color:#f7f4ed!important}
+.muted,.notice,.old,.promo-strip{color:#777b80!important}.promo-dot{background:#c6a45b!important;box-shadow:none!important}.promo-sep{color:#92733c!important}
+.category,.tag,.game-category{background:#fff!important;color:#424242!important;border:1px solid #d8d9d8!important;box-shadow:none!important}
+.category.active,.game-category.active{background:#f4ead2!important;color:#765b27!important;border:1px solid #c6a45b!important;box-shadow:inset 0 0 0 1px #c6a45b26!important}
+.search input,.field input,.field select,.field textarea,.chatinput input{background:#fff!important;color:#242424!important;border:1px solid #cfd1d1!important}
+input::placeholder,textarea::placeholder{color:#92969a!important}.field label{color:#55595d!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #c6a45b40!important;border-color:#c6a45b!important}
+.price{color:#8a6a2e!important}.thumb,.thumb.pink,.thumb.gold{background:linear-gradient(145deg,#292929,#6c5935)!important;color:#f8f5ec!important}
+.bottom button{color:#55595d!important;text-shadow:none!important}.bottom button.active{color:#8a6a2e!important}
+.bottom.pdm-icon-nav{background:rgba(244,244,242,.98)!important;border-top:1px solid #d8d9d8!important;box-shadow:0 -5px 18px #17171712!important}
+.bottom.pdm-icon-nav button img,.bottom.pdm-icon-nav button.active img{filter:none!important}
+.chatbox{background:#f1f1ef!important;border-color:#d8d9d8!important}.message,.message.mine{background:#fff!important;color:#242424!important;border:1px solid #d8d9d8!important;box-shadow:none!important}.message:before{content:none!important}
+.pdm-side-drawer{background:linear-gradient(160deg,#171717,#292929 70%,#3a3325)!important;border-right:1px solid #c6a45b!important;box-shadow:12px 0 32px #0003!important}
+.pdm-drawer-top,.pdm-drawer-social{border-color:#c6a45b66!important}.pdm-drawer-account{background:linear-gradient(120deg,#292929,#5b4b2d)!important;border-color:#c6a45b!important}
+.pdm-drawer-links button{color:#f4f4f2!important}.pdm-drawer-links button:hover,.pdm-drawer-links button:active{background:#c6a45b26!important;border-color:#c6a45b66!important;color:#e0c783!important}
+.pdm-drawer-social-title{color:#e0c783!important}
+#adminOrdersBox,#adminProductsBox,#adminWalletBox{background:#f4f4f2!important;color:#222!important}
+#adminOrdersBox h2,#adminProductsBox h2,#adminWalletBox h2{color:#765b27!important}
+#adminOrdersBox button,#adminProductsBox button,#adminWalletBox button{background:#c6a45b!important;color:#171717!important;border:1px solid #92733c!important;box-shadow:none!important}
+#adminOrdersBox>div,#adminProductsBox>div,#adminWalletBox>div{background:#fff!important;color:#222!important;border:1px solid #d8d9d8!important;box-shadow:0 5px 16px #1717170d!important}
+.match-loader strong{color:#92733c!important}.loader-orbit{animation:none!important;filter:none!important;color:#c6a45b!important}
+.match-progress{background:#dededb!important;box-shadow:none!important}.match-progress i{background:#c6a45b!important}
+.tag{background:#f4ead2!important;color:#765b27!important}.support-card{border-color:#c6a45b!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+\n</style>
+<style id="psa-obsidian-gold-global-v5">
+/* GLOBAL OBSIDIAN GOLD — all pages, tabs, tools, dialogs and dynamic components */
+:root{
+ --primary:#c6a45b!important;--primary-color:#c6a45b!important;--accent:#c6a45b!important;
+ --accent-color:#c6a45b!important;--neon:#c6a45b!important;--glow:#c6a45b!important;
+ --purple:#c6a45b!important;--pink:#c6a45b!important;--violet:#c6a45b!important;
+ --psa-purple:#c6a45b!important;--psa-purple-2:#9b783b!important;
+ --gold:#c6a45b!important;--gold-light:#f1d995!important;
+ --og-black:#111214;--og-charcoal:#202123;--og-silver:#f1f1ef;--og-white:#fff;
+}
+html,body{background:#efefed!important;color:#191a1b!important}
+body{
+ background:
+  radial-gradient(ellipse at 8% 0%,#fff 0%,transparent 42%),
+  repeating-linear-gradient(132deg,transparent 0 100px,#c6a45b0a 101px,transparent 104px),
+  linear-gradient(145deg,#fafaf8 0%,#e9e9e6 52%,#f7f7f5 100%)!important;
+ color:#191a1b!important;
+}
+body:before,body:after{filter:none!important;box-shadow:none!important}
+header,.pdm-main-header,.bottom,.pdm-icon-nav{
+ color:#191a1b!important;border-color:#d7d4cc!important;
+}
+button,a,.btn,[role="button"]{text-shadow:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:2px solid #c6a45b!important;outline-offset:2px!important;
+}
+input,select,textarea{
+ accent-color:#b38c42!important;
+}
+input[type="checkbox"],input[type="radio"],input[type="range"]{accent-color:#b38c42!important}
+input::placeholder,textarea::placeholder{color:#858580!important}
+hr{border-color:#d5d1c8!important}
+.panel,.tab-content,.page,.section,.content-section,.dashboard,.admin-section{
+ color:#202123!important;
+}
+.panel h1,.panel h2,.panel h3,.panel h4,.tab-content h1,.tab-content h2,.tab-content h3,
+.section h1,.section h2,.section h3,.admin-section h2,.admin-section h3{
+ color:#191a1b!important;
+}
+.card,.product,.product-card,.account-tile,.support-card,.service-card,.tool-card,
+.stat-card,.dashboard-card,.admin-card,.feature-card,.wallet-card,.order-card,
+.notification-card,.booking-card,.mmo-card,.video-card,.goal-card,.expense-card,
+.game-card,.team-card,.profile-card,.setting-card,.history-card,.transaction-card{
+ background:linear-gradient(145deg,#fff 0%,#f0f0ed 72%,#e5e4df 100%)!important;
+ color:#202123!important;border:1px solid #d6d2c8!important;
+ border-radius:18px!important;box-shadow:0 6px 18px #11111110!important;
+}
+.card h1,.card h2,.card h3,.card h4,.product h2,.product h3,.product-card h2,
+.product-card h3,.service-card h2,.service-card h3,.tool-card h2,.tool-card h3{
+ color:#191a1b!important;
+}
+.card p,.product p,.product-card p,.service-card p,.tool-card p{color:#555650!important}
+.card.dark,.dark-card,.card[data-theme="dark"],.admin-dark-card,
+#chat .chatbox,.chatbox,.pdm-side-drawer{
+ background:linear-gradient(145deg,#111214 0%,#262729 70%,#171819 100%)!important;
+ color:#f5f3ed!important;border:1px solid #b99650!important;
+}
+.card.dark h1,.card.dark h2,.card.dark h3,.dark-card h2,.dark-card h3,
+.pdm-side-drawer h2,.pdm-side-drawer h3{color:#efd797!important}
+.btn,.button,.primary-btn,.submit-btn,.buy,.wallet-action,.action-button,
+.panel button.primary,.panel .btn{
+ background:linear-gradient(135deg,#171819 0%,#363738 100%)!important;
+ color:#f1d995!important;border:1px solid #c6a45b!important;
+ box-shadow:0 4px 12px #11111118!important;
+}
+.btn.gold,.button.gold,.gold-btn,.hero-primary,.btn-primary{
+ background:linear-gradient(145deg,#fff0bd 0%,#d4b36c 48%,#9a7536 100%)!important;
+ color:#171614!important;border:1px solid #f6e3af!important;
+}
+.btn.secondary,.button.secondary,.btn-light,.secondary-btn{
+ background:linear-gradient(145deg,#fff,#e7e7e3)!important;
+ color:#202123!important;border:1px solid #d5d1c8!important;
+}
+.badge,.tag,.chip,.status-pill{
+ background:#f3ead5!important;color:#765a25!important;border:1px solid #d2b875!important;
+}
+.price,.amount-gold,.text-gold,.accent-text{color:#96722f!important}
+.muted,.subtext,.help-text{color:#777873!important}
+.field label,.form-label,label{color:#42433f!important}
+.field input,.field select,.field textarea,input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,textarea{
+ border-color:#d2cfc6!important;color:#202123!important;
+}
+.search,.search-box,.filter-bar,.toolbar{
+ background:linear-gradient(145deg,#fff,#e9e9e5)!important;
+ border-color:#d7d3ca!important;color:#202123!important;
+}
+.category,.filter-chip,.tab-button,.filter-btn{
+ background:linear-gradient(145deg,#fff,#e9e9e5)!important;color:#282925!important;
+ border:1px solid #d5d1c8!important;box-shadow:0 2px 7px #1111110c!important;
+}
+.category.active,.filter-chip.active,.tab-button.active,.filter-btn.active,
+[aria-selected="true"]{
+ background:linear-gradient(145deg,#171819,#303133)!important;color:#efd797!important;
+ border:1px solid #c6a45b!important;
+}
+.bottom.pdm-icon-nav,nav.bottom.pdm-icon-nav,.pdm-icon-nav{
+ background:rgba(248,248,246,.97)!important;border:1px solid #d2c8ad!important;
+ box-shadow:0 8px 24px #1111111c!important;backdrop-filter:blur(18px)!important;
+}
+.bottom.pdm-icon-nav button,.pdm-icon-nav button{color:#252623!important}
+.bottom.pdm-icon-nav button.active,.pdm-icon-nav button.active{
+ background:linear-gradient(145deg,#111214,#303133)!important;color:#efd797!important;
+ border:1px solid #c6a45b!important;
+}
+.bottom.pdm-icon-nav img,.bottom.pdm-icon-nav svg,.pdm-icon-nav img,.pdm-icon-nav svg,
+.psa-header-actions img,.psa-header-actions svg{
+ filter:grayscale(1) sepia(.65) saturate(1.5) contrast(1.05)!important;
+}
+.bottom.pdm-icon-nav button.active img,.bottom.pdm-icon-nav button.active svg,
+.pdm-icon-nav button.active img,.pdm-icon-nav button.active svg{
+ filter:grayscale(1) sepia(1) saturate(2.2) brightness(.9)!important;
+}
+img[src*="purple"],img[src*="violet"],img[src*="neon"]{
+ filter:grayscale(1) sepia(.8) saturate(1.5)!important;
+}
+/* Remove residual neon/glow effects while retaining subtle depth. */
+[class*="neon"],[class*="purple-glow"],[class*="pink-glow"],[class*="violet-glow"],
+[class*="glow-effect"],.neon-text,.neon-border{
+ text-shadow:none!important;
+}
+[class*="neon"],[class*="purple-glow"],[class*="pink-glow"],[class*="violet-glow"]{
+ box-shadow:0 4px 14px #11111112!important;
+}
+#psaServiceCatalog .psa-service-card[data-service="finance"]{
+ background:linear-gradient(145deg,#101112,#292a2b 70%,#111)!important;
+ background-image:linear-gradient(145deg,#101112,#292a2b 70%,#111)!important;
+ color:#fff!important;position:relative!important;overflow:hidden!important;
+ border:1px solid #c6a45b!important;border-radius:23px!important;
+}
+#psaServiceCatalog .psa-service-card[data-service="finance"]>div{
+ position:relative!important;inset:auto!important;z-index:3!important;
+ display:block!important;padding:0!important;
+}
+#psaServiceCatalog .psa-service-card[data-service="finance"]>div h3,
+#psaServiceCatalog .psa-service-card[data-service="finance"]>div p{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#f0d58f!important;
+}
+#psaServiceCatalog .psa-service-card[data-service="finance"]>div p{color:#f5f2ea!important}
+#psaServiceCatalog .psa-service-card[data-service="finance"]>div a{
+ position:relative!important;inset:auto!important;display:inline-grid!important;
+ width:32px!important;height:32px!important;opacity:1!important;visibility:visible!important;
+ background:linear-gradient(145deg,#fff0bd,#c6a45b)!important;color:#111!important;
+ border:1px solid #f7e5b3!important;border-radius:50%!important;
+}
+#psaServiceCatalog .psa-service-card[data-service="finance"]>.psa-art{
+ display:block!important;position:absolute!important;right:7px!important;bottom:5px!important;
+ width:46%!important;height:72%!important;opacity:1!important;visibility:visible!important;
+ filter:sepia(1) saturate(1.4) hue-rotate(355deg) contrast(1.1) drop-shadow(0 6px 8px #0008)!important;
+}
+#psaServiceCatalog .psa-service-card[data-service="finance"]>.psa-art svg{display:block!important;width:100%!important;height:100%!important}
+#psaServiceCatalog .psa-service-card[data-service="finance"]:before,
+#psaServiceCatalog .psa-service-card[data-service="finance"]:after{display:block!important;content:""!important;pointer-events:none!important}
+#psaServiceCatalog .psa-service-card[data-service="finance"]:after{
+ position:absolute!important;inset:0!important;border-radius:inherit!important;
+ background:linear-gradient(120deg,#ffffff0d,transparent 55%,#c6a45b12)!important;
+}
+#psaServiceCatalog .psa-service-card[data-service="finance"]{color:#fff!important}
+#psaServiceCatalog .psa-service-card[data-service="finance"] h3{max-width:70%!important}
+#psaServiceCatalog .psa-service-card[data-service="finance"] p{max-width:72%!important}
+#psaServiceCatalog .psa-service-card .psa-art svg stop:first-child{stop-color:#f5dfaa}
+#psaServiceCatalog .psa-service-card .psa-art svg stop:last-child{stop-color:#98732f}
+/* Global overlays, dialogs, popups and admin tools */
+.modal,.modal-content,.dialog,.dialog-content,.popup,.popup-content,
+.pdm-service-modal,.pdm-service-modal-card,.pdm-feature-overlay,
+.admin-modal,.sheet,.drawer-content{
+ background:linear-gradient(145deg,#fff,#e9e9e5)!important;color:#202123!important;
+ border:1px solid #c6a45b!important;box-shadow:0 14px 40px #0003!important;
+}
+.modal h1,.modal h2,.modal h3,.dialog h2,.dialog h3,.popup h2,.popup h3{color:#171819!important}
+.modal .btn,.dialog .btn,.popup .btn{background:linear-gradient(135deg,#171819,#363738)!important;color:#f1d995!important;border-color:#c6a45b!important}
+#chat .message,.message{background:#e9e9e6!important;color:#202123!important;border:1px solid #d1c7ae!important}
+#chat .message.mine,.message.mine{background:linear-gradient(135deg,#9a7536,#d5b66e)!important;color:#171614!important}
+table{border-color:#d8d4cb!important}
+th{background:#202123!important;color:#efd797!important}
+td{color:#252623!important;border-color:#dedbd3!important}
+progress::-webkit-progress-value{background:#c6a45b!important}
+progress::-moz-progress-bar{background:#c6a45b!important}
+@media(max-width:600px){
+ .panel,.tab-content{color:#202123!important}
+ .card,.product-card,.tool-card,.stat-card,.dashboard-card{border-radius:17px!important}
+ .pdm-icon-nav{border-radius:26px!important}
+}
+</style>
 </head>
 <body>
 <div class="pdm-service-modal" id="pdmServiceModal" role="dialog" aria-modal="true" aria-labelledby="pdmServiceTitle" onclick="if(event.target===this)pdmCloseServiceModal()">
@@ -6279,33 +6531,7 @@ async function showPdmWelcome(){
   }catch(e){}
   const box=document.createElement('div');
   box.id='welcomeModal';
-  box.innerHTML=`<style>
-#welcomeModal{position:fixed;inset:0;z-index:100020;display:grid;place-items:center;padding:16px;background:rgba(8,8,9,.78)!important;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-sizing:border-box}
-#welcomeModal .psa-welcome-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,430px);max-height:min(92dvh,780px);overflow-y:auto;box-sizing:border-box;padding:0 25px 26px!important;border:1px solid #c6a45b!important;border-radius:28px!important;text-align:center;color:#151412!important;background:linear-gradient(145deg,#fff 0%,#f3f1eb 48%,#e6e2d8 100%)!important;box-shadow:0 25px 80px #0009,inset 0 1px #fff!important;animation:psaWelcomeIn .3s ease-out}
-#welcomeModal .psa-welcome-card:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 23%,#fff 0%,#fff0 56%),linear-gradient(130deg,transparent 54%,#c6a45b13 55%,transparent 72%)}
-#welcomeModal .psa-welcome-art{position:relative;margin:0 -25px 8px;height:240px;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#fff 0%,#e7e4dc 56%,#d0cbc0 100%)}
-#welcomeModal .psa-welcome-art:before{content:"";position:absolute;left:-12%;right:-12%;bottom:-66px;height:125px;border-top:3px solid #c6a45b;border-radius:50%;transform:rotate(-7deg);box-shadow:0 -7px 0 #171717,0 -11px 0 #c6a45b}
-#welcomeModal .psa-welcome-art:after{content:"";position:absolute;left:-8%;right:-8%;bottom:-94px;height:145px;background:linear-gradient(165deg,#111 0 36%,#c6a45b 37% 40%,#292725 42% 100%);clip-path:polygon(0 30%,28% 58%,55% 34%,76% 62%,100% 22%,100% 100%,0 100%)}
-#welcomeModal .psa-welcome-kicker{position:relative;z-index:2;padding-top:28px;font:800 11px/1.4 system-ui,sans-serif;letter-spacing:4px;color:#191817!important}
-#welcomeModal .psa-welcome-laurel{position:absolute;top:20px;color:#a9843e;font:28px Georgia,serif}
-#welcomeModal .psa-welcome-laurel.left{left:12%}.psa-welcome-laurel.right{right:12%}
-#welcomeModal .psa-welcome-logo{position:absolute;left:50%;top:83px;transform:translateX(-50%);width:86%;height:128px;display:grid;place-items:center}
-#welcomeModal .psa-welcome-logo svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 4px #0004)}
-#welcomeModal .psa-welcome-title{font:italic 900 clamp(38px,11vw,58px)/1 Georgia,serif;letter-spacing:-3px;fill:#171513;stroke:#c6a45b;stroke-width:1.5px;paint-order:stroke fill}
-#welcomeModal .psa-welcome-heading{font:italic 850 clamp(24px,6.5vw,31px)/1.18 system-ui,sans-serif;letter-spacing:-1px;color:#111!important;margin:8px 0 14px!important}
-#welcomeModal .psa-welcome-heading span{background:linear-gradient(180deg,#f4dfaa,#b58a3c 65%,#76531d);-webkit-background-clip:text;background-clip:text;color:transparent}
-#welcomeModal .psa-welcome-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 17px;width:76%}
-#welcomeModal .psa-welcome-rule:before,#welcomeModal .psa-welcome-rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#a78037)}
-#welcomeModal .psa-welcome-rule:after{background:linear-gradient(90deg,#a78037,transparent)}
-#welcomeModal .psa-welcome-rule i{width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,#f5dfa2,#9c702b);border:1px solid #fff;box-shadow:0 1px 4px #0004}
-#welcomeModal .psa-welcome-card p{max-width:350px;margin:0 auto 22px!important;font:400 14.5px/1.55 system-ui,sans-serif!important;color:#292825!important;text-align:center;overflow-wrap:break-word}
-#welcomeModal .psa-welcome-start{position:relative;display:flex!important;align-items:center;justify-content:center;gap:14px;width:100%;min-height:62px;padding:13px 20px!important;border:2px solid #d8b76e!important;border-radius:999px!important;background:linear-gradient(180deg,#2a2927,#090909 58%,#1d1c1a)!important;color:#fff!important;font:800 17px/1.2 system-ui,sans-serif!important;box-shadow:0 5px 0 #8d682d,0 10px 20px #0003,inset 0 1px #fff6!important;cursor:pointer}
-#welcomeModal .psa-welcome-rocket{font-size:23px;filter:drop-shadow(0 2px 2px #000)}
-#welcomeModal .psa-welcome-arrow{color:#e8c779;font-size:27px;margin-left:auto}
-#welcomeModal .psa-welcome-close{position:absolute;z-index:5;top:14px;right:14px;width:38px;height:38px;border:1px solid #b18b48!important;border-radius:50%!important;background:linear-gradient(145deg,#fff,#e4dfd2)!important;color:#171717!important;font-size:25px!important;line-height:1!important;box-shadow:0 2px 6px #0003!important;cursor:pointer}
-@keyframes psaWelcomeIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:480px){#welcomeModal{padding:12px!important}#welcomeModal .psa-welcome-card{border-radius:23px!important;padding:0 19px 22px!important}#welcomeModal .psa-welcome-art{margin:0 -19px 7px;height:215px}#welcomeModal .psa-welcome-logo{top:74px;height:116px}#welcomeModal .psa-welcome-kicker{padding-top:24px}#welcomeModal .psa-welcome-card p{font-size:13.5px!important;margin-bottom:18px!important}#welcomeModal .psa-welcome-start{min-height:57px;font-size:15px!important}}
-</style>
+  box.innerHTML=`
 <div class="psa-welcome-card">
 <button class="psa-welcome-close" aria-label="Đóng" onclick="document.getElementById('welcomeModal')?.remove()">×</button>
 <div class="psa-welcome-art">
@@ -6482,45 +6708,7 @@ function music(){setBody(`<p>Tạo ý tưởng bài hát, lời bài hát và c�
 window.pdmMusicDraft=()=>{const theme=get('musicTheme');if(!theme)return alert('Nhập chủ đề bài hát.');const title=get('musicTitle')||'Bài hát mới';const text=`${title}\nThể loại: ${get('musicGenre')} · Giọng: ${get('musicVoice')} · Ngôn ngữ: ${get('musicLang')}\n\n[Verse 1]\nKể câu chuyện: ${theme}\n\n[Pre-Chorus]\nTăng cảm xúc và dẫn vào điệp khúc.\n\n[Chorus]\nViết câu chủ đề ngắn, dễ nhớ, lặp lại tự nhiên.\n\n[Verse 2]\nMở rộng câu chuyện bằng một góc nhìn mới.\n\n[Bridge]\nĐẩy cảm xúc lên cao rồi trở về điệp khúc.`;$('musicOut').innerHTML=`<div class="pdm-svc-card"><h4>Bản nháp</h4><pre style="white-space:pre-wrap;color:#fff">${esc(text)}</pre>${btn('Tải lời bài hát TXT','pdmDownloadText(\'phats-loi-bai-hat.txt\',document.querySelector(\'#musicOut pre\').textContent)')}</div>`;};
 window.pdmDownloadText=(name,text)=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
 function codeAI(){setBody(`<p>Mô tả công cụ hoặc website muốn xây dựng. Bot sẽ tạo bộ mã khởi đầu có thể tải về. Không nhập mật khẩu, API key hoặc dữ liệu bí mật.</p>${field('Tên dự án','codeName','Ví dụ: landing page bán hàng')}${select('Loại tệp','codeType',['HTML','TXT','JavaScript'])}${area('Yêu cầu chi tiết','codeReq','Mô tả giao diện, chức năng, màu sắc, nền tảng...')}${btn('Tạo mã nguồn mẫu','pdmGenerateCode()')}<div id="codeOut"></div>`)}
-window.pdmGenerateCode=()=>{const name=get('codeName'),req=get('codeReq'),type=get('codeType');if(!req)return alert('Hãy mô tả yêu cầu.');let code;if(type==='HTML')code=`<!doctype html>\n<html lang="vi">\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name||'Dự án mới'}</title><style>body{font-family:Arial;margin:0;padding:24px;background:#100b19;color:white}main{max-width:760px;margin:auto;padding:24px;border-radius:18px;background:#211431}button{padding:12px 18px;border:0;border-radius:10px;background:#a33bd3;color:white}</style>\n<style id="spa-obsidian-gold-final">\n
-/* OBSIDIAN GOLD — final global component pass */
-:root{--og-obsidian:#171717;--og-charcoal:#222;--og-gold:#c6a45b;--og-gold-light:#e0c783;--og-gold-deep:#92733c;--og-silver:#f4f4f2;--og-steel:#aeb3b8;--og-ink:#242424;--og-muted:#777b80;--og-line:#d8d9d8}
-html{color-scheme:light}
-body{background:var(--og-silver)!important;color:var(--og-ink)!important}
-header,.bottom{background:rgba(244,244,242,.98)!important;color:var(--og-ink)!important;border-color:var(--og-line)!important;box-shadow:0 5px 18px #17171710!important;backdrop-filter:blur(16px)}
-.logo,.logo span{color:#171717!important}.logo span{color:#92733c!important}
-.card,#products .product,.account-tile,.random-info,.chatbox,.message{background:#fff!important;color:#242424!important;border:1px solid var(--og-line)!important;box-shadow:0 8px 22px #1717170e!important}
-.card h2,.card h3,.panel h2,.panel h3,.info{color:#242424!important}
-.banner,.hero-banner,.seller-commission,.wallet-balance{position:relative;overflow:hidden;color:#fff!important;background:linear-gradient(120deg,#171717,#292929 58%,#51452e)!important;border:1px solid #c6a45b!important;box-shadow:0 14px 32px #17171720!important}
-.banner:after,.hero-banner:after{content:"";position:absolute;right:-38px;top:-75px;width:210px;height:210px;border:1px solid #e0c78388;border-radius:38%;transform:rotate(34deg);box-shadow:inset 0 0 0 18px #c6a45b12,inset 0 0 0 38px #ffffff08;pointer-events:none}
-.banner h1,.hero-banner h1,.hero-banner p{color:#fff!important}.hero-kicker,.eyebrow{color:#e0c783!important}
-.hero-primary,.btn,.buy,.wallet-action,.pdm-menu-trigger,.pdm-drawer-auth{background:linear-gradient(135deg,#c6a45b,#a98746)!important;color:#171717!important;border:1px solid #92733c!important;box-shadow:0 4px 10px #17171712!important}
-.hero-secondary{background:#ffffff18!important;color:#fff!important;border:1px solid #ffffff55!important}
-.hero-pills span{background:#ffffff16!important;border:1px solid #e0c78355!important;color:#f7f4ed!important}
-.muted,.notice,.old,.promo-strip{color:#777b80!important}.promo-dot{background:#c6a45b!important;box-shadow:none!important}.promo-sep{color:#92733c!important}
-.category,.tag,.game-category{background:#fff!important;color:#424242!important;border:1px solid #d8d9d8!important;box-shadow:none!important}
-.category.active,.game-category.active{background:#f4ead2!important;color:#765b27!important;border:1px solid #c6a45b!important;box-shadow:inset 0 0 0 1px #c6a45b26!important}
-.search input,.field input,.field select,.field textarea,.chatinput input{background:#fff!important;color:#242424!important;border:1px solid #cfd1d1!important}
-input::placeholder,textarea::placeholder{color:#92969a!important}.field label{color:#55595d!important}
-input:focus,select:focus,textarea:focus{outline:2px solid #c6a45b40!important;border-color:#c6a45b!important}
-.price{color:#8a6a2e!important}.thumb,.thumb.pink,.thumb.gold{background:linear-gradient(145deg,#292929,#6c5935)!important;color:#f8f5ec!important}
-.bottom button{color:#55595d!important;text-shadow:none!important}.bottom button.active{color:#8a6a2e!important}
-.bottom.pdm-icon-nav{background:rgba(244,244,242,.98)!important;border-top:1px solid #d8d9d8!important;box-shadow:0 -5px 18px #17171712!important}
-.bottom.pdm-icon-nav button img,.bottom.pdm-icon-nav button.active img{filter:none!important}
-.chatbox{background:#f1f1ef!important;border-color:#d8d9d8!important}.message,.message.mine{background:#fff!important;color:#242424!important;border:1px solid #d8d9d8!important;box-shadow:none!important}.message:before{content:none!important}
-.pdm-side-drawer{background:linear-gradient(160deg,#171717,#292929 70%,#3a3325)!important;border-right:1px solid #c6a45b!important;box-shadow:12px 0 32px #0003!important}
-.pdm-drawer-top,.pdm-drawer-social{border-color:#c6a45b66!important}.pdm-drawer-account{background:linear-gradient(120deg,#292929,#5b4b2d)!important;border-color:#c6a45b!important}
-.pdm-drawer-links button{color:#f4f4f2!important}.pdm-drawer-links button:hover,.pdm-drawer-links button:active{background:#c6a45b26!important;border-color:#c6a45b66!important;color:#e0c783!important}
-.pdm-drawer-social-title{color:#e0c783!important}
-#adminOrdersBox,#adminProductsBox,#adminWalletBox{background:#f4f4f2!important;color:#222!important}
-#adminOrdersBox h2,#adminProductsBox h2,#adminWalletBox h2{color:#765b27!important}
-#adminOrdersBox button,#adminProductsBox button,#adminWalletBox button{background:#c6a45b!important;color:#171717!important;border:1px solid #92733c!important;box-shadow:none!important}
-#adminOrdersBox>div,#adminProductsBox>div,#adminWalletBox>div{background:#fff!important;color:#222!important;border:1px solid #d8d9d8!important;box-shadow:0 5px 16px #1717170d!important}
-.match-loader strong{color:#92733c!important}.loader-orbit{animation:none!important;filter:none!important;color:#c6a45b!important}
-.match-progress{background:#dededb!important;box-shadow:none!important}.match-progress i{background:#c6a45b!important}
-.tag{background:#f4ead2!important;color:#765b27!important}.support-card{border-color:#c6a45b!important}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-\n</style>\n</head>\n<body><main><h1>${name||'Dự án mới'}</h1><p>${req.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p><button onclick="alert('Đã kết nối giao diện mẫu')">Bắt đầu</button></main><\/body><\/html>`;else code=`// ${name||'Dự án mới'}\n// Yêu cầu:\n// ${req.replace(/\n/g,'\n// ')}\n\n// TODO: Triển khai chức năng theo yêu cầu.`;$('codeOut').innerHTML=`<div class="pdm-svc-card"><h4>Mã nguồn mẫu</h4><textarea id="generatedCode" style="min-height:230px;font-family:monospace">${esc(code)}</textarea><div class="pdm-svc-actions">${btn('Tải '+type,'pdmDownloadGenerated()')}${btn('Sao chép mã','pdmCopyGenerated()',true)}</div><p class="pdm-svc-muted">Đây là mã khởi tạo theo mô tả, chưa phải mã AI chuyên sâu hay tệp ZIP hoàn chỉnh.</p></div>`;};
+window.pdmGenerateCode=()=>{const name=get('codeName'),req=get('codeReq'),type=get('codeType');if(!req)return alert('Hãy mô tả yêu cầu.');let code;if(type==='HTML')code=`<!doctype html>\n<html lang="vi">\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name||'Dự án mới'}</title>\n\n</head>\n<body><main><h1>${name||'Dự án mới'}</h1><p>${req.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p><button onclick="alert('Đã kết nối giao diện mẫu')">Bắt đầu</button></main><\/body><\/html>`;else code=`// ${name||'Dự án mới'}\n// Yêu cầu:\n// ${req.replace(/\n/g,'\n// ')}\n\n// TODO: Triển khai chức năng theo yêu cầu.`;$('codeOut').innerHTML=`<div class="pdm-svc-card"><h4>Mã nguồn mẫu</h4><textarea id="generatedCode" style="min-height:230px;font-family:monospace">${esc(code)}</textarea><div class="pdm-svc-actions">${btn('Tải '+type,'pdmDownloadGenerated()')}${btn('Sao chép mã','pdmCopyGenerated()',true)}</div><p class="pdm-svc-muted">Đây là mã khởi tạo theo mô tả, chưa phải mã AI chuyên sâu hay tệp ZIP hoàn chỉnh.</p></div>`;};
 window.pdmDownloadGenerated=()=>pdmDownloadText((get('codeName')||'phats-project').replace(/[^\w-]/g,'-')+'.'+(get('codeType')==='HTML'?'html':'txt'),$('generatedCode').value);
 window.pdmCopyGenerated=()=>navigator.clipboard?.writeText($('generatedCode').value).then(()=>alert('Đã sao chép mã.')).catch(()=>alert('Không thể sao chép trên trình duyệt này.'));
 function mmo(){let links=read('mmo',[]);setBody(`<p>Các khung quảng cáo link MMO. Quản trị viên có thể thêm tiêu đề, mô tả, ảnh và đường dẫn quảng cáo.</p><div id="mmoList" class="pdm-svc-grid">${links.map((x,i)=>`<div class="pdm-svc-card"><h4>${esc(x.title)}</h4><p>${esc(x.desc)}</p><a class="pdm-svc-btn" href="${esc(x.url)}" target="_blank" rel="noopener">Xem ưu đãi ↗</a></div>`).join('')||'<p>Chưa có quảng cáo. Chủ website có thể thêm bên dưới.</p>'}</div><details style="margin-top:14px"><summary>Quản trị quảng cáo MMO</summary>${field('Tiêu đề','mmoTitle','Tên chiến dịch')}${field('Link quảng cáo','mmoUrl','https://...','url')}${area('Mô tả','mmoDesc','Nội dung ngắn')}${btn('Thêm quảng cáo','pdmAddMmo()')}</details>`)}
