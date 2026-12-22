@@ -37,7 +37,10 @@ Deno.serve(async (req) => {
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const publishableKeysRaw = Deno.env.get("SUPABASE_PUBLISHABLE_KEYS");
+    const supabaseAnonKey = publishableKeysRaw
+      ? JSON.parse(publishableKeysRaw).default
+      : Deno.env.get("SUPABASE_ANON_KEY");
     const openaiApiKey = Deno.env.get("OPENAI_API_KEY");
     if (!supabaseUrl || !supabaseAnonKey || !openaiApiKey) {
       return new Response(JSON.stringify({ error: "Máy chủ Chat NTP chưa được cấu hình đầy đủ." }), { status: 503, headers: corsHeaders });
