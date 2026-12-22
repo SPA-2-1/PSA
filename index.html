@@ -7961,5 +7961,29 @@ function renderFishing(){const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}
 }
 </style>
 
+
+<style id="psa-mobile-gutters-refined-v26">
+@media(max-width:600px){
+ /* Slightly narrower than V25: 20px side margins on standard iPhones. */
+ header.pdm-main-header.psa-header-v2,
+ .banner.hero-banner,
+ #shop.panel{
+  width:calc(100% - 40px)!important;
+  max-width:calc(100% - 40px)!important;
+  margin-left:auto!important;margin-right:auto!important;
+  left:auto!important;right:auto!important;transform:none!important;
+  box-sizing:border-box!important
+ }
+}
+@media(max-width:360px){
+ header.pdm-main-header.psa-header-v2,
+ .banner.hero-banner,
+ #shop.panel{
+  width:calc(100% - 32px)!important;
+  max-width:calc(100% - 32px)!important
+ }
+}
+</style>
+
 </body>
 </html>
