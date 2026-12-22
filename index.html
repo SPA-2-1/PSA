@@ -4977,6 +4977,30 @@ body{
 }
 </style>
 <link rel="stylesheet" href="./assets/psa-layout-balance.css?v=20261222-6">
+
+<style id="psa-ios-no-doubletap-zoom-v24">
+/* iOS Safari: disable double-tap zoom while retaining pinch-to-zoom accessibility */
+html,body{
+  touch-action:pan-x pan-y pinch-zoom;
+  -webkit-text-size-adjust:100%;
+}
+button,a,[role="button"],input,select,textarea{
+  touch-action:manipulation;
+}
+/* Prevent Safari from auto-zooming when search and other fields receive focus */
+input,select,textarea{
+  font-size:16px!important;
+}
+#shop .search input,
+#shop #search{
+  box-sizing:border-box;
+  min-height:44px;
+  font-size:16px!important;
+  line-height:1.35;
+  touch-action:manipulation;
+}
+</style>
+
 </head>
 <body>
 <div class="pdm-service-modal" id="pdmServiceModal" role="dialog" aria-modal="true" aria-labelledby="pdmServiceTitle" onclick="if(event.target===this)pdmCloseServiceModal()">
