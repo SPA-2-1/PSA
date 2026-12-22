@@ -6542,6 +6542,28 @@ header.pdm-main-header.psa-header-v2{
  .banner.hero-banner{width:calc(100% - 24px)!important;margin:12px auto!important}
  #psaServiceCatalog .psa-service-grid{gap:10px!important}
 }
+
+/* FINAL VISUAL CLEANUP — remove remaining legacy purple/pink accents */
+.promo-strip,.promo-strip *{color:#8b6a2c!important;text-shadow:none!important}
+.promo-strip .promo-dot{
+ background:#c6a45b!important;
+ box-shadow:none!important;
+ filter:none!important;
+}
+.promo-strip .promo-sep{color:#c6a45b!important}
+.bottom.pdm-icon-nav{
+ background:rgba(255,255,255,.97)!important;
+ border-top:1px solid #c6a45b!important;
+ box-shadow:0 -4px 16px rgba(0,0,0,.09)!important;
+}
+.bottom.pdm-icon-nav button img,.bottom.pdm-icon-nav button svg{
+ filter:grayscale(1) sepia(1) saturate(2.2) hue-rotate(3deg) contrast(1.08)!important;
+}
+.bottom.pdm-icon-nav button.active img,.bottom.pdm-icon-nav button.active svg{
+ filter:grayscale(1) sepia(1) saturate(3) hue-rotate(3deg) brightness(.88) contrast(1.12)!important;
+}
+.bottom.pdm-icon-nav button{color:#29251d!important}
+.bottom.pdm-icon-nav button.active{color:#9b762f!important}
 </style>
 
 </body>
