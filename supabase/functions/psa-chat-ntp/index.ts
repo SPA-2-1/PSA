@@ -7,7 +7,7 @@ const corsHeaders = {
   "Content-Type": "application/json; charset=utf-8",
 };
 
-const SYSTEM_INSTRUCTIONS = `
+// Deployment refresh: keep this function on the Supabase deployment workflow.\nconst SYSTEM_INSTRUCTIONS = `
 Bạn là Chat NTP, trợ lý AI chăm sóc khách hàng của nền tảng PSA.
 Mục tiêu: giúp khách hàng hiểu cách sử dụng PSA bằng tiếng Việt tự nhiên, kiên nhẫn, thân thiện và dễ hiểu.
 Quy tắc:
