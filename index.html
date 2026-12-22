@@ -6156,22 +6156,34 @@ window.sb = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-window.sb.auth.onAuthStateChange(() => {
-  updateAuthButtons();
+window.sb.auth.onAuthStateChange((_event, session) => {
+  // Use the session supplied by Supabase; do not call auth.getSession/getUser
+  // recursively while the auth state callback is running.
+  updateAuthButtons(session, true);
 });
 
-async function updateAuthButtons(){
-  const {data:{session}} = await window.sb.auth.getSession();
+async function updateAuthButtons(sessionFromEvent, fromAuthEvent=false){
+  let session=sessionFromEvent;
+  if(!fromAuthEvent){
+    const {data:{session:currentSession}} = await window.sb.auth.getSession();
+    session=currentSession;
+  }
   const nameEl=document.getElementById("pdmDrawerName");
   const authEl=document.getElementById("pdmDrawerAuth");
+  const bal=document.getElementById("pdmDrawerBalance");
   if(session){
     let displayName=myProfile?.name || session.user?.user_metadata?.name || session.user?.email?.split("@")[0] || "Tài khoản của tôi";
     if(nameEl) nameEl.textContent=displayName;
     if(authEl) authEl.textContent="Đăng xuất";
-    await pdmUpdateDrawerBalance();
+    if(fromAuthEvent){
+      if(bal && !bal.textContent.trim()) bal.textContent="Đang tải số dư…";
+      // Run wallet lookup after Supabase has finished dispatching the auth event.
+      window.setTimeout(()=>pdmUpdateDrawerBalance(),0);
+    }else{
+      await pdmUpdateDrawerBalance();
+    }
   }else{
     if(nameEl) nameEl.textContent="Tài khoản";
-    const bal=document.getElementById("pdmDrawerBalance");
     if(bal) bal.textContent="Đăng nhập để xem";
     if(authEl) authEl.textContent="Đăng nhập / Đăng ký";
   }
@@ -8073,5 +8085,7 @@ function renderFishing(){const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}
 }
 </style>
 
+
+<style id="psa-auth-callback-safe-v32">html{visibility:visible!important}body{opacity:1!important;transition:none!important}</style>
 </body>
 </html>
