@@ -4989,7 +4989,7 @@ body{
 <header class="pdm-main-header psa-header-v2">
  <button class="pdm-menu-trigger" type="button" aria-label="Mở menu" onclick="togglePdmDrawer(true)"><svg class="psa-menu-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
  <div class="logo psa-brand psa-brand-centered" aria-label="PSA">
-  <span class="psa-monogram" aria-hidden="true"><b>P</b><b>S</b><b>A</b><i></i><em></em><small>✦</small></span>
+  <span class="psa-monogram" aria-hidden="true"><b>PSA</b><i></i><small>✦</small></span>
  </div>
  <div class="psa-header-actions">
   <button class="psa-header-icon" type="button" aria-label="Thông báo" onclick="openTab('notifications')">
@@ -7749,6 +7749,74 @@ function renderFishing(){const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}
  header.pdm-main-header.psa-header-v2 .psa-header-actions{grid-template-columns:repeat(2,32px)!important;width:69px!important;gap:4px!important}
  header.pdm-main-header.psa-header-v2>.psa-brand-centered{width:116px!important}
  header.pdm-main-header.psa-header-v2 .psa-monogram{transform:scale(.95)!important;transform-origin:center!important}
+}
+</style>
+
+
+<style id="psa-header-pill-wordmark-v21">
+@media(max-width:600px){
+ header.pdm-main-header.psa-header-v2{
+  width:calc(100% - 28px)!important;max-width:none!important;
+  height:56px!important;min-height:56px!important;max-height:56px!important;
+  margin:-3px auto 11px!important;padding:0 9px!important;
+  display:grid!important;grid-template-columns:36px minmax(0,1fr) 76px!important;
+  grid-template-areas:"menu brand actions"!important;align-items:center!important;
+  column-gap:4px!important;overflow:visible!important;
+  border:1px solid #e0ddd5!important;border-radius:28px!important;
+  background:linear-gradient(145deg,#fff,#f1f0ed)!important;
+  box-shadow:0 3px 10px #00000010,inset 0 1px #fff!important
+ }
+ header.pdm-main-header.psa-header-v2>.psa-brand-centered{
+  width:112px!important;max-width:100%!important;height:48px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  justify-self:center!important;overflow:visible!important;margin:0!important;padding:0!important
+ }
+ header.pdm-main-header.psa-header-v2 .psa-monogram{
+  position:relative!important;display:block!important;flex:0 0 112px!important;
+  width:112px!important;min-width:112px!important;max-width:112px!important;
+  height:46px!important;min-height:46px!important;margin:0!important;padding:0!important;
+  overflow:visible!important;transform:none!important;white-space:nowrap!important
+ }
+ header.pdm-main-header.psa-header-v2 .psa-monogram b{
+  position:absolute!important;left:50%!important;top:4px!important;
+  display:block!important;width:max-content!important;transform:translateX(-50%)!important;
+  font-family:Georgia,'Times New Roman',serif!important;font-size:39px!important;
+  font-style:italic!important;font-weight:900!important;letter-spacing:-.075em!important;
+  line-height:1!important;color:#101010!important;-webkit-text-fill-color:#101010!important;
+  text-shadow:0 1px #fff,0 2px 2px #0003!important;z-index:2!important
+ }
+ header.pdm-main-header.psa-header-v2 .psa-monogram i{
+  position:absolute!important;left:50%!important;top:9px!important;
+  width:79px!important;height:28px!important;transform:translateX(-50%) rotate(-20deg)!important;
+  border:0!important;border-top:4px solid #c6a45b!important;border-bottom:4px solid #c6a45b!important;
+  border-radius:50%!important;z-index:3!important;pointer-events:none!important
+ }
+ header.pdm-main-header.psa-header-v2 .psa-monogram small{
+  position:absolute!important;left:72px!important;top:0!important;z-index:4!important;
+  color:#c6a45b!important;font-size:12px!important;line-height:1!important
+ }
+ header.pdm-main-header.psa-header-v2>.pdm-menu-trigger{
+  width:33px!important;height:33px!important;min-width:33px!important;min-height:33px!important;
+  border-radius:50%!important
+ }
+ header.pdm-main-header.psa-header-v2 .psa-menu-svg{width:18px!important;height:18px!important}
+ header.pdm-main-header.psa-header-v2 .psa-header-actions{
+  width:72px!important;grid-template-columns:repeat(2,33px)!important;gap:5px!important
+ }
+ header.pdm-main-header.psa-header-v2 .psa-header-icon{
+  width:33px!important;height:33px!important;min-width:33px!important;min-height:33px!important;
+  border-radius:50%!important
+ }
+}
+@media(max-width:360px){
+ header.pdm-main-header.psa-header-v2{width:calc(100% - 20px)!important;grid-template-columns:32px minmax(0,1fr) 68px!important;padding:0 7px!important}
+ header.pdm-main-header.psa-header-v2>.psa-brand-centered{width:104px!important}
+ header.pdm-main-header.psa-header-v2 .psa-monogram{flex-basis:104px!important;width:104px!important;min-width:104px!important;max-width:104px!important}
+ header.pdm-main-header.psa-header-v2 .psa-monogram b{font-size:36px!important}
+ header.pdm-main-header.psa-header-v2 .psa-monogram i{width:72px!important}
+ header.pdm-main-header.psa-header-v2 .psa-header-actions{width:66px!important;grid-template-columns:repeat(2,31px)!important;gap:4px!important}
+ header.pdm-main-header.psa-header-v2>.pdm-menu-trigger,
+ header.pdm-main-header.psa-header-v2 .psa-header-icon{width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important}
 }
 </style>
 
