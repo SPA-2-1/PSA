@@ -7295,5 +7295,180 @@ function renderFishing(){const st=read('fishing',{coins:0,caught:0,rod:1,bag:[]}
 
 
 
+
+<style id="psa-actual-screenshot-correction-v16">
+/* Correct the live mobile rendering against the supplied screenshot. */
+@media(max-width:600px){
+ body{background:linear-gradient(145deg,#f8f8f7,#e9e9e7)!important;color:#111!important;padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+ /* Hero: remove the blurry contact-sheet background and restore the original vector crown. */
+ .banner.hero-banner{
+  display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
+  grid-template-areas:"kicker kicker" "title crown" "desc pills" "actions pills"!important;
+  align-items:center!important;justify-items:stretch!important;
+  width:calc(100% - 34px)!important;max-width:none!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  margin:8px auto 15px!important;padding:13px 13px 14px!important;
+  gap:7px 9px!important;overflow:hidden!important;
+  border:1px solid #c6a45b!important;border-radius:24px!important;
+  background:radial-gradient(ellipse at 80% 15%,#8f713b33,transparent 34%),linear-gradient(140deg,#171717,#050505 72%,#19150d)!important;
+  box-shadow:0 8px 22px #0002!important
+ }
+ .banner.hero-banner:after{display:none!important;content:none!important}
+ .banner.hero-banner>*{position:relative!important;inset:auto!important;transform:none!important;min-width:0!important;max-width:100%!important}
+ .banner.hero-banner .hero-kicker{
+  grid-area:kicker!important;display:flex!important;align-items:center!important;
+  min-height:31px!important;height:auto!important;width:100%!important;margin:0!important;
+  padding:6px 9px!important;box-sizing:border-box!important;white-space:nowrap!important;
+  overflow:hidden!important;border:1px solid #c6a45b!important;border-radius:30px!important;
+  background:linear-gradient(180deg,#fff,#e9e7e2)!important;color:#111!important;
+  font-size:clamp(7px,2.05vw,9px)!important;letter-spacing:.06em!important;line-height:1.1!important
+ }
+ .banner.hero-banner .psa-kicker-dot{width:7px!important;height:7px!important;flex:0 0 7px!important;background:#b68c3d!important;box-shadow:none!important}
+ .banner.hero-banner h1{
+  grid-area:title!important;display:block!important;margin:0!important;padding:0!important;
+  color:#e7c579!important;-webkit-text-fill-color:#e7c579!important;
+  font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(42px,11vw,54px)!important;
+  line-height:.96!important;letter-spacing:-.045em!important;text-shadow:0 2px 0 #70501d!important
+ }
+ .banner.hero-banner .psa-hero-crown{
+  grid-area:crown!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:82px!important;min-height:82px!important;margin:0!important;
+  padding:0!important;background:none!important;background-image:none!important;
+  filter:drop-shadow(0 5px 5px #0007)!important;overflow:visible!important
+ }
+ .banner.hero-banner .psa-hero-crown svg{
+  display:block!important;width:100%!important;height:100%!important;max-width:220px!important;
+  overflow:visible!important;object-fit:contain!important
+ }
+ .banner.hero-banner>p{
+  grid-area:desc!important;display:block!important;width:100%!important;margin:0!important;padding:0!important;
+  color:#f4f2ec!important;font-size:clamp(10px,2.75vw,12px)!important;
+  line-height:1.38!important;overflow-wrap:normal!important
+ }
+ .banner.hero-banner .hero-pills{
+  grid-area:pills!important;display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-self:stretch!important;gap:5px!important;
+  width:100%!important;margin:0!important;padding:0!important
+ }
+ .banner.hero-banner .hero-pills span{
+  display:flex!important;align-items:center!important;width:100%!important;min-height:31px!important;height:auto!important;
+  margin:0!important;padding:5px 7px!important;box-sizing:border-box!important;
+  border:1px solid #9c7b3b!important;border-radius:12px!important;background:#090909!important;
+  color:#f7f2e8!important;font-size:clamp(8px,2.25vw,10px)!important;line-height:1.15!important;
+  white-space:normal!important;overflow-wrap:anywhere!important
+ }
+ .banner.hero-banner .hero-actions{
+  grid-area:actions!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:7px!important;width:100%!important;margin:0!important;padding:0!important
+ }
+ .banner.hero-banner .hero-actions .btn{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;min-height:43px!important;height:auto!important;
+  margin:0!important;padding:7px 5px!important;box-sizing:border-box!important;
+  border-radius:26px!important;font-size:clamp(9px,2.45vw,11px)!important;
+  line-height:1.12!important;text-align:center!important;white-space:normal!important
+ }
+ .banner.hero-banner .hero-actions .hero-primary{
+  background:linear-gradient(145deg,#fff0bf,#c49a4b)!important;color:#111!important;border:1px solid #f4d88f!important
+ }
+ .banner.hero-banner .hero-actions .hero-secondary{
+  background:linear-gradient(145deg,#fff,#e8e7e3)!important;color:#111!important;border:1px solid #d2cec4!important
+ }
+ .banner.hero-banner .hero-actions .ai-video-compact{display:none!important}
+ /* Service heading/search/filter row. All five filters fit instead of clipping the last one. */
+ #shop.panel{padding:0 0 calc(125px + env(safe-area-inset-bottom))!important}
+ #shop.panel>h2{display:flex!important;align-items:center!important;gap:10px!important;width:calc(100% - 34px)!important;margin:17px auto 13px!important;font-size:clamp(22px,5.7vw,27px)!important;line-height:1.1!important;color:#111!important}
+ #shop.panel>h2 img{width:34px!important;height:34px!important;object-fit:contain!important}
+ #psaServiceCatalog{display:block!important;width:calc(100% - 34px)!important;max-width:none!important;margin:0 auto!important;padding:0!important}
+ #psaServiceCatalog .psa-service-search{height:48px!important;min-height:48px!important;margin:0 0 11px!important;border:1px solid #d2d0ca!important;border-radius:28px!important;background:linear-gradient(145deg,#fff,#e9e8e5)!important;box-shadow:0 3px 8px #0002!important}
+ #psaServiceCatalog .psa-service-search input{background:transparent!important;color:#111!important}
+ #psaServiceCatalog .psa-service-filters{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:5px!important;width:100%!important;overflow:visible!important;
+  margin:0 0 18px!important;padding:0!important
+ }
+ #psaServiceCatalog .psa-service-filters button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;
+  margin:0!important;padding:3px 2px!important;box-sizing:border-box!important;
+  border:1px solid #d2cfc7!important;border-radius:22px!important;
+  background:linear-gradient(145deg,#fff,#e9e8e4)!important;color:#111!important;
+  box-shadow:0 2px 5px #0002!important;font-size:clamp(7px,1.95vw,9px)!important;
+  line-height:1.05!important;font-weight:800!important;white-space:normal!important
+ }
+ #psaServiceCatalog .psa-service-filters button.is-active{
+  background:linear-gradient(145deg,#171717,#050505)!important;color:#f2d48e!important;border-color:#c49a4b!important
+ }
+ #psaServiceCatalog .psa-featured-heading{display:flex!important;align-items:center!important;gap:9px!important;margin:0 0 13px!important;color:#111!important;font-size:clamp(21px,5.5vw,26px)!important;line-height:1.1!important}
+ #psaServiceCatalog .psa-service-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;align-items:stretch!important}
+ #psaServiceCatalog .psa-service-card{
+  position:relative!important;display:block!important;width:100%!important;min-width:0!important;
+  height:148px!important;min-height:148px!important;padding:11px 9px!important;box-sizing:border-box!important;
+  overflow:hidden!important;border:1px solid #c49a4b!important;border-radius:21px!important;
+  box-shadow:0 3px 8px #0002!important;background-image:none!important
+ }
+ #psaServiceCatalog .psa-service-card:nth-child(odd){background:linear-gradient(145deg,#202020,#050505)!important;color:#fff!important}
+ #psaServiceCatalog .psa-service-card:nth-child(even){background:linear-gradient(145deg,#fff,#eae9e6)!important;color:#111!important}
+ #psaServiceCatalog .psa-service-card>div{
+  position:relative!important;z-index:3!important;display:block!important;
+  width:66%!important;max-width:66%!important;height:auto!important;inset:auto!important;
+  background:transparent!important
+ }
+ #psaServiceCatalog .psa-service-card>div h3,
+ #psaServiceCatalog .psa-service-card>div p{display:block!important;visibility:visible!important;opacity:1!important}
+ #psaServiceCatalog .psa-service-card h3{margin:0 0 6px!important;font-size:clamp(11px,3vw,13px)!important;line-height:1.16!important;font-weight:900!important}
+ #psaServiceCatalog .psa-service-card:nth-child(odd) h3{color:#f1d58d!important}
+ #psaServiceCatalog .psa-service-card:nth-child(even) h3{color:#111!important}
+ #psaServiceCatalog .psa-service-card p{margin:0 0 7px!important;font-size:clamp(8.5px,2.25vw,10px)!important;line-height:1.27!important}
+ #psaServiceCatalog .psa-service-card:nth-child(odd) p{color:#f4f1e9!important}
+ #psaServiceCatalog .psa-service-card:nth-child(even) p{color:#222!important}
+ #psaServiceCatalog .psa-service-card a{display:grid!important;place-items:center!important;width:23px!important;height:23px!important;border:1px solid #c49a4b!important;border-radius:50%!important;background:linear-gradient(145deg,#fff0bd,#b98732)!important;color:#111!important;font-size:14px!important;line-height:1!important}
+ #psaServiceCatalog .psa-service-card .psa-art{
+  position:absolute!important;z-index:2!important;right:2px!important;bottom:3px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:42%!important;height:70%!important;margin:0!important;padding:0!important;
+  background:none!important;background-image:none!important;opacity:1!important;filter:drop-shadow(0 4px 3px #0005)!important
+ }
+ #psaServiceCatalog .psa-service-card .psa-art svg{
+  display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  overflow:visible!important;object-fit:contain!important
+ }
+ #psaServiceCatalog .psa-service-card[data-service="finance"]{
+  background-image:linear-gradient(145deg,#202020,#050505)!important;background-color:#101010!important;color:#fff!important
+ }
+ #psaServiceCatalog .psa-service-card[data-service="finance"]>div{position:relative!important;inset:auto!important;width:66%!important;height:auto!important}
+ #psaServiceCatalog .psa-service-card[data-service="finance"]>div h3,
+ #psaServiceCatalog .psa-service-card[data-service="finance"]>div p{opacity:1!important;visibility:visible!important}
+ #psaServiceCatalog .psa-service-card[data-service="finance"]>div a{position:static!important;display:grid!important;width:23px!important;height:23px!important;opacity:1!important}
+ #psaServiceCatalog .psa-service-card[data-service="finance"]>.psa-art{display:flex!important}
+ /* Fixed navigation stays clear of the cards and respects the iPhone safe area. */
+ nav.bottom.pdm-icon-nav{
+  position:fixed!important;left:15px!important;right:15px!important;top:auto!important;
+  bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;height:61px!important;min-height:61px!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;
+  margin:0!important;padding:3px!important;box-sizing:border-box!important;transform:none!important;
+  overflow:hidden!important;z-index:99990!important;border:1px solid #d4c39d!important;border-radius:34px!important;
+  background:rgba(255,255,255,.97)!important;box-shadow:0 5px 14px #0002!important
+ }
+ nav.bottom.pdm-icon-nav>button{
+  display:flex!important;position:static!important;inset:auto!important;transform:none!important;
+  width:100%!important;min-width:0!important;height:53px!important;margin:0!important;padding:2px 0!important;
+  gap:2px!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;
+  color:#111!important;font-size:9px!important;line-height:1.05!important;overflow:hidden!important
+ }
+ nav.bottom.pdm-icon-nav>button img{display:block!important;width:21px!important;height:21px!important;max-width:21px!important;max-height:21px!important;object-fit:contain!important;filter:grayscale(1) brightness(.12)!important}
+ nav.bottom.pdm-icon-nav>button.active{color:#f2d48f!important;background:linear-gradient(145deg,#171717,#050505)!important;border:1px solid #c49a4b!important;border-radius:28px!important}
+ nav.bottom.pdm-icon-nav>button.active img{filter:brightness(0) saturate(100%) invert(83%) sepia(36%) saturate(500%) hue-rotate(2deg)!important}
+}
+@media(max-width:370px){
+ .banner.hero-banner{gap:6px 7px!important;padding:11px 10px!important}
+ .banner.hero-banner .psa-hero-crown{height:70px!important;min-height:70px!important}
+ #psaServiceCatalog .psa-service-card{height:138px!important;min-height:138px!important;padding:9px 7px!important}
+ #psaServiceCatalog .psa-service-card>div{width:68%!important;max-width:68%!important}
+ #psaServiceCatalog .psa-service-card h3{font-size:10.5px!important}
+ #psaServiceCatalog .psa-service-card p{font-size:8px!important}
+}
+</style>
+
 </body>
 </html>
