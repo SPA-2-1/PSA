@@ -1,0 +1,332 @@
+/* PSA layout balance v15 — mobile-first geometry corrections.
+   Keeps existing content, artwork, branding and handlers intact. */
+:root{
+  --psa-layout-gutter:14px;
+  --psa-layout-gold:#c6a45b;
+  --psa-layout-ink:#171717;
+}
+
+/* Header: true three-column balance, with the PSA mark on the viewport center. */
+header.pdm-main-header.psa-header-v2{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  padding:7px 14px!important;
+}
+.psa-header-v2 .pdm-menu-trigger{
+  grid-column:1!important;
+  justify-self:start!important;
+  width:44px!important;height:44px!important;min-width:44px!important;
+  flex:0 0 44px!important;
+}
+.psa-header-v2 .psa-brand-centered{
+  left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  margin:0!important;
+}
+.psa-header-v2 .psa-header-actions{
+  grid-column:3!important;
+  justify-self:end!important;
+  display:flex!important;align-items:center!important;
+  gap:8px!important;margin:0!important;
+}
+.psa-header-v2 .psa-header-icon{
+  width:44px!important;height:44px!important;min-width:44px!important;
+}
+
+/* Hero desktop: keep the text column and service list in separate lanes. */
+.banner.hero-banner{
+  box-sizing:border-box!important;
+  width:calc(100% - 32px)!important;
+  max-width:1120px!important;
+  margin:16px auto 16px!important;
+}
+@media(min-width:601px){
+  .banner.hero-banner{
+    min-height:370px!important;height:auto!important;
+    padding:34px 34px!important;
+  }
+  .banner.hero-banner h1,
+  .banner.hero-banner>p,
+  .banner.hero-banner .hero-actions{width:57%!important;max-width:57%!important}
+  .banner.hero-banner .hero-pills{
+    right:3.5%!important;width:33%!important;max-width:360px!important;
+  }
+}
+
+/* iPhone: use a real two-column grid instead of absolutely positioning text
+   over the service list. The kicker spans both columns; all other items stay
+   inside their own column and the card grows with its content. */
+@media(max-width:600px){
+  header.pdm-main-header.psa-header-v2{
+    height:68px!important;min-height:68px!important;
+    padding:6px 12px!important;
+  }
+  .psa-header-v2 .pdm-menu-trigger,
+  .psa-header-v2 .psa-header-icon{
+    width:40px!important;height:40px!important;min-width:40px!important;
+    flex-basis:40px!important;
+  }
+  .psa-header-v2 .psa-brand-centered{
+    width:132px!important;height:54px!important;
+  }
+  .psa-header-v2 .psa-monogram{
+    transform:scale(.62)!important;transform-origin:center!important;
+  }
+  .psa-header-actions{gap:6px!important}
+
+  .banner.hero-banner{
+    display:grid!important;
+    grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)!important;
+    grid-template-areas:
+      "kicker kicker"
+      "title pills"
+      "desc pills"
+      "actions pills"!important;
+    align-items:center!important;
+    column-gap:12px!important;
+    row-gap:10px!important;
+    width:calc(100% - 24px)!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    aspect-ratio:auto!important;
+    margin:12px auto 18px!important;
+    padding:18px 16px 19px!important;
+    overflow:hidden!important;
+    border:1px solid var(--psa-layout-gold)!important;
+    border-radius:25px!important;
+    background:
+      radial-gradient(ellipse at 82% 20%,rgba(198,164,91,.22),transparent 34%),
+      linear-gradient(112deg,#101011 0%,#252422 58%,#090909 100%)!important;
+    box-shadow:0 10px 24px rgba(0,0,0,.13)!important;
+  }
+  .banner.hero-banner:before{
+    z-index:0!important;pointer-events:none!important;
+    background:linear-gradient(140deg,transparent 0 55%,rgba(198,164,91,.12) 70%,transparent 85%)!important;
+  }
+  .banner.hero-banner:after{
+    z-index:0!important;pointer-events:none!important;
+    right:-18%!important;bottom:4%!important;top:auto!important;
+    width:65%!important;height:34%!important;
+    border:1px solid rgba(198,164,91,.52)!important;
+    border-left-color:transparent!important;
+    box-shadow:none!important;filter:none!important;
+  }
+  .banner.hero-banner>*{position:relative!important;z-index:2!important;min-width:0!important}
+  .banner.hero-banner .hero-kicker{
+    grid-area:kicker!important;
+    display:flex!important;align-items:center!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    min-height:34px!important;height:auto!important;
+    margin:0!important;padding:8px 11px!important;
+    border:1px solid var(--psa-layout-gold)!important;
+    border-radius:999px!important;
+    background:linear-gradient(145deg,#fff,#e9e6de)!important;
+    color:#171717!important;
+    font-size:9px!important;line-height:1.3!important;
+    letter-spacing:.04em!important;white-space:normal!important;
+  }
+  .banner.hero-banner .psa-kicker-dot{
+    flex:0 0 7px!important;width:7px!important;height:7px!important;
+    margin-right:7px!important;background:var(--psa-layout-gold)!important;
+  }
+  .banner.hero-banner h1{
+    grid-area:title!important;
+    width:100%!important;max-width:100%!important;
+    margin:0!important;padding:0!important;
+    font-size:clamp(39px,11vw,49px)!important;
+    line-height:.98!important;letter-spacing:-.055em!important;
+    color:#e6c77e!important;-webkit-text-fill-color:#e6c77e!important;
+    overflow-wrap:anywhere!important;
+  }
+  .banner.hero-banner>p{
+    grid-area:desc!important;
+    width:100%!important;max-width:100%!important;
+    margin:0!important;padding:0!important;
+    color:#f5f2ea!important;
+    font-size:clamp(11px,3.1vw,13px)!important;
+    line-height:1.42!important;overflow-wrap:break-word!important;
+  }
+  .banner.hero-banner .hero-actions{
+    grid-area:actions!important;
+    position:relative!important;inset:auto!important;
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch!important;gap:7px!important;
+    width:100%!important;max-width:100%!important;
+    margin:2px 0 0!important;padding:0!important;
+  }
+  .banner.hero-banner .hero-actions .btn{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;min-width:0!important;min-height:42px!important;height:auto!important;
+    padding:8px 7px!important;border-radius:22px!important;
+    font-size:clamp(9px,2.7vw,11px)!important;line-height:1.15!important;
+    white-space:normal!important;text-align:center!important;
+  }
+  .banner.hero-banner .hero-actions .hero-primary{
+    background:linear-gradient(135deg,#f0d99f,#b18a43)!important;
+    color:#171511!important;border:1px solid #f6e4b6!important;
+  }
+  .banner.hero-banner .hero-actions .hero-secondary{
+    background:linear-gradient(145deg,#fff,#e9e8e3)!important;
+    color:#171717!important;border:1px solid #dedbd3!important;
+  }
+  .banner.hero-banner .hero-actions .ai-video-compact{display:none!important}
+
+  .banner.hero-banner .hero-pills{
+    grid-area:pills!important;
+    position:relative!important;inset:auto!important;
+    transform:none!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:stretch!important;justify-content:center!important;
+    gap:9px!important;width:100%!important;max-width:100%!important;
+    min-width:0!important;margin:0!important;padding:0!important;
+  }
+  .banner.hero-banner .hero-pills>span{
+    display:flex!important;align-items:flex-start!important;
+    gap:6px!important;width:100%!important;min-width:0!important;
+    min-height:42px!important;padding:8px 7px!important;
+    border:1px solid rgba(198,164,91,.48)!important;
+    border-radius:12px!important;
+    background:rgba(8,8,8,.38)!important;
+    color:#fff!important;
+    font-size:clamp(9px,2.65vw,11px)!important;
+    line-height:1.28!important;white-space:normal!important;
+    overflow-wrap:anywhere!important;text-shadow:none!important;
+  }
+  .banner.hero-banner .hero-pills>span:before{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 15px!important;width:15px!important;height:15px!important;
+    margin:0!important;border:0!important;border-radius:0!important;
+    color:#e1c98f!important;font-size:13px!important;line-height:1!important;
+  }
+
+  /* Service catalogue: one shared left/right gutter and equal-height cards. */
+  #shop.panel{padding:12px 0 calc(112px + env(safe-area-inset-bottom))!important}
+  #shop.panel>h2{
+    box-sizing:border-box!important;width:calc(100% - 28px)!important;
+    margin:14px auto 14px!important;padding:0!important;
+    display:flex!important;align-items:center!important;gap:9px!important;
+    font-size:clamp(21px,5.7vw,25px)!important;line-height:1.15!important;
+  }
+  #psaServiceCatalog{
+    box-sizing:border-box!important;display:block!important;
+    width:calc(100% - 28px)!important;max-width:920px!important;
+    margin:0 auto 26px!important;padding:0!important;
+  }
+  #psaServiceCatalog .psa-service-search{
+    display:flex!important;align-items:center!important;gap:8px!important;
+    width:100%!important;height:48px!important;min-height:48px!important;
+    margin:0 0 13px!important;padding:4px 7px 4px 14px!important;
+    box-sizing:border-box!important;border-radius:26px!important;
+  }
+  #psaServiceCatalog .psa-service-search input{
+    flex:1 1 auto!important;min-width:0!important;height:38px!important;
+    font-size:13px!important;
+  }
+  #psaServiceCatalog .psa-service-search button{
+    flex:0 0 38px!important;width:38px!important;height:38px!important;
+  }
+  #psaServiceCatalog .psa-service-filters{
+    display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;
+    gap:8px!important;width:100%!important;margin:0 0 21px!important;
+    padding:0 0 4px!important;overflow-x:auto!important;overflow-y:hidden!important;
+    scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
+  }
+  #psaServiceCatalog .psa-service-filters::-webkit-scrollbar{display:none!important}
+  #psaServiceCatalog .psa-service-filters button{
+    flex:0 0 auto!important;min-width:max-content!important;
+    min-height:39px!important;height:39px!important;padding:0 14px!important;
+    border-radius:22px!important;font-size:11px!important;white-space:nowrap!important;
+  }
+  #psaServiceCatalog .psa-featured-heading{
+    display:flex!important;align-items:center!important;gap:9px!important;
+    width:100%!important;margin:0 0 13px!important;
+    font-size:20px!important;line-height:1.2!important;
+  }
+  #psaServiceCatalog .psa-service-grid{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch!important;gap:11px!important;width:100%!important;margin:0!important;
+  }
+  #psaServiceCatalog .psa-service-card{
+    position:relative!important;display:block!important;
+    box-sizing:border-box!important;width:100%!important;min-width:0!important;
+    height:auto!important;min-height:174px!important;
+    padding:13px 11px!important;overflow:hidden!important;
+    border-radius:19px!important;
+  }
+  #psaServiceCatalog .psa-service-card>div{
+    position:relative!important;z-index:2!important;
+    width:70%!important;max-width:70%!important;min-width:0!important;
+  }
+  #psaServiceCatalog .psa-service-card h3{
+    margin:0 0 7px!important;font-size:clamp(12px,3.25vw,14px)!important;
+    line-height:1.22!important;overflow-wrap:anywhere!important;
+  }
+  #psaServiceCatalog .psa-service-card p{
+    margin:0 0 8px!important;font-size:clamp(10px,2.8vw,11px)!important;
+    line-height:1.34!important;overflow-wrap:anywhere!important;
+  }
+  #psaServiceCatalog .psa-service-card .psa-art{
+    right:6px!important;bottom:8px!important;
+    width:27%!important;height:40%!important;
+  }
+
+  /* Five equal nav targets, smaller footprint and safe-area-aware spacing. */
+  body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+  nav.bottom.pdm-icon-nav,.bottom.pdm-icon-nav,.pdm-icon-nav{
+    position:fixed!important;left:12px!important;right:12px!important;
+    top:auto!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;
+    width:auto!important;height:70px!important;min-height:70px!important;
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:center!important;gap:0!important;padding:4px 5px!important;
+    box-sizing:border-box!important;border:1px solid #e4dfd4!important;
+    border-radius:36px!important;background:rgba(255,255,255,.98)!important;
+    box-shadow:0 5px 18px rgba(0,0,0,.10)!important;
+    backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
+  }
+  .bottom.pdm-icon-nav button{
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    width:100%!important;min-width:0!important;height:60px!important;
+    padding:3px 1px!important;gap:3px!important;
+    border:0!important;border-radius:30px!important;
+    background:transparent!important;color:#171717!important;
+    font-size:9px!important;line-height:1.08!important;white-space:nowrap!important;
+  }
+  .bottom.pdm-icon-nav button img,.bottom.pdm-icon-nav button svg{
+    display:block!important;width:22px!important;height:22px!important;
+    max-width:22px!important;max-height:22px!important;object-fit:contain!important;
+    filter:grayscale(1) brightness(.15)!important;
+  }
+  .bottom.pdm-icon-nav button span{font-size:9px!important;line-height:1.08!important;color:inherit!important}
+  .bottom.pdm-icon-nav button.active{
+    background:linear-gradient(145deg,#171717,#292824)!important;
+    color:#e1c98f!important;border:1px solid #b89452!important;
+  }
+  .bottom.pdm-icon-nav button.active span{color:#e1c98f!important}
+  .bottom.pdm-icon-nav button.active img,.bottom.pdm-icon-nav button.active svg{
+    filter:brightness(0) saturate(100%) invert(82%) sepia(35%) saturate(510%) hue-rotate(2deg)!important;
+  }
+}
+@media(max-width:380px){
+  .banner.hero-banner{
+    grid-template-columns:minmax(0,1fr) minmax(0,.95fr)!important;
+    column-gap:8px!important;padding:15px 12px 16px!important;
+  }
+  .banner.hero-banner h1{font-size:38px!important}
+  .banner.hero-banner .hero-pills{gap:7px!important}
+  .banner.hero-banner .hero-pills>span{padding:7px 6px!important;font-size:8.5px!important}
+  .banner.hero-banner .hero-actions{gap:5px!important}
+  .banner.hero-banner .hero-actions .btn{font-size:8.5px!important;padding:7px 5px!important}
+  #psaServiceCatalog{width:calc(100% - 24px)!important}
+  #psaServiceCatalog .psa-service-grid{gap:8px!important}
+  #psaServiceCatalog .psa-service-card{min-height:164px!important;padding:11px 9px!important}
+  #psaServiceCatalog .psa-service-card>div{width:72%!important;max-width:72%!important}
+}
+@media(min-width:601px){
+  #shop.panel{padding-left:20px!important;padding-right:20px!important}
+  #psaServiceCatalog{width:calc(100% - 40px)!important}
+  #psaServiceCatalog .psa-service-grid{gap:16px!important}
+  #psaServiceCatalog .psa-service-card{min-height:190px!important}
+}
