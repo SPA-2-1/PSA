@@ -3895,6 +3895,110 @@ nav.bottom.pdm-icon-nav button.active span,nav.bottom.pdm-icon-nav button.active
 })();
 </script>
 
+
+<style id="psa-home-obsidian-symmetry-v11">
+/* Home screen — match the supplied Obsidian Gold reference */
+:root{
+ --psa-obsidian:#111112;--psa-charcoal:#242321;--psa-gold:#c6a45b;
+ --psa-gold-light:#f1d99d;--psa-silver:#f4f4f2;--psa-ink:#151515;
+}
+html,body{background:#f4f4f2!important}
+body{
+ color:#151515!important;
+ background:
+  radial-gradient(ellipse at 8% 8%,rgba(255,255,255,.98),transparent 42%),
+  repeating-linear-gradient(132deg,transparent 0 86px,rgba(190,185,173,.075) 87px,transparent 90px),
+  linear-gradient(145deg,#fff 0%,#eeedea 53%,#fafaf8 100%)!important;
+}
+#shop.panel{
+ max-width:100%!important;
+ color:#151515!important;
+ background:transparent!important;
+}
+#shop.panel>h2,#psaServiceCatalog .psa-featured-heading{
+ color:#151515!important;
+ font-weight:900!important;
+ letter-spacing:-.035em!important;
+}
+.banner.hero-banner{
+ border:1px solid #b89452!important;
+ border-radius:27px!important;
+ background:
+  radial-gradient(ellipse at 82% 18%,rgba(198,164,91,.28),transparent 34%),
+  linear-gradient(112deg,#111 0%,#242321 57%,#090909 100%)!important;
+ box-shadow:0 14px 30px rgba(20,18,12,.18),inset 0 1px rgba(255,255,255,.16)!important;
+}
+.banner.hero-banner:before{
+ border-color:rgba(226,194,124,.62)!important;
+}
+.banner.hero-banner h1{
+ color:#e6c77e!important;
+ -webkit-text-fill-color:transparent!important;
+ background:linear-gradient(180deg,#fff5d7 0%,#e0c17a 48%,#9b7535 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+}
+#psaServiceCatalog .psa-service-search{
+ background:linear-gradient(145deg,#fff,#e9e8e4)!important;
+ border:1px solid #d7d3c9!important;
+ box-shadow:0 4px 13px rgba(0,0,0,.08),inset 0 1px #fff!important;
+}
+#psaServiceCatalog .psa-service-search input{color:#171717!important}
+#psaServiceCatalog .psa-service-filters button{
+ background:linear-gradient(145deg,#fff,#e9e8e4)!important;
+ color:#171717!important;border:1px solid #d4d0c5!important;
+ box-shadow:0 3px 9px rgba(0,0,0,.09)!important;
+}
+#psaServiceCatalog .psa-service-filters button.is-active{
+ background:linear-gradient(145deg,#151515,#292929)!important;
+ color:#f1d58d!important;border:1px solid #c6a45b!important;
+}
+#psaServiceCatalog .psa-service-card{
+ border:1px solid #c6a45b!important;
+ box-shadow:0 7px 18px rgba(0,0,0,.11),inset 0 1px rgba(255,255,255,.55)!important;
+}
+#psaServiceCatalog .psa-service-card:nth-child(odd){
+ background:linear-gradient(145deg,#101011 0%,#282725 72%,#090909 100%)!important;
+ color:#fff!important;
+}
+#psaServiceCatalog .psa-service-card:nth-child(even){
+ background:linear-gradient(145deg,#fff 0%,#f0efeb 72%,#dedbd3 100%)!important;
+ color:#151515!important;
+}
+#psaServiceCatalog .psa-service-card:nth-child(odd) h3{color:#f1d58d!important}
+#psaServiceCatalog .psa-service-card:nth-child(even) h3{color:#151515!important}
+#psaServiceCatalog .psa-service-card:nth-child(odd) p{color:#f5f1e7!important}
+#psaServiceCatalog .psa-service-card:nth-child(even) p{color:#3a3935!important}
+#psaServiceCatalog .psa-service-card a{
+ background:linear-gradient(145deg,#f4dfa9,#b58b3e)!important;
+ color:#171511!important;border:1px solid #fff0c6!important;
+}
+.bottom.pdm-icon-nav,nav.bottom.pdm-icon-nav{
+ background:rgba(250,250,248,.97)!important;
+ border:1px solid #d8d4ca!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.16)!important;
+}
+.bottom.pdm-icon-nav button{color:#171717!important}
+.bottom.pdm-icon-nav button.active{
+ background:linear-gradient(145deg,#111,#292929)!important;
+ color:#f1d58d!important;border:1px solid #c6a45b!important;
+ box-shadow:0 4px 12px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.18)!important;
+}
+.bottom.pdm-icon-nav button img,.bottom.pdm-icon-nav button svg{
+ filter:grayscale(1) sepia(.78) saturate(1.7)!important;
+}
+.bottom.pdm-icon-nav button.active img,.bottom.pdm-icon-nav button.active svg{
+ filter:brightness(0) saturate(100%) invert(82%) sepia(35%) saturate(510%) hue-rotate(2deg)!important;
+}
+/* Remove only the home-page seller promotion; keep the seller tools and admin workflow intact. */
+#shop .card:has(.seller-promo-title){display:none!important}
+@media(max-width:600px){
+ #shop.panel{padding-top:8px!important}
+ .banner.hero-banner{margin:10px 12px 16px!important}
+ #psaServiceCatalog .psa-service-grid{gap:10px!important}
+ #psaServiceCatalog .psa-service-card{border-radius:22px!important}
+}
+</style>
+
 </body>
 </html>
 
