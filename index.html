@@ -5594,5 +5594,72 @@ body:not(.pdm-drawer-open){
 })();
 </script>
 
+
+<style id="psa-home-scroll-lock-v8">
+/* Homepage is a fixed screen: disable vertical page swipe, retain horizontal category scrolling. */
+html.psa-home-locked,html.psa-home-locked body{
+ height:100%!important;min-height:100%!important;overflow:hidden!important;
+ overscroll-behavior:none!important;
+}
+html.psa-home-locked body{
+ position:fixed!important;inset:0!important;width:100%!important;
+ touch-action:pan-x pinch-zoom!important;
+}
+html.psa-home-locked #shop.panel.active{
+ height:calc(100dvh - 58px - 76px - env(safe-area-inset-bottom))!important;
+ max-height:calc(100dvh - 58px - 76px - env(safe-area-inset-bottom))!important;
+ overflow:hidden!important;overscroll-behavior:none!important;
+}
+html.psa-home-locked #shop .categories,
+html.psa-home-locked #shop .game-logo-categories{
+ overflow-x:auto!important;overflow-y:hidden!important;
+ touch-action:pan-x!important;-webkit-overflow-scrolling:touch!important;
+}
+</style>
+<script id="psa-home-scroll-lock-v8-js">
+(function(){
+ var locked=false,observer;
+ function isOverlayOpen(){
+  return ['pdmSideDrawer','pdmServiceModal','pdmFeatureOverlay'].some(function(id){
+   var el=document.getElementById(id);return !!(el&&el.classList.contains('open'));
+  });
+ }
+ function sync(){
+  var home=!!document.querySelector('#shop.panel.active');
+  var shouldLock=home&&!isOverlayOpen();
+  if(shouldLock===locked)return;
+  locked=shouldLock;
+  document.documentElement.classList.toggle('psa-home-locked',locked);
+  if(locked){
+   window.scrollTo(0,0);
+   document.body.style.setProperty('top','0px','important');
+  }else{
+   document.documentElement.classList.remove('psa-home-locked');
+   document.body.style.removeProperty('position');
+   document.body.style.removeProperty('inset');
+   document.body.style.removeProperty('width');
+   document.body.style.removeProperty('top');
+   document.documentElement.style.removeProperty('height');
+   document.documentElement.style.removeProperty('overflow');
+   document.body.style.removeProperty('height');
+   document.body.style.removeProperty('min-height');
+   document.body.style.removeProperty('overflow');
+   document.body.style.removeProperty('overflow-y');
+  }
+ }
+ function start(){
+  sync();
+  observer=new MutationObserver(sync);
+  observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+  window.addEventListener('pageshow',sync);
+  window.addEventListener('orientationchange',function(){setTimeout(sync,150);});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)sync();});
+  document.addEventListener('click',function(){setTimeout(sync,0);},true);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+ else start();
+})();
+</script>
+
 </body>
 </html>
