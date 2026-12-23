@@ -1,4 +1,4 @@
-name: Extract and publish PSA archive
+name: Extract and publish PSA archive # supports PSA-polished.zip
 
 on:
   push:
