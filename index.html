@@ -6465,5 +6465,70 @@ header.pdm-main-header.psa-header-v2 .psa-royal-mark small{display:none!importan
 }
 </style>
 
+
+<style id="psa-mobile-breakout-v36">
+/* Break the homepage and hero out of the legacy max-width wrapper on iPhone. */
+@media(max-width:699px){
+ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+ .banner.hero-banner{
+  position:relative!important;
+  left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;
+  width:calc(100vw - 2px)!important;
+  max-width:none!important;min-width:0!important;
+  margin:8px 0 16px!important;
+  box-sizing:border-box!important;
+ }
+ #shop.panel,#shop.panel.active{
+  position:relative!important;
+  left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;
+  width:calc(100vw - 2px)!important;
+  max-width:none!important;min-width:0!important;
+  margin:0!important;
+  padding:6px 7px calc(145px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
+ }
+ #shop.panel>h2,
+ #shop.panel>#psaServiceCatalog,
+ #shop.panel #psaServiceCatalog,
+ #shop.panel #psaServiceCatalog>*{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;
+ }
+ #shop.panel #psaServiceCatalog .psa-service-search{width:100%!important}
+ #shop.panel #psaServiceCatalog .psa-service-filters{
+  width:100%!important;max-width:100%!important;
+  overflow-x:auto!important;white-space:nowrap!important;
+ }
+ #shop.panel #psaServiceCatalog .psa-featured-heading{
+  display:flex!important;width:100%!important;max-width:100%!important;
+ }
+ #shop.panel #psaServiceCatalog .psa-service-grid{
+  display:grid!important;width:100%!important;max-width:100%!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;overflow:hidden!important;
+ }
+ #shop.panel #psaServiceCatalog .psa-service-card{
+  min-width:0!important;width:100%!important;max-width:100%!important;
+ }
+}
+/* Keep the admin shortcut compact so it does not cover service-card artwork. */
+#accountAdminTools.pdm-admin-orbit-card{
+ width:58px!important;height:58px!important;
+ right:9px!important;
+ bottom:calc(150px + env(safe-area-inset-bottom))!important;
+}
+#accountAdminTools .pdm-admin-orbit{width:58px!important;height:58px!important}
+#accountAdminTools .pdm-orbit-center{
+ width:42px!important;height:42px!important;min-width:42px!important;
+}
+@media(min-width:700px){
+ #accountAdminTools.pdm-admin-orbit-card{width:76px!important;height:76px!important}
+ #accountAdminTools .pdm-admin-orbit{width:76px!important;height:76px!important}
+}
+</style>
+
 </body>
 </html>
