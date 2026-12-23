@@ -1496,3 +1496,33 @@ nav.bottom.pdm-icon-nav > button span,
     gap:8px!important;
   }
 }
+
+
+/* Mobile homepage: near edge-to-edge with a precise 0.5px side gutter. */
+@media (max-width:699px) {
+  #shop.panel {
+    box-sizing:border-box!important;
+    padding-left:0!important;
+    padding-right:0!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    width:100%!important;
+    max-width:100vw!important;
+  }
+  #shop.panel > h2,
+  #shop.panel > .hero-banner,
+  #shop.panel > .banner.hero-banner,
+  #shop.panel > .promo-strip,
+  #shop.panel > #psaServiceCatalog,
+  #shop.panel > .psa-welcome-strip,
+  #shop.panel .hero-banner,
+  #shop.panel .banner.hero-banner,
+  #shop.panel .promo-strip,
+  #shop.panel #psaServiceCatalog {
+    width:calc(100% - 1px)!important;
+    max-width:calc(100vw - 1px)!important;
+    margin-left:.5px!important;
+    margin-right:.5px!important;
+    box-sizing:border-box!important;
+  }
+}
