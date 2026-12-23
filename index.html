@@ -7,7 +7,7 @@
 <title>PSA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--ink:#111;--gold:#c6a45b;--gold2:#f3dc92;--bg:#f2f2f0;--card:#fff;--mut:#6b6b6b;--dark:#0e0e0f}
+:root{--ink:#111;--gold:#c6a45b;--gold2:#f3dc92;--bg:#f4f5f7;--card:#fff;--mut:#6b6b6b;--dark:#0e0e0f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#dcdcd9;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
 button,input,select{font:inherit;color:inherit}
@@ -112,6 +112,24 @@ button{border:0;background:none;padding:0;cursor:pointer}
 .ov.on .drawer{transform:none}
 .drawer button{display:block;width:100%;text-align:left;padding:20px 24px;font-size:18px;border-bottom:1px solid #d9d9d6;margin:0 0 0 0;color:#111}
 .drawer button.cur{font-weight:800}
+.msec{padding:22px 24px 8px;font-size:12px;letter-spacing:.18em;color:#7a6a3a;font-weight:700;border-bottom:1px solid #d9d9d6}
+.mico{display:inline-grid;width:32px;height:32px;border-radius:9px;place-items:center;background:linear-gradient(135deg,#f6e3a4,#c6a45b 55%,#8c6a2b);color:#1a1304;font-weight:800;font-size:14px;margin-right:14px;vertical-align:middle;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 6px rgba(140,106,43,.35)}
+.drawer button{font-size:16px!important;padding:16px 24px!important}
+.hero2{position:relative;border-radius:28px;background:radial-gradient(120% 90% at 85% 0%,#3a3b40 0%,#17181b 45%,#0b0b0d 100%);color:#f2f2f2;padding:22px;overflow:hidden;border:1.5px solid #c9a24a;box-shadow:0 14px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);margin-bottom:18px;min-height:500px}
+.hero2 .tagline{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(201,162,74,.5);font-size:11px;letter-spacing:.14em;max-width:78%}
+.hero2 .big{font:italic 900 68px/1 Georgia,"Times New Roman",serif;margin:18px 0 10px;background:linear-gradient(180deg,#ffffff,#d6d9de 45%,#8e939b 62%,#f1f3f5 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero2 p{max-width:60%;font-size:15px;line-height:1.5;color:#d9dbe0;margin:0 0 14px}
+.hero2 ul{list-style:none;padding:0;margin:10px 0 18px;display:grid;gap:10px;font-size:14px;color:#eef0f3;max-width:62%}
+.hero2 li{display:flex;gap:10px;align-items:center}
+.hero2 li svg{width:24px;height:24px;flex:0 0 24px}
+.hero2 .btns{display:flex;gap:10px;flex-wrap:wrap}
+.hero2 .btn2{height:50px;padding:0 18px;border-radius:999px;background:linear-gradient(180deg,#ffffff,#d9dde3);color:#111;font-weight:700;font-size:15px;border:0}
+.hero2 .art{position:absolute;right:-6px;bottom:-4px;width:50%;max-width:300px;height:auto;pointer-events:none}
+.sc .ic{position:absolute;right:8px;bottom:10px;width:46%;max-width:130px}
+.sc .ic img{width:100%;height:auto;display:block}
+.sc .ar{position:absolute;left:14px;bottom:14px;width:34px;height:34px;border-radius:50%;border:1.5px solid #c9a24a;display:grid;place-items:center;color:#a8842f;font-size:15px}
+.sc.dk .ar{color:#f3dc92;border-color:#c9a24a}
+.hbtn svg{display:block}.tabbar button .i{display:grid;place-items:center;height:24px}.tabbar button .i svg{width:22px;height:22px}
 #toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-24px);opacity:0;background:#0e0e0f;color:var(--gold2);padding:12px 18px;border-radius:16px;z-index:60;transition:.25s;max-width:90%;text-align:center;font-size:15px;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -119,27 +137,37 @@ button{border:0;background:none;padding:0;cursor:pointer}
 <body>
 <div id="app">
 
-<!-- ===== SHOP ===== -->
+<!-- ===== SHOP (TRANG CHỦ) ===== -->
 <section class="screen" id="s-shop">
-  <header class="hdr"><button class="hbtn" data-menu aria-label="Menu">☰</button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới">🔔<i class="dot"></i></button><button class="hbtn" data-go="account" aria-label="Tài khoản">👤</button></div></header>
-  <div class="hero">
-    <span class="tagline">● PSA DIGITAL SERVICES • FINANCE • BOOKING • MMO</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeab0"/><stop offset=".45" stop-color="#c9a24a"/><stop offset=".7" stop-color="#8c6a2b"/><stop offset="1" stop-color="#f3dc92"/></linearGradient>
+ <linearGradient id="gK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3d43"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient>
+ <linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9ced6"/><stop offset="1" stop-color="#7d838c"/></linearGradient>
+</defs></svg>
+  <header class="hdr"><button class="hbtn" data-menu aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button><button class="hbtn" data-go="account" aria-label="Tài khoản"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div></header>
+  <div class="hero2">
+    <span class="tagline">PSA DIGITAL SERVICES • FINANCE • BOOKING • MMO</span>
     <div class="big">PSA</div>
-    <div class="crown">👑</div>
     <p>Nền tảng dịch vụ số toàn diện về <b>Tài chính – Booking – MMO – Thiết kế Website</b>, kết nối cộng đồng và gia tăng thu nhập cho bạn.</p>
-    <ul><li>🪙 Dịch vụ tài chính an toàn</li><li>✈️ Đặt dịch vụ &amp; Booking</li><li>📶 Kiếm tiền online (MMO)</li><li>‹/› Thiết kế &amp; phát triển Website</li></ul>
-    <div class="btns" style="margin-top:110px"><button class="gold" data-toast="Đang mở danh mục dịch vụ">Khám phá dịch vụ →</button><button class="btn2" data-toast="Đăng ký cần máy chủ xác thực">Đăng ký tài khoản</button></div>
+    <ul>
+      <li><svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="9" ry="3.2" fill="url(#gG)"/><path d="M3 7v4c0 1.8 4 3.2 9 3.2s9-1.4 9-3.2V7c0 1.8-4 3.2-9 3.2S3 8.8 3 7z" fill="url(#gG)"/><path d="M3 13v4c0 1.8 4 3.2 9 3.2s9-1.4 9-3.2v-4c0 1.8-4 3.2-9 3.2S3 14.8 3 13z" fill="url(#gG)"/></svg>Dịch vụ tài chính an toàn</li>
+      <li><svg viewBox="0 0 24 24"><path d="M2 14l9-2 4-8h2l-2 8 6-2 1 1-7 3-2 6h-2l1-6-8 2z" fill="url(#gG)"/></svg>Đặt dịch vụ &amp; Booking</li>
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="8" fill="url(#gG)"/><rect x="10" y="8" width="4" height="12" fill="url(#gG)"/><rect x="17" y="4" width="4" height="16" fill="url(#gG)"/></svg>Kiếm tiền online (MMO)</li>
+      <li><svg viewBox="0 0 24 24"><path d="M8 6L2 12l6 6M16 6l6 6-6 6M14 4l-4 16" stroke="url(#gG)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Thiết kế &amp; phát triển Website</li>
+    </ul>
+    <div class="btns"><button class="gold" data-toast="Đang mở danh mục dịch vụ">Khám phá dịch vụ →</button><button class="btn2" data-toast="Đăng ký cần máy chủ xác thực">Đăng ký tài khoản</button></div>
+    <img class="art" src="assets/3d/crown.png" alt="Vương miện PSA 3D">
   </div>
-  <h2 class="h1">🛒 Dịch vụ nổi bật</h2>
-  <div class="row" style="margin:12px 0"><label class="search">🔍<input id="shopQ" placeholder="Tìm dịch vụ, sản phẩm..."></label><button class="hbtn" style="width:54px;height:54px" data-toast="Chế độ xem lưới">▦</button></div>
+  <h2 class="h1">Dịch vụ nổi bật</h2>
+  <div class="row" style="margin:12px 0"><label class="search"><span style="color:#888;display:grid"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="shopQ" placeholder="Tìm dịch vụ, sản phẩm..."></label><button class="hbtn" style="width:54px;height:54px" data-toast="Chế độ xem lưới">▦</button></div>
   <div class="scroll" id="chips"></div>
-  <h2 class="h1" style="font-size:24px">✦ Danh mục nổi bật</h2>
+  <h2 class="h1" style="font-size:24px">Danh mục nổi bật</h2>
   <div class="svc" id="svc"></div>
 </section>
 
 <!-- ===== CHAT ===== -->
 <section class="screen" id="s-chat">
-  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới">🔔<i class="dot"></i></button><button class="hbtn" data-go="account">👤</button></div></header>
+  <header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button><button class="hbtn" data-go="account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div></header>
   <h2 class="h1">🌍 Chat thế giới</h2>
   <p class="sub">Trò chuyện nhanh cùng cộng đồng PSA.</p>
   <div class="chatbox" id="chatBox">
@@ -151,7 +179,7 @@ button{border:0;background:none;padding:0;cursor:pointer}
 
 <!-- ===== ĐỒNG ĐỘI ===== -->
 <section class="screen" id="s-team">
-  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới">🔔<i class="dot"></i></button><button class="hbtn" data-go="account">👤</button></div></header>
+  <header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button><button class="hbtn" data-go="account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div></header>
   <div class="scroll" id="teamTabs"></div>
   <h2 class="h1">🎮 Tìm Đồng Đội</h2>
   <p class="sub">Kết nối, lập đội và chinh phục mọi tựa game cùng cộng đồng PSA.</p>
@@ -163,7 +191,7 @@ button{border:0;background:none;padding:0;cursor:pointer}
 
 <!-- ===== TÀI KHOẢN ===== -->
 <section class="screen" id="s-account">
-  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới">🔔<i class="dot"></i></button><button class="hbtn">👤</button></div></header>
+  <header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button><button class="hbtn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div></header>
   <div class="card dark" style="display:flex;gap:14px;align-items:center">
     <div class="av" style="width:72px;height:72px;font-size:18px">NTP</div>
     <div><div style="font-weight:800;font-size:19px">Ngô Tấn Phát ✔</div><div class="muted" style="color:#bbb;font-size:14px">ID: PSA100001</div><span class="tag" style="margin-top:6px">★ VIP Pro</span></div>
@@ -189,7 +217,7 @@ button{border:0;background:none;padding:0;cursor:pointer}
 
 <!-- ===== HỖ TRỢ ===== -->
 <section class="screen" id="s-support">
-  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới">🔔<i class="dot"></i></button><button class="hbtn" data-go="account">👤</button></div></header>
+  <header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button><button class="hbtn" data-go="account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div></header>
   <h2 class="h1">🎧 Hỗ trợ khách hàng</h2>
   <p class="sub">Giải đáp thắc mắc, hỗ trợ giao dịch và kỹ thuật 24/7.</p>
   <div class="svc" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">
@@ -208,7 +236,7 @@ button{border:0;background:none;padding:0;cursor:pointer}
 <!-- ===== REELS ===== -->
 <section class="screen" id="s-reels">
   <div class="reels">
-    <header class="hdr" style="color:#fff"><button class="hbtn" data-menu>☰</button><div class="logo" style="color:#fff">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới">🔔<i class="dot"></i></button><button class="hbtn" data-go="account">👤</button></div></header>
+    <header class="hdr" style="color:#fff"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo" style="color:#fff">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button><button class="hbtn" data-go="account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div></header>
     <div class="row" style="justify-content:space-between;margin-top:6px">
       <div class="row" style="gap:12px"><span style="font-size:40px">🎬</span><div><div style="font:italic 900 26px/1 Georgia,serif;letter-spacing:.02em">PHATS REELS</div><div style="color:#aaa;font-size:13px;margin-top:4px">Xem • Đăng • Chia sẻ video cộng đồng PDM</div></div></div>
     </div>
@@ -230,13 +258,14 @@ button{border:0;background:none;padding:0;cursor:pointer}
   </div>
 </section>
 
-<section class="screen" id="s-spend"><header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header><h2 class="h1">💼 Chi tiêu &amp; Mục tiêu</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
-<section class="screen" id="s-admin"><header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header><h2 class="h1">👑 Quản trị</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
-<section class="screen" id="s-fish"><header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header><h2 class="h1">🎣 Game câu cá</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
-<section class="screen" id="s-survival"><header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header><h2 class="h1">🔫 PHATS Survival</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
+<section class="screen" id="s-spend"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1">💼 Chi tiêu &amp; Mục tiêu</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
+<section class="screen" id="s-admin"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1">👑 Quản trị</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
+<section class="screen" id="s-fish"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1">🎣 Game câu cá</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
+<section class="screen" id="s-survival"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1">🔫 PHATS Survival</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
 
 </div>
 
+<section class="screen" id="s-generic"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1" id="genTitle"></h2><p class="sub">Mục này đang được dựng theo thiết kế Obsidian Gold. Nội dung sẽ có ở bản tiếp theo.</p></section>
 <nav class="tabbar" id="tabbar"></nav>
 
 <div class="ov" id="drawer" onclick="if(event.target===this)closeMenu()">
@@ -246,7 +275,15 @@ button{border:0;background:none;padding:0;cursor:pointer}
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const ROUTES=[['shop','Shop','🛍'],['chat','Chat','💬'],['team','Đồng đội','🎮'],['account','Tài khoản','👤'],['support','Hỗ trợ','🎧'],['reels','Reels','🎬'],['admin','Quản trị','👑'],['spend','Chi tiêu','💼'],['fish','Câu cá','🎣'],['survival','Survival','🔫']];
+const MENU=[
+ {sec:'PSA',items:[['shop','Shop'],['chat','Chat thế giới'],['team','Đồng đội'],['account','Tài khoản'],['support','Hỗ trợ'],['ai-video','PHATS AI VIDEO']]},
+ {sec:'CỘNG ĐỒNG PDM',items:[['community','Cộng đồng'],['friends','Bạn bè của tôi'],['friend-req','Lời mời kết bạn'],['chat-tps','Chat TPS']]},
+ {sec:'TRUNG TÂM PDM',items:[['spend','Quản lý chi tiêu & mục tiêu'],['reels','PHATS REELS'],['fish','Game câu cá'],['survival','PHATS SURVIVAL'],['admin','Quản trị']]},
+ {sec:'GAME CỦA TÔI',items:[['game-lib','Kho game của tôi']]},
+ {sec:'KHÁM PHÁ DỊCH VỤ PHATS',items:[['ai-image','Tạo ảnh AI'],['travel','PHATS TREVAL'],['membership','PHATS MEMBERSHIP'],['lang','Học tiếng Trung / Hàn'],['trading','PHATS AI TRADING'],['capcut','Các mẫu CapCut'],['finance','Tài chính'],['music','Âm nhạc'],['ai-code','AI viết code'],['mmo','Kiếm tiền với MMO'],['web','Thiết kế Website'],['cooking','Học nấu ăn'],['booking','Booking'],['social','Quản lý mạng xã hội']]}
+];
+const ROUTES=MENU.flatMap(x=>x.items);
+const TABICON={shop:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>`,chat:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>`,team:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h3M9.5 10.5v3M15 11.5h.01M17 13.5h.01"/></svg>`,account:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>`,support:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>`};
 const TABS=['shop','chat','team','account','support'];
 const CHIPS=['Tất cả','Tài chính','Booking','MMO','Thiết kế'];
 const SVC=[
@@ -277,8 +314,15 @@ function renderShop(){
   $('#chips').innerHTML=CHIPS.map((c,i)=>`<button class="pill ${i?'':'dk'}" data-chip="${c}">${c}</button>`).join('');
   drawSvc('');
 }
+const ART={
+  tai: `<img src="assets/3d/tai.png" alt="">`,
+  mmo: `<img src="assets/3d/mmo.png" alt="">`,
+  book: `<img src="assets/3d/book.png" alt="">`,
+  web: `<img src="assets/3d/web.png" alt="">`
+};
+const ARTKEYS=['tai','mmo','book','web'];
 function drawSvc(q){
-  $('#svc').innerHTML=SVC.filter(s=>s.t.toLowerCase().includes(q.toLowerCase())).map(s=>`<button class="sc ${s.dk?'dk':''}" data-toast="Mở ${esc(s.t)}"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><span class="ar">→</span><span class="ic">${s.i}</span></button>`).join('');
+  $('#svc').innerHTML=SVC.map((x,i)=>({x,i})).filter(o=>o.x.t.toLowerCase().includes(q.toLowerCase())).map(o=>`<button class="sc ${o.x.dk?'dk':''}" data-toast="Mở ${esc(o.x.t)}"><h3>${esc(o.x.t)}</h3><p>${esc(o.x.d)}</p><span class="ar">→</span><span class="ic">${ART[ARTKEYS[o.i]]}</span></button>`).join('');
 }
 function renderChat(){
   const box=$('#chatBox');
@@ -308,14 +352,17 @@ function renderReels(){
   $('#likeBtn').classList.toggle('liked',liked);
 }
 function renderTabs(){
-  const cur=document.querySelector('.screen.on')?.id.slice(2)||'shop';
-  $('#tabbar').innerHTML=TABS.map(k=>{const r=ROUTES.find(x=>x[0]===k);return `<button class="${cur===k?'on':''}" data-go="${k}"><span class="i">${r[2]}</span>${r[1]}</button>`}).join('');
-  $('#drawerPanel').innerHTML=ROUTES.map(r=>`<button class="${cur===r[0]?'cur':''}" data-go="${r[0]}">${r[1]}</button>`).join('');
+  const on=document.querySelector('.screen.on');const cur=(on&&on.id)?on.id.slice(2):'shop';
+  $('#tabbar').innerHTML=TABS.map(k=>{const r=ROUTES.find(x=>x[0]===k);return `<button class="${cur===k?'on':''}" data-go="${k}"><span class="i">${TABICON[k]}</span>${r[1]}</button>`}).join('');
+  $('#drawerPanel').innerHTML=MENU.map(sec=>`${sec.sec?`<div class="msec">${sec.sec}</div>`:''}${sec.items.map(r=>`<button class="${cur===r[0]?'cur':''}" data-go="${r[0]}"><span class="mico">${r[1].charAt(0)}</span>${r[1]}</button>`).join('')}`).join('');
 }
 
 /* navigation */
 function go(id){
-  $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  const known=ROUTES.find(r=>r[0]===id);
+  $$('.screen').forEach(x=>x.classList.remove('on'));
+  const sec=document.getElementById('s-'+id);
+  if(sec){sec.classList.add('on')}else{$('#genTitle').textContent=known?known[1]:'PSA';document.getElementById('s-generic').classList.add('on')}
   window.scrollTo(0,0);
   closeMenu();
   renderTabs();
