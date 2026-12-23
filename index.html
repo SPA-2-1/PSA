@@ -12,7 +12,10 @@
 html,body{margin:0;background:#dcdcd9;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
 button,input,select{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
-#app{position:relative;max-width:430px;min-height:100vh;margin:0 auto;background:var(--bg);overflow:hidden;padding-bottom:110px}
+#app{position:relative;top:0!important;max-width:430px;min-height:100vh;margin:0 auto!important;background:var(--bg);overflow:visible!important;padding-top:0!important;padding-bottom:110px;transform:none!important}
+html,body{margin:0!important;padding-top:0!important;scroll-behavior:auto!important;overflow-x:hidden}
+body{min-height:100vh;position:relative;top:0!important}
+.screen{position:relative;top:0!important;margin-top:0!important;transform:none!important;scroll-margin-top:0}
 .screen{display:none;padding:0 16px 16px}
 .screen.on{display:block}
 /* header */
@@ -493,8 +496,18 @@ function go(id){
     fallback.classList.add('on');
     id='shop';
   }
-  document.documentElement.scrollTop=0;
-  document.body.scrollTop=0;
+  // Reset mọi tầng cuộn trên Safari/iOS khi đổi tab.
+  const resetPSAScroll=()=>{
+    window.scrollTo(0,0);
+    document.documentElement.scrollTop=0;
+    document.body.scrollTop=0;
+    const app=document.getElementById('app');
+    if(app) app.scrollTop=0;
+    const active=document.querySelector('.screen.on');
+    if(active) active.scrollTop=0;
+  };
+  resetPSAScroll();
+  requestAnimationFrame(()=>requestAnimationFrame(resetPSAScroll));
   closeMenu();
   renderTabs();
   history.replaceState(null,'','#'+id);
@@ -663,6 +676,8 @@ function renderFish(sec){
   };
 }
 
+// Khôi phục vị trí đầu trang khi Safari quay lại từ cache.
+window.addEventListener('pageshow',()=>{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;});
 renderShop(); renderChat(); renderTeam(); renderSupport(); renderReels();
 go((location.hash||'#shop').slice(1)||'shop');
 </script>
