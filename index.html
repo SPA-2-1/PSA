@@ -6845,27 +6845,34 @@ async function pdmOpenAdminNav(btn){
  nav.bottom.pdm-icon-nav>button span,.bottom.pdm-icon-nav>button span{white-space:nowrap!important;font-size:10px!important;}
 }
 </style>
-</body>
-</html>
 
+<style id="psa-tab-layout-and-admin-inline-v43">
+/* Show the hero only on the home tab; never leave its reserved space on other tabs. */
+.banner.hero-banner{display:none!important}
+body.psa-home-view .banner.hero-banner{display:block!important}
+body:not(.psa-home-view) #shop>h2,
+body:not(.psa-home-view) #psaServiceCatalog{display:none!important}
 
-<style id="psa-admin-nav-cleanup-v42">
-/* Keep admin access in the bottom navigation; remove the floating orbit launcher. */
+/* Admin tools are an inline section opened from the bottom navigation, never a floating orb. */
 #accountAdminTools.pdm-admin-orbit-card{
- position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
- transform:none!important;z-index:auto!important;
- width:min(100% - 28px,900px)!important;max-width:900px!important;
- margin:16px auto 28px!important;
+ display:none!important;position:static!important;inset:auto!important;
+ width:min(100% - 28px,900px)!important;height:auto!important;max-width:900px!important;
+ margin:18px auto 28px!important;transform:none!important;
+ overflow:visible!important;pointer-events:auto!important;
+}
+body.psa-admin-view #accountAdminTools.pdm-admin-orbit-card{
+ display:block!important;position:static!important;
 }
 #accountAdminTools .pdm-admin-orbit{
- position:relative!important;inset:auto!important;transform:none!important;
+ position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+ width:min(100%,560px)!important;height:min(100vw,560px)!important;max-width:560px!important;
+ margin:14px auto!important;transform:none!important;pointer-events:auto!important;
 }
-#accountAdminTools .pdm-orbit-center{
- position:relative!important;
-}
+#accountAdminTools .pdm-orbit-center{pointer-events:auto!important}
+#accountAdminTools .pdm-orbit-item{pointer-events:auto!important}
 @media(max-width:699px){
  nav.bottom.pdm-icon-nav,.bottom.pdm-icon-nav{
-  display:flex!important;grid-template-columns:none!important;
+  display:flex!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
   justify-content:space-around!important;gap:2px!important;
   padding-left:5px!important;padding-right:5px!important;
  }
@@ -6877,3 +6884,19 @@ async function pdmOpenAdminNav(btn){
  }
 }
 </style>
+<script id="psa-tab-layout-and-admin-inline-v43-js">
+(function(){
+ const previous=window.openTab;
+ if(typeof previous!=='function')return;
+ window.openTab=function(id,btn){
+  document.body.classList.toggle('psa-home-view',id==='shop');
+  document.body.classList.toggle('psa-admin-view',!!(btn&&btn.getAttribute&&btn.getAttribute('aria-label')==='Quản trị'));
+  return previous.call(this,id,btn);
+ };
+})();
+</script>
+</body>
+</html>
+
+
+
