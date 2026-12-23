@@ -1526,3 +1526,43 @@ nav.bottom.pdm-icon-nav > button span,
     box-sizing:border-box!important;
   }
 }
+
+
+/* Fix remaining inset caused by the home panel's own 15px padding. */
+@media (max-width:699px) {
+  #shop.panel {
+    width:100%!important;
+    max-width:100vw!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding:0 4px 26px!important;
+    box-sizing:border-box!important;
+  }
+  #shop.panel > * {
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #shop.panel > h2,
+  #shop.panel > .hero-banner,
+  #shop.panel > .banner.hero-banner,
+  #shop.panel > #psaServiceCatalog,
+  #shop.panel .hero-banner,
+  #shop.panel .banner.hero-banner,
+  #shop.panel #psaServiceCatalog {
+    width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+  #shop.panel .section-heading,
+  #shop.panel .categories,
+  #shop.panel .search,
+  #shop.panel .psa-service-grid {
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #shop.panel .psa-service-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+  }
+}
