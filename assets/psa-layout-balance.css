@@ -1405,3 +1405,14 @@ body{
     margin-right: 8px !important;
   }
 }
+
+/* Homepage spacing after removing the welcome promo strip. */
+.promo-strip{display:none!important}
+@media (max-width: 699px) {
+  #shop.panel{padding-top:0!important}
+  #shop.panel > h2{
+    margin-top:4px!important;
+    margin-bottom:12px!important;
+  }
+  #psaServiceCatalog{margin-top:0!important}
+}
