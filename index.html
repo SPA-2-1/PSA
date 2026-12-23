@@ -6369,5 +6369,101 @@ header.pdm-main-header.psa-header-v2 .psa-royal-mark small{display:none!importan
 }
 </style>
 
+
+<style id="psa-mobile-final-correction-v35">
+/* Final iPhone correction: prevent children from widening the viewport. */
+@media (max-width:699px){
+ html,body{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  overflow-x:clip!important;
+ }
+ body{position:relative!important}
+ #shop.panel,#shop.panel.active{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  left:auto!important;right:auto!important;transform:none!important;
+  margin:0!important;padding-left:12px!important;padding-right:12px!important;
+  overflow-x:clip!important;box-sizing:border-box!important;
+ }
+ #shop.panel>*,
+ #psaServiceCatalog,
+ #psaServiceCatalog>*{
+  min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+ }
+ /* Keep the service cards fully inside the viewport, two equal columns. */
+ #psaServiceCatalog .psa-service-grid{
+  display:grid!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:10px!important;overflow:hidden!important;
+ }
+ #psaServiceCatalog .psa-service-card{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+ }
+ #psaServiceCatalog .psa-service-card>div{
+  min-width:0!important;max-width:60%!important;
+ }
+ #psaServiceCatalog .psa-service-card .psa-art{
+  max-width:44%!important;right:0!important;
+ }
+ /* Category chips remain horizontally scrollable, without widening the page. */
+ #psaServiceCatalog .psa-service-filters{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  overflow-x:auto!important;overscroll-behavior-x:contain!important;
+  padding-right:8px!important;box-sizing:border-box!important;
+ }
+ #psaServiceCatalog .psa-featured-heading{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+ }
+ #psaServiceCatalog .psa-featured-heading .psa-heading-arrow{flex:0 0 auto!important}
+ .banner.hero-banner{
+  width:calc(100% - 24px)!important;max-width:calc(100vw - 24px)!important;
+  min-width:0!important;margin-left:auto!important;margin-right:auto!important;
+  left:auto!important;right:auto!important;transform:none!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+ }
+ nav.bottom.pdm-icon-nav,.bottom.pdm-icon-nav{
+  max-width:calc(100vw - 28px)!important;left:14px!important;right:14px!important;
+  width:auto!important;box-sizing:border-box!important;
+ }
+}
+/* Bring the admin quick-access orb into the Obsidian Gold palette and reduce its footprint. */
+#accountAdminTools.pdm-admin-orbit-card{
+ width:76px!important;height:76px!important;
+ right:10px!important;bottom:calc(116px + env(safe-area-inset-bottom))!important;
+ overflow:visible!important;background:transparent!important;
+ border:0!important;box-shadow:none!important;pointer-events:none!important;
+}
+#accountAdminTools .pdm-admin-orbit{
+ width:76px!important;height:76px!important;
+ pointer-events:none!important;
+}
+#accountAdminTools .pdm-orbit-center{
+ width:48px!important;height:48px!important;min-width:48px!important;
+ padding:4px!important;border:1.5px solid #c8a75d!important;
+ background:radial-gradient(circle at 32% 25%,#f7e6b1,#a77a2e 55%,#171512 100%)!important;
+ box-shadow:0 2px 10px rgba(0,0,0,.24)!important;
+ pointer-events:auto!important;
+}
+#accountAdminTools .pdm-orbit-center img{
+ width:88%!important;height:88%!important;
+ filter:grayscale(1) sepia(1) saturate(1.7) brightness(1.05)!important;
+ -webkit-filter:grayscale(1) sepia(1) saturate(1.7) brightness(1.05)!important;
+}
+#accountAdminTools .pdm-orbit-center span{display:none!important}
+#accountAdminTools .pdm-admin-orbit:before,
+#accountAdminTools .pdm-orbit-center:before,
+#accountAdminTools .pdm-orbit-center:after{
+ display:none!important;content:none!important;box-shadow:none!important;
+}
+#accountAdminTools .pdm-orbit-item{pointer-events:auto!important}
+@media(min-width:700px){
+ #accountAdminTools.pdm-admin-orbit-card{
+  width:76px!important;height:76px!important;right:18px!important;bottom:24px!important;
+ }
+ #accountAdminTools .pdm-admin-orbit{width:76px!important;height:76px!important}
+}
+</style>
+
 </body>
 </html>
