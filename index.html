@@ -473,7 +473,7 @@ function renderTabs(){
 function go(id){
   const valid=ROUTES.some(r=>r[0]===id);
   if(!valid) id='shop';
-  $('.screen').forEach(x=>x.classList.remove('on'));
+  $$('.screen').forEach(x=>x.classList.remove('on'));
   try{
     const sec=document.getElementById('s-'+id);
     if(FEATURES[id]){
