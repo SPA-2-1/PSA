@@ -1699,3 +1699,15 @@ nav.bottom.pdm-icon-nav > button span,
     width:43%!important;height:67px!important;right:2px!important;bottom:2px!important;
   }
 }
+
+
+/* PSA shared header: keep the brand bar visible on every tab while scrolling. */
+header.pdm-main-header.psa-header-v2{
+  position:sticky!important;
+  top:0!important;
+  z-index:1200!important;
+  flex-shrink:0!important;
+  background:rgba(248,248,246,.96)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+  backdrop-filter:blur(14px)!important;
+}
