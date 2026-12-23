@@ -1416,3 +1416,53 @@ body{
   }
   #psaServiceCatalog{margin-top:0!important}
 }
+
+/* Hard override for every bottom-navigation icon/state: no neon purple/pink. */
+nav.bottom.pdm-icon-nav,
+.bottom.pdm-icon-nav {
+  --nav-ink:#171512!important;
+  --nav-gold:#c6a45b!important;
+  --nav-neon:none!important;
+}
+nav.bottom.pdm-icon-nav > button,
+.bottom.pdm-icon-nav > button {
+  color:#171512!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+nav.bottom.pdm-icon-nav > button img,
+.bottom.pdm-icon-nav > button img {
+  filter:grayscale(1) brightness(.12)!important;
+  -webkit-filter:grayscale(1) brightness(.12)!important;
+  opacity:1!important;
+  transform:none!important;
+  box-shadow:none!important;
+}
+nav.bottom.pdm-icon-nav > button.active,
+.bottom.pdm-icon-nav > button.active {
+  color:#e1c98f!important;
+  background:linear-gradient(145deg,#171717,#050505)!important;
+  border:1px solid #c49a4b!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.14)!important;
+  text-shadow:none!important;
+}
+nav.bottom.pdm-icon-nav > button.active img,
+.bottom.pdm-icon-nav > button.active img {
+  filter:brightness(0) saturate(100%) invert(82%) sepia(35%) saturate(510%) hue-rotate(2deg)!important;
+  -webkit-filter:brightness(0) saturate(100%) invert(82%) sepia(35%) saturate(510%) hue-rotate(2deg)!important;
+  transform:none!important;
+  box-shadow:none!important;
+}
+nav.bottom.pdm-icon-nav > button::before,
+nav.bottom.pdm-icon-nav > button::after,
+.bottom.pdm-icon-nav > button::before,
+.bottom.pdm-icon-nav > button::after {
+  box-shadow:none!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+nav.bottom.pdm-icon-nav > button span,
+.bottom.pdm-icon-nav > button span {
+  color:inherit!important;
+  text-shadow:none!important;
+}
