@@ -6961,7 +6961,12 @@ body.psa-admin-view #accountAdminTools.pdm-admin-orbit-card{
     <button onclick="adminNotifications()"><b>♧</b>Gửi thông báo</button>
    </div>
   </div>`;
-  const siteHeader=document.querySelector('header.pdm-main-header');\n  if(siteHeader)siteHeader.insertAdjacentElement('afterend',panel);\n  else document.body.insertBefore(panel,card);
+  const siteHeader=document.querySelector('header.pdm-main-header');
+  if(siteHeader){
+   const parent=siteHeader.parentElement;
+   if(parent)parent.insertBefore(panel,siteHeader.nextSibling);
+   else siteHeader.insertAdjacentElement('afterend',panel);
+  }else document.body.insertBefore(panel,card);
   panel.appendChild(card);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installAdminPanel);
@@ -7065,6 +7070,46 @@ body.psa-admin-view #psaAdminPanel~section:not(#psaAdminPanel){display:none!impo
  #psaAdminPanel .psa-admin-heading{margin:4px 4px 14px!important}
  #psaAdminPanel .psa-admin-heading h2{font-size:clamp(22px,6vw,29px)!important}
  #psaAdminPanel .psa-admin-orbit-visual{height:clamp(380px,112vw,470px)!important}
+}
+</style>
+
+<style id="psa-admin-render-recovery-v48">
+/* Remove inherited large panel spacing and keep admin content directly below header. */
+#psaAdminPanel.panel,#psaAdminPanel.panel.active{
+ display:block!important;position:relative!important;float:none!important;
+ width:100%!important;min-height:0!important;height:auto!important;
+ margin:0!important;padding:8px 12px 125px!important;
+ top:auto!important;transform:none!important;
+}
+#psaAdminPanel .psa-admin-dashboard{margin:0 auto!important;padding:0!important}
+#psaAdminPanel .psa-admin-heading{margin:0 4px 12px!important;padding:0!important}
+#psaAdminPanel .psa-admin-heading h2{margin:0 0 8px!important;color:#111!important}
+#psaAdminPanel .psa-admin-heading h2 span{
+ color:#f8df9b!important;background:#17130b!important;
+ border:1px solid #d6ad52!important;text-shadow:none!important;
+ opacity:1!important;filter:none!important
+}
+#psaAdminPanel .psa-admin-heading p{color:#444!important;margin:0!important}
+#psaAdminPanel .psa-admin-orbit-visual{
+ margin:10px 0 18px!important;min-height:400px!important;
+}
+#psaAdminPanel .psa-admin-node,
+#psaAdminPanel .psa-admin-node:focus,
+#psaAdminPanel .psa-admin-node:active{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ background:linear-gradient(145deg,#29251c,#050505)!important;
+ border:2px solid #d6ad52!important;opacity:1!important;visibility:visible!important;
+}
+#psaAdminPanel .psa-admin-node b{color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:800!important}
+#psaAdminPanel .psa-admin-node i{color:#f8d978!important;-webkit-text-fill-color:#f8d978!important}
+#psaAdminPanel .psa-admin-core b{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#psaAdminPanel .psa-admin-core strong,#psaAdminPanel .psa-admin-core span{color:#f6d46f!important;-webkit-text-fill-color:#f6d46f!important}
+#psaAdminPanel #accountAdminTools{display:none!important}
+body.psa-admin-view #psaAdminPanel{display:block!important}
+body.psa-admin-view .banner.hero-banner{display:none!important;height:0!important;margin:0!important;padding:0!important}
+@media(max-width:699px){
+ #psaAdminPanel.panel{padding:8px 12px 125px!important}
+ #psaAdminPanel .psa-admin-orbit-visual{height:clamp(390px,112vw,470px)!important;min-height:390px!important}
 }
 </style>
 </body>
