@@ -1466,3 +1466,33 @@ nav.bottom.pdm-icon-nav > button span,
   color:inherit!important;
   text-shadow:none!important;
 }
+
+/* Homepage near-full-width layout with a precise 3px screen gutter. */
+@media (max-width: 699px) {
+  #shop.panel {
+    box-sizing:border-box!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  #shop.panel > h2,
+  #shop.panel > .hero-banner,
+  #shop.panel > .banner.hero-banner,
+  #shop.panel > .promo-strip,
+  #shop.panel > #psaServiceCatalog,
+  #shop.panel > .psa-welcome-strip,
+  #shop.panel .hero-banner,
+  #shop.panel .banner.hero-banner,
+  #shop.panel .promo-strip,
+  #shop.panel #psaServiceCatalog {
+    width:calc(100% - 6px)!important;
+    max-width:calc(100vw - 6px)!important;
+    margin-left:3px!important;
+    margin-right:3px!important;
+    box-sizing:border-box!important;
+  }
+  #shop.panel #psaServiceCatalog .psa-service-grid {
+    width:100%!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+  }
+}
