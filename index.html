@@ -2167,22 +2167,12 @@ header.pdm-main-header.psa-header-v2 .psa-header-icon i{background:#d9ad54!impor
   margin:0 auto 16px!important;padding:0!important;overflow:hidden!important;
   border:1px solid #c9a85f!important;border-radius:28px!important;
   background:
-   radial-gradient(ellipse at 78% 30%,rgba(207,165,81,.45),transparent 31%),
-   radial-gradient(ellipse at 88% 75%,rgba(160,115,42,.24),transparent 40%),
-   linear-gradient(118deg,#080909 0%,#171819 52%,#080909 100%)!important;
+   linear-gradient(90deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.04) 62%,transparent 100%),
+   url("./assets/psa-royal-crown-bg.webp") center center/cover no-repeat!important;
   box-shadow:0 9px 22px #0002!important
  }
- .banner.hero-banner:before{
-  content:""!important;position:absolute!important;z-index:0!important;inset:-22% -10% auto auto!important;
-  width:78%!important;height:112%!important;border:1px solid #d5b66a99!important;
-  border-radius:50%!important;transform:rotate(-18deg)!important;pointer-events:none!important;
-  box-shadow:0 0 0 10px #d5b66a0c,0 0 0 23px #d5b66a08!important
- }
- .banner.hero-banner:after{
-  content:""!important;position:absolute!important;z-index:0!important;right:-8%!important;bottom:-15%!important;
-  width:85%!important;height:31%!important;border:0!important;border-top:2px solid #d5b66a!important;
-  border-radius:50%!important;transform:rotate(-7deg)!important;pointer-events:none!important
- }
+ .banner.hero-banner:before{content:none!important;display:none!important}
+ .banner.hero-banner:after{content:none!important;display:none!important}
  .banner.hero-banner .hero-kicker{
   position:absolute!important;z-index:3!important;left:4%!important;top:7%!important;
   display:flex!important;align-items:center!important;width:63%!important;max-width:63%!important;
@@ -2191,12 +2181,7 @@ header.pdm-main-header.psa-header-v2 .psa-header-icon i{background:#d9ad54!impor
   background:linear-gradient(145deg,#fff,#e9e8e3)!important;color:#171717!important;
   font-size:clamp(7px,2vw,9px)!important;line-height:1.2!important;letter-spacing:.045em!important
  }
- .banner.hero-banner .psa-hero-crown{
-  position:absolute!important;z-index:2!important;display:block!important;
-  right:2%!important;top:12%!important;width:43%!important;height:43%!important;
-  margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
-  filter:drop-shadow(0 7px 7px #0009)!important
- }
+ .banner.hero-banner .psa-hero-crown{display:none!important}
  .banner.hero-banner .psa-hero-crown svg{display:block!important;width:100%!important;height:100%!important}
  .banner.hero-banner h1{
   position:absolute!important;z-index:2!important;left:4.5%!important;top:34%!important;
