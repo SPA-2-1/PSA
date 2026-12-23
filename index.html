@@ -7128,27 +7128,30 @@ body.psa-admin-view .banner.hero-banner{display:none!important;height:0!importan
   }
   window.pdmNavigateMainTab=function(id,btn){
     if(!['shop','chat','find','account','support'].includes(id))return;
-    document.body.classList.toggle('psa-home-view',id==='shop');
+    /* Route through the site's effective openTab chain so every existing
+       loader, panel hook, and navigation side effect remains intact. */
+    if(typeof window.openTab!=='function'){
+      console.error('PSA navigation: openTab() is unavailable.');
+      return;
+    }
+    window.openTab(id,btn);
     document.body.classList.remove('psa-admin-view');
-    var adminPanel=document.getElementById('psaAdminPanel');
-    if(adminPanel)adminPanel.classList.remove('active');
-    var panel=showOnlyPanel(id);
-    if(!panel){console.warn('Không tìm thấy trang PSA:',id);return;}
+    if(id==='shop')document.body.classList.add('psa-home-view');
+    else document.body.classList.remove('psa-home-view');
     setActiveButton(btn);
     window.scrollTo({top:0,behavior:'smooth'});
-    if(id==='account'&&typeof window.refreshAdminVisibility==='function')window.refreshAdminVisibility();
-    if(id==='support'&&typeof window.loadMySupportTickets==='function')window.loadMySupportTickets();
   };
   var previousAdminOpen=window.pdmOpenAdminNav;
   window.pdmOpenAdminNav=async function(btn){
     if(typeof window.pdmRequireAdmin==='function'&&!await window.pdmRequireAdmin())return;
     if(typeof window.refreshAdminVisibility==='function')await window.refreshAdminVisibility();
     if(typeof previousAdminOpen==='function')await previousAdminOpen(btn);
+    /* The existing admin handler already calls openTab('psaAdminPanel', btn).
+       Do not override its panel state here; preserve its navigation chain. */
     var panel=document.getElementById('psaAdminPanel');
     if(!panel){console.error('PSA admin panel was not installed.');return;}
     document.body.classList.remove('psa-home-view');
     document.body.classList.add('psa-admin-view');
-    showOnlyPanel('psaAdminPanel');
     setActiveButton(btn);
     window.scrollTo({top:0,behavior:'smooth'});
   };
