@@ -1315,3 +1315,55 @@ body{
     text-shadow: none !important;
   }
 }
+
+/* Homepage content width refinement: wider cards, still safely inset from screen edges. */
+@media (max-width: 699px) {
+  #shop.panel {
+    box-sizing: border-box !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  #shop.panel > h2,
+  #shop.panel > .hero-banner,
+  #shop.panel > .banner.hero-banner,
+  #shop.panel > .promo-strip,
+  #shop.panel > #psaServiceCatalog,
+  #shop.panel > .psa-welcome-strip {
+    width: calc(100% - 20px) !important;
+    max-width: none !important;
+    margin-left: 10px !important;
+    margin-right: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  #shop.panel .hero-banner,
+  #shop.panel .banner.hero-banner,
+  #shop.panel .promo-strip,
+  #shop.panel #psaServiceCatalog {
+    max-width: calc(100vw - 20px) !important;
+  }
+
+  #shop.panel #psaServiceCatalog .psa-service-grid {
+    width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+
+  #shop.panel #psaServiceCatalog .psa-service-card {
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #shop.panel > h2,
+  #shop.panel > .hero-banner,
+  #shop.panel > .banner.hero-banner,
+  #shop.panel > .promo-strip,
+  #shop.panel > #psaServiceCatalog,
+  #shop.panel > .psa-welcome-strip {
+    width: calc(100% - 20px) !important;
+    margin-left: 10px !important;
+    margin-right: 10px !important;
+  }
+}
