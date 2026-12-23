@@ -413,8 +413,9 @@ const PLAYERS=[
  {n:'Lục Tử Kỳ',g:'Nam',y:2007,p:'Đà Nẵng',s:'fight',t:['Call of Duty','PUBG','Free Fire'],c:'#5b5b63'},
  {n:'Vương Ngữ Yên',g:'Nữ',y:2008,p:'Cần Thơ',s:'on',t:['Genshin','Liên Quân','TFT'],c:'#6a6a78'}
 ];
-const invited=JSON.parse(localStorage.getItem('psa_inv')||'{}');
-const chat=JSON.parse(localStorage.getItem('psa_chat')||'[]');
+function safeJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(err){console.warn('PSA storage recovery:',key,err);return fallback}}
+const invited=safeJSON('psa_inv',{});
+const chat=safeJSON('psa_chat',[]);
 let liked=false, likeN=12800;
 
 let tt; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
@@ -470,12 +471,30 @@ function renderTabs(){
 
 /* navigation */
 function go(id){
-  $$('.screen').forEach(x=>x.classList.remove('on'));
-  const sec=document.getElementById('s-'+id);
-  if(FEATURES[id]){renderFeature(id);$('#s-feature').classList.add('on')}
-  else if(sec){sec.classList.add('on')}
-  else{$('#genTitle').textContent=(ROUTES.find(r=>r[0]===id)||[0,'PSA'])[1];document.getElementById('s-generic').classList.add('on')}
-  window.scrollTo(0,0);
+  const valid=ROUTES.some(r=>r[0]===id);
+  if(!valid) id='shop';
+  $('.screen').forEach(x=>x.classList.remove('on'));
+  try{
+    const sec=document.getElementById('s-'+id);
+    if(FEATURES[id]){
+      renderFeature(id);
+      $('#s-feature').classList.add('on');
+    }else if(sec){
+      sec.classList.add('on');
+    }else{
+      $('#genTitle').textContent=(ROUTES.find(r=>r[0]===id)||[0,'PSA'])[1];
+      $('#s-generic').classList.add('on');
+    }
+  }catch(err){
+    console.error('PSA tab render error:',id,err);
+    const fallback=$('#s-generic');
+    $('#genTitle').textContent='Không tải được mục này';
+    fallback.querySelector('.sub').textContent='Đã xảy ra lỗi khi mở mục. Hãy quay về Shop hoặc thử tải lại trang.';
+    fallback.classList.add('on');
+    id='shop';
+  }
+  document.documentElement.scrollTop=0;
+  document.body.scrollTop=0;
   closeMenu();
   renderTabs();
   history.replaceState(null,'','#'+id);
