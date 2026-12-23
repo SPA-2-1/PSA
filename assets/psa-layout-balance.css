@@ -1367,3 +1367,41 @@ body{
     margin-right: 10px !important;
   }
 }
+
+/* Final mobile homepage width tune: increase usable width, preserve visible edge breathing room. */
+@media (max-width: 699px) {
+  #shop.panel > h2,
+  #shop.panel > .hero-banner,
+  #shop.panel > .banner.hero-banner,
+  #shop.panel > .promo-strip,
+  #shop.panel > #psaServiceCatalog,
+  #shop.panel > .psa-welcome-strip,
+  #shop.panel .hero-banner,
+  #shop.panel .banner.hero-banner,
+  #shop.panel .promo-strip,
+  #shop.panel #psaServiceCatalog {
+    width: calc(100% - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+    margin-left: 8px !important;
+    margin-right: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  #shop.panel #psaServiceCatalog .psa-service-grid {
+    gap: 8px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #shop.panel > h2,
+  #shop.panel > .hero-banner,
+  #shop.panel > .banner.hero-banner,
+  #shop.panel > .promo-strip,
+  #shop.panel > #psaServiceCatalog,
+  #shop.panel > .psa-welcome-strip {
+    width: calc(100% - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+    margin-left: 8px !important;
+    margin-right: 8px !important;
+  }
+}
