@@ -1566,3 +1566,44 @@ nav.bottom.pdm-icon-nav > button span,
     gap:8px!important;
   }
 }
+
+
+/* Root-cause correction: break the home panel out of the constrained content wrapper. */
+@media (max-width:699px) {
+  #shop.panel {
+    position:relative!important;
+    left:50%!important;
+    transform:translateX(-50%)!important;
+    width:calc(100vw - 8px)!important;
+    max-width:calc(100vw - 8px)!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding:0 8px calc(112px + env(safe-area-inset-bottom))!important;
+    box-sizing:border-box!important;
+    overflow:visible!important;
+  }
+  #shop.panel > h2,
+  #shop.panel > #psaServiceCatalog {
+    position:relative!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    box-sizing:border-box!important;
+  }
+  #shop.panel #psaServiceCatalog .psa-service-grid {
+    width:100%!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;
+  }
+  .banner.hero-banner {
+    position:relative!important;
+    left:50%!important;
+    transform:translateX(-50%)!important;
+    width:calc(100vw - 24px)!important;
+    max-width:calc(100vw - 24px)!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    box-sizing:border-box!important;
+  }
+}
