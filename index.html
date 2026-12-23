@@ -1976,7 +1976,7 @@ input,select,textarea{
 </style>
 
 </head>
-<body>
+<body class="psa-home-view">
 <div class="pdm-service-modal" id="pdmServiceModal" role="dialog" aria-modal="true" aria-labelledby="pdmServiceTitle" onclick="if(event.target===this)pdmCloseServiceModal()">
  <div class="pdm-service-modal-card">
   <div class="pdm-svc-head"><h3 id="pdmServiceTitle">Dịch vụ PHATS</h3><button class="pdm-svc-x" type="button" aria-label="Đóng" onclick="pdmCloseServiceModal()">×</button></div>
@@ -2922,6 +2922,7 @@ async function startPayment(index){
   });
 }
 function openTab(id,btn){
+ document.body.classList.toggle("psa-home-view",id==="shop");
  document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
  const panel=document.getElementById(id);if(!panel)return;
  panel.classList.add("active");
@@ -6764,6 +6765,16 @@ header.pdm-main-header.psa-header-v2 .psa-royal-mark small{display:none!importan
 #shop.active #psaServiceCatalog{
   display:block;
 }
+</style>
+
+
+<style id="psa-home-only-hero-and-featured-v42">
+/* Home-only content: hero and featured services must not leave blank space on other tabs. */
+.banner.hero-banner{display:none!important}
+body.psa-home-view .banner.hero-banner{display:block!important}
+#shop:not(.active)>h2,
+#shop:not(.active) #psaServiceCatalog{display:none!important}
+#shop.active>#psaServiceCatalog{display:block!important}
 </style>
 
 </body>
