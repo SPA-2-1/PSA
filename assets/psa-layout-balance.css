@@ -1269,3 +1269,49 @@ body{
     margin-right: 10px !important;
   }
 }
+
+/* PSA bottom navigation: remove legacy neon artwork and match Obsidian Gold. */
+@media (max-width: 699px) {
+  nav.bottom.pdm-icon-nav > button img,
+  .bottom.pdm-icon-nav > button img,
+  .pdm-icon-nav > button img,
+  nav.bottom.pdm-icon-nav > button svg,
+  .bottom.pdm-icon-nav > button svg,
+  .pdm-icon-nav > button svg {
+    filter: grayscale(1) brightness(.12) !important;
+    -webkit-filter: grayscale(1) brightness(.12) !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  nav.bottom.pdm-icon-nav > button,
+  .bottom.pdm-icon-nav > button,
+  .pdm-icon-nav > button {
+    color: #171512 !important;
+    text-shadow: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  nav.bottom.pdm-icon-nav > button.active,
+  .bottom.pdm-icon-nav > button.active,
+  .pdm-icon-nav > button.active {
+    color: #e1c98f !important;
+    background: linear-gradient(145deg,#171717,#050505) !important;
+    border: 1px solid #c49a4b !important;
+    border-radius: 28px !important;
+  }
+
+  nav.bottom.pdm-icon-nav > button.active img,
+  .bottom.pdm-icon-nav > button.active img,
+  .pdm-icon-nav > button.active img,
+  nav.bottom.pdm-icon-nav > button.active svg,
+  .bottom.pdm-icon-nav > button.active svg,
+  .pdm-icon-nav > button.active svg {
+    filter: brightness(0) saturate(100%) invert(82%) sepia(35%) saturate(510%) hue-rotate(2deg) !important;
+    -webkit-filter: brightness(0) saturate(100%) invert(82%) sepia(35%) saturate(510%) hue-rotate(2deg) !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}
