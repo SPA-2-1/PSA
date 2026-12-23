@@ -1229,3 +1229,43 @@ body{
     margin-right: auto !important;
   }
 }
+
+/* PSA mobile canvas: modestly wider content, with a clear safe gutter. */
+@media (max-width: 699px) {
+  .hero-banner,
+  .banner.hero-banner,
+  .promo-strip {
+    width: calc(100% - 24px) !important;
+    margin-left: 12px !important;
+    margin-right: 12px !important;
+  }
+
+  #shop.panel > h2,
+  #psaServiceCatalog {
+    width: calc(100% - 24px) !important;
+    margin-left: 12px !important;
+    margin-right: 12px !important;
+  }
+
+  .panel:not(#shop) {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  #psaServiceCatalog .psa-service-grid {
+    width: 100% !important;
+    gap: 10px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-banner,
+  .banner.hero-banner,
+  .promo-strip,
+  #shop.panel > h2,
+  #psaServiceCatalog {
+    width: calc(100% - 20px) !important;
+    margin-left: 10px !important;
+    margin-right: 10px !important;
+  }
+}
