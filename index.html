@@ -6089,5 +6089,64 @@ header.pdm-main-header.psa-header-v2 .psa-monogram small{
 }
 </style>
 
+
+<style id="psa-admin-obsidian-gold-round-v25">
+/* Admin orbit restyled to match PSA Obsidian Gold / ivory website palette. */
+#accountAdminTools.pdm-admin-orbit-card{
+  filter:drop-shadow(0 5px 14px rgba(27,20,9,.18))!important;
+}
+#accountAdminTools .pdm-admin-orbit:before{
+  content:""!important;position:absolute!important;inset:7%!important;
+  border:1px solid rgba(190,151,75,.65)!important;border-radius:50%!important;
+  background:radial-gradient(circle,rgba(255,250,235,.92) 0%,rgba(246,240,224,.80) 68%,rgba(196,160,91,.12) 100%)!important;
+  box-shadow:0 0 0 5px rgba(196,160,91,.08),inset 0 0 24px rgba(126,91,35,.10)!important;
+  pointer-events:none!important;
+}
+#accountAdminTools .pdm-orbit-center{
+  width:68px!important;height:68px!important;min-width:68px!important;
+  border:2px solid #c6a45b!important;border-radius:50%!important;
+  background:radial-gradient(circle at 30% 20%,#fff8df 0%,#d7bd7c 35%,#171512 100%)!important;
+  box-shadow:0 0 0 4px rgba(198,164,91,.16),0 5px 16px rgba(31,24,13,.24),inset 0 1px 5px #fff8!important;
+  color:#171512!important;
+}
+#accountAdminTools .pdm-orbit-center img{
+  width:78%!important;height:78%!important;object-fit:contain!important;
+  border-radius:50%!important;filter:drop-shadow(0 1px 2px #0004)!important;
+}
+#accountAdminTools .pdm-orbit-item{
+  width:64px!important;height:64px!important;min-height:64px!important;
+  padding:5px!important;border:1.5px solid #c6a45b!important;
+  border-radius:50%!important;
+  background:linear-gradient(145deg,#fffdf7 0%,#eee6d3 58%,#d9c38f 100%)!important;
+  color:#211d14!important;
+  box-shadow:0 3px 10px rgba(37,29,16,.16),inset 0 1px 0 #fff!important;
+  gap:2px!important;
+}
+#accountAdminTools .pdm-orbit-item span{
+  font-size:17px!important;line-height:1!important;filter:none!important;
+  color:#98702e!important;text-shadow:none!important;
+}
+#accountAdminTools .pdm-orbit-item b{
+  max-width:58px!important;font-size:8px!important;line-height:1.05!important;
+  font-weight:800!important;text-align:center!important;color:#211d14!important;
+}
+#accountAdminTools .pdm-orbit-item:active,
+#accountAdminTools .pdm-orbit-item:focus-visible{
+  border-color:#8d6b2e!important;
+  background:linear-gradient(145deg,#f6e7b8,#c6a45b)!important;
+  box-shadow:0 0 0 4px rgba(198,164,91,.18),0 5px 15px rgba(37,29,16,.2)!important;
+}
+#accountAdminTools.pdm-admin-orbit-card .pdm-admin-orbit.is-open .pdm-orbit-item{
+  transform:translate(-50%,-50%) rotate(calc(var(--i)*45deg)) translateY(calc(var(--orbit-size)*-.39)) rotate(calc(var(--i)*-45deg)) scale(1)!important;
+}
+@media(max-width:380px){
+  #accountAdminTools .pdm-orbit-center{width:62px!important;height:62px!important;min-width:62px!important}
+  #accountAdminTools .pdm-orbit-item{
+    width:58px!important;height:58px!important;min-height:58px!important;
+  }
+  #accountAdminTools .pdm-orbit-item b{font-size:7.5px!important}
+}
+</style>
+
 </body>
 </html>
