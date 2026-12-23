@@ -2022,6 +2022,97 @@ header.pdm-main-header.psa-header-v2 .psa-header-icon i{background:#d9ad54!impor
 @media(prefers-reduced-motion:no-preference){.card,.product,.account-tile,.bottom.pdm-icon-nav>button{transition:transform .18s ease,box-shadow .18s ease}.card:active,.product:active{transform:translateY(1px)}}
 </style>
 
+
+<style id="psa-iphone-layout-polish-v49">
+/* PSA iPhone refinement v49 — presentation-only overrides; keep existing handlers and modules. */
+@media(max-width:600px){
+ html,body{min-height:100%;overflow-x:hidden!important}
+ body{padding-top:0!important;padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+ header.pdm-main-header.psa-header-v2{
+  position:sticky!important;top:0!important;transform:none!important;
+  height:58px!important;min-height:58px!important;padding:6px 14px!important;
+  margin:0!important;box-sizing:border-box!important
+ }
+ header.pdm-main-header.psa-header-v2 .psa-wordmark{font-size:29px!important;letter-spacing:-1.8px!important}
+ header.pdm-main-header.psa-header-v2 .pdm-menu-trigger,
+ header.pdm-main-header.psa-header-v2 .psa-header-icon{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
+ /* Remove inherited vertical offsets that caused the large empty area on inner tabs. */
+ #chat.panel,#find.panel,#account.panel,#support.panel,#psaAdminPanel.panel{
+  position:relative!important;top:0!important;left:auto!important;right:auto!important;
+  transform:none!important;float:none!important;clear:both!important;
+  width:100%!important;max-width:100%!important;min-height:0!important;height:auto!important;
+  margin:0 auto!important;padding:12px 14px calc(118px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;align-self:flex-start!important
+ }
+ #chat.panel.active,#find.panel.active,#account.panel.active,#support.panel.active,
+ #psaAdminPanel.panel.active{display:block!important}
+ #chat .psa-chat-switch{position:relative!important;margin:0 0 14px!important;top:0!important}
+ #chat h2{font-size:22px!important;line-height:1.2!important;margin:10px 0!important}
+ #chat>.muted,#chat p.muted{font-size:14px!important;line-height:1.5!important;margin:8px 0 14px!important}
+ #chat .chatbox{width:100%!important;max-width:100%!important;min-height:310px!important;max-height:54vh!important;overflow-y:auto!important;border-radius:20px!important}
+ #chat .chatinput{position:sticky!important;bottom:0!important;background:#f7f7f5!important;padding:8px 0!important}
+ #find>h2,#account>h2,#support>h2{font-size:24px!important;line-height:1.2!important;margin:8px 0 10px!important}
+ #find>.muted,#account>.muted,#support>.muted{font-size:14px!important;line-height:1.5!important;margin:8px 0 14px!important}
+ #find .card,#find form,#support .support-card{border-radius:20px!important}
+ #find .field,#support .field{margin-bottom:16px!important}
+ #find input,#find select,#find textarea,#support input,#support select,#support textarea{min-height:48px!important;font-size:16px!important}
+ #account .account-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #account .account-tile{min-height:132px!important;padding:14px!important;border-radius:20px!important}
+ #psaAdminPanel.panel{padding:10px 12px calc(118px + env(safe-area-inset-bottom))!important}
+ #psaAdminPanel .psa-admin-heading{margin:2px 4px 12px!important}
+ #psaAdminPanel .psa-admin-orbit-visual{
+  width:100%!important;height:clamp(330px,92vw,390px)!important;min-height:330px!important;
+  max-height:390px!important;margin:10px 0 16px!important;border-radius:22px!important
+ }
+ #psaAdminPanel .psa-admin-orbit-visual:before{inset:13%!important;border-width:3px!important}
+ #psaAdminPanel .psa-admin-orbit-visual:after{inset:23%!important}
+ #psaAdminPanel .psa-admin-core{width:29%!important;border-width:3px!important}
+ #psaAdminPanel .psa-admin-node{width:24%!important;min-height:54px!important;padding:6px 4px!important;border-radius:13px!important;gap:2px!important}
+ #psaAdminPanel .psa-admin-node i{font-size:clamp(17px,5vw,24px)!important}
+ #psaAdminPanel .psa-admin-node b{font-size:clamp(8px,2.5vw,11px)!important;line-height:1.15!important}
+ #psaAdminPanel .psa-admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #psaAdminPanel .psa-admin-quick{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+ #psaAdminPanel .psa-admin-quick button{border-right:0!important;padding:8px 4px!important}
+ .bottom.pdm-icon-nav{
+  left:12px!important;right:12px!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;
+  width:auto!important;min-height:64px!important;height:auto!important;
+  padding:5px 6px!important;border-radius:22px!important;box-sizing:border-box!important
+ }
+ .bottom.pdm-icon-nav>button{min-height:52px!important;padding:3px 1px!important;gap:2px!important;font-size:10px!important}
+ .bottom.pdm-icon-nav>button img,.bottom.pdm-icon-nav>button svg{width:24px!important;height:24px!important}
+ .pdm-side-drawer{
+  background:linear-gradient(155deg,#171715 0%,#242117 58%,#111!important);
+  color:#f8f6ef!important;border-right:1px solid #c8a45c!important;
+  padding-top:calc(16px + env(safe-area-inset-top))!important
+ }
+ .pdm-side-drawer,.pdm-side-drawer *:not(svg):not(path):not(img){
+  color:#f8f6ef!important;-webkit-text-fill-color:#f8f6ef!important;text-shadow:none!important
+ }
+ .pdm-side-drawer .pdm-drawer-account{
+  color:#171717!important;-webkit-text-fill-color:#171717!important;
+  background:linear-gradient(120deg,#fff,#eee9dd)!important;border:1px solid #c8a45c!important
+ }
+ .pdm-side-drawer .pdm-drawer-account *{
+  color:#171717!important;-webkit-text-fill-color:#171717!important
+ }
+ .pdm-side-drawer .pdm-drawer-close{
+  color:#171717!important;-webkit-text-fill-color:#171717!important;
+  background:#fff!important;border:1px solid #d5c49b!important
+ }
+ .pdm-side-drawer .pdm-drawer-links button,
+ .pdm-side-drawer .pdm-drawer-social a,
+ .pdm-side-drawer .pdm-service-link{
+  color:#f8f6ef!important;-webkit-text-fill-color:#f8f6ef!important;
+  border-bottom:1px solid rgba(225,205,158,.28)!important;
+  min-height:62px!important;font-weight:700!important
+ }
+ .pdm-side-drawer .pdm-drawer-section-title{color:#e7cb8a!important;-webkit-text-fill-color:#e7cb8a!important}
+}
+@media(min-width:601px){
+ #chat.panel,#find.panel,#account.panel,#support.panel,#psaAdminPanel.panel{margin:0 auto!important;transform:none!important;min-height:0!important}
+}
+</style>
+
 </head>
 <body class="psa-home-view">
 <div class="pdm-service-modal" id="pdmServiceModal" role="dialog" aria-modal="true" aria-labelledby="pdmServiceTitle" onclick="if(event.target===this)pdmCloseServiceModal()">
