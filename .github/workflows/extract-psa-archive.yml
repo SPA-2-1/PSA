@@ -1,4 +1,4 @@
-name: Extract and publish PSA archive # supports PSA-v3-backend.zip
+name: Extract and publish PSA archive # supports PSA-v4-features.zip
 
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           archive=""
-          for candidate in PSA-v3-backend.zip PSA-polished.zip PSA-code.zip PSA-screens.zip; do
+          for candidate in PSA-v4-features.zip PSA-v3-backend.zip PSA-polished.zip PSA-code.zip PSA-screens.zip; do
             if [ -f "$candidate" ]; then
               archive="$candidate"
               break
