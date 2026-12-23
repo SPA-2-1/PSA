@@ -6586,5 +6586,55 @@ header.pdm-main-header.psa-header-v2 .psa-royal-mark small{display:none!importan
 }
 </style>
 
+
+<style id="psa-ios-bottom-nav-card-clearance-v38">
+/* Reduce bottom-nav footprint and keep service-card content readable above it. */
+@media(max-width:699px){
+ nav.bottom.pdm-icon-nav,.bottom.pdm-icon-nav{
+  height:82px!important;min-height:82px!important;
+  padding:5px 7px!important;
+  bottom:calc(8px + env(safe-area-inset-bottom))!important;
+  align-items:center!important;
+  border-radius:28px!important;
+  box-sizing:border-box!important;
+ }
+ nav.bottom.pdm-icon-nav>button,
+ .bottom.pdm-icon-nav>button{
+  min-width:0!important;min-height:68px!important;
+  height:68px!important;padding:5px 2px!important;
+  gap:3px!important;flex:1 1 0!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  border-radius:22px!important;box-sizing:border-box!important;
+ }
+ nav.bottom.pdm-icon-nav>button img,
+ .bottom.pdm-icon-nav>button img,
+ nav.bottom.pdm-icon-nav>button svg,
+ .bottom.pdm-icon-nav>button svg{
+  width:22px!important;height:22px!important;
+  max-width:22px!important;max-height:22px!important;
+ }
+ nav.bottom.pdm-icon-nav>button span,
+ .bottom.pdm-icon-nav>button span{
+  font-size:10px!important;line-height:1.1!important;
+  white-space:nowrap!important;
+ }
+ #shop.panel,#shop.panel.active{
+  padding-bottom:calc(190px + env(safe-area-inset-bottom))!important;
+ }
+ #psaServiceCatalog .psa-service-grid{
+  padding-bottom:22px!important;margin-bottom:8px!important;
+ }
+ #accountAdminTools.pdm-admin-orbit-card{
+  width:48px!important;height:48px!important;
+  right:12px!important;bottom:calc(112px + env(safe-area-inset-bottom))!important;
+ }
+ #accountAdminTools .pdm-admin-orbit{width:48px!important;height:48px!important}
+ #accountAdminTools .pdm-orbit-center{
+  width:38px!important;height:38px!important;min-width:38px!important;
+ }
+}
+</style>
+
 </body>
 </html>
