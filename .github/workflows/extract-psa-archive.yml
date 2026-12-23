@@ -18,22 +18,31 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Extract PSA-screens.zip into repository root
+      - name: Extract uploaded PSA archive into repository root
         shell: bash
         run: |
           set -euo pipefail
-          if [ ! -f PSA-screens.zip ]; then
-            echo "No PSA-screens.zip found; nothing to extract."
+          archive=""
+          if [ -f PSA-code.zip ]; then
+            archive="PSA-code.zip"
+          elif [ -f PSA-screens.zip ]; then
+            archive="PSA-screens.zip"
+          else
+            echo "No supported PSA archive found; nothing to extract."
             exit 0
           fi
+
           mkdir -p .psa-extract
-          unzip -q -o PSA-screens.zip -d .psa-extract
-          if [ ! -d .psa-extract/PSA ]; then
-            echo "Archive does not contain the expected PSA/ folder."
-            exit 1
+          unzip -q -o "$archive" -d .psa-extract
+
+          if [ -d .psa-extract/PSA ]; then
+            source_dir=".psa-extract/PSA"
+          else
+            source_dir=".psa-extract"
           fi
-          cp -a .psa-extract/PSA/. .
-          rm -rf .psa-extract PSA-screens.zip
+
+          cp -a "$source_dir"/. .
+          rm -rf .psa-extract "$archive"
 
       - name: Commit extracted files
         shell: bash
