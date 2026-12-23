@@ -5981,5 +5981,47 @@ html.psa-home-locked #shop .game-logo-categories{
 })();
 </script>
 
+
+
+<style id="psa-header-logo-centered-fix-v23">
+@media (max-width:600px) {
+  /* Center the PSA wordmark on the viewport, not inside the uneven middle grid cell. */
+  header.pdm-main-header.psa-header-v2 {
+    grid-template-columns:minmax(34px,1fr) 112px minmax(76px,1fr)!important;
+    grid-template-areas:"menu brand actions"!important;
+    column-gap:0!important;
+  }
+  header.pdm-main-header.psa-header-v2 > .pdm-menu-trigger {
+    grid-area:menu!important;
+    justify-self:start!important;
+  }
+  header.pdm-main-header.psa-header-v2 > .psa-brand-centered {
+    grid-area:brand!important;
+    justify-self:center!important;
+    width:112px!important;
+    min-width:112px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    margin:0!important;
+  }
+  header.pdm-main-header.psa-header-v2 .psa-monogram {
+    width:100px!important;
+    min-width:100px!important;
+    margin:0 auto!important;
+    transform:none!important;
+  }
+  header.pdm-main-header.psa-header-v2 .psa-header-actions {
+    grid-area:actions!important;
+    justify-self:end!important;
+    width:76px!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,34px)!important;
+    justify-content:end!important;
+    gap:6px!important;
+  }
+}
+</style>
+
 </body>
 </html>
