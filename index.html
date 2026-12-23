@@ -1,89 +1,350 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171717"><title>PSA</title><link rel="manifest" href="manifest.webmanifest"><style>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<title>PSA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--ink:#111;--gold:#c6a45b;--gold2:#f3dc92;--bg:#f2f2f0;--card:#fff;--mut:#6b6b6b;--dark:#0e0e0f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#1a1a1a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-body{min-height:100vh}
-.scr{width:100%;max-width:520px;margin:0 auto}
-.scr[data-land]{max-width:1100px}
-.frame{position:relative;width:100%;overflow:hidden;background:#f1f1ef}
-.frame>img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
-.hs{position:absolute;background:transparent;border:0;padding:0;margin:0;cursor:pointer;border-radius:14px;outline:none}
-.hs:focus-visible{box-shadow:0 0 0 3px #e6b84a inset}
-.hs:active{background:rgba(230,184,74,.16)}
-.hsi{position:absolute;background:rgba(255,255,255,.97);border:0;border-radius:999px;padding:0 16px;font:inherit;font-size:clamp(12px,3.2vw,16px);color:#171717;outline:none;box-sizing:border-box}
-.hsi::placeholder{color:#8b8b8b}
-.ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(135deg,#f3dc92,#c6a45b);color:#1b1404;font-weight:800;font-size:clamp(10px,3vw,15px)}
-.ov.on{display:flex}
-.dyn{position:absolute;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px;pointer-events:auto}
-.bub{max-width:80%;padding:9px 13px;border-radius:16px;background:#fff;color:#171717;font-size:clamp(11px,3vw,14px);box-shadow:0 2px 8px rgba(0,0,0,.2);align-self:flex-start}
-.bub.me{align-self:flex-end;background:linear-gradient(135deg,#f3dc92,#c6a45b);color:#1b1404}
-.bub b{display:block;font-size:11px;opacity:.7}
-.res{position:absolute;left:30%;right:30%;top:14%;text-align:center;color:#fff;font-weight:800;font-size:clamp(14px,2.6vw,26px);text-shadow:0 2px 8px #000;pointer-events:none}
-.sel{background:rgba(230,184,74,.22)!important;box-shadow:0 0 0 3px #e6b84a inset!important;border-radius:16px}
-.drawer{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:50}
-.drawer.open{display:block}
-.panel{position:absolute;left:0;top:0;bottom:0;width:80%;max-width:320px;background:#f1f1ef;padding:22px 16px;overflow:auto}
-.panel button{display:flex;width:100%;text-align:left;gap:10px;padding:14px 4px;border:0;border-bottom:1px solid #ddd;background:none;font:600 15px inherit;color:#171717;cursor:pointer}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:55}
-.sheet.open{display:flex}
-.sheet .box{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px;color:#171717}
-.sheet input,.sheet select{width:100%;padding:12px 14px;border:1px solid #d6d6d6;border-radius:14px;margin:6px 0;font:inherit}
-.sheet .go{width:100%;padding:13px;border:0;border-radius:999px;background:linear-gradient(135deg,#f3dc92,#c6a45b);font-weight:800;font-size:16px;margin-top:8px;cursor:pointer}
-#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-30px);opacity:0;background:#0e0e0f;color:#f3dc92;padding:10px 16px;border-radius:14px;z-index:70;transition:.25s;max-width:92%;text-align:center;pointer-events:none;font-size:14px}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-</style></head>
+html,body{margin:0;background:#dcdcd9;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+#app{position:relative;max-width:430px;min-height:100vh;margin:0 auto;background:var(--bg);overflow:hidden;padding-bottom:110px}
+.screen{display:none;padding:0 16px 16px}
+.screen.on{display:block}
+/* header */
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 0 6px}
+.hbtn{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.09);display:grid;place-items:center;font-size:20px;position:relative}
+.hbtn.r{justify-self:end}
+.hbtn.r+.hbtn{margin-left:10px}
+.hbtn .dot{position:absolute;right:11px;top:10px;width:9px;height:9px;border-radius:50%;background:#e11d48}
+.hdr .r{display:flex;justify-self:end;gap:10px}
+.logo{font:italic 900 40px/1 Georgia,"Times New Roman",serif;letter-spacing:-1px;color:#171717;position:relative}
+.logo::before{content:"";position:absolute;left:-14px;right:-14px;top:-2px;bottom:-4px;border:4px solid var(--gold);border-radius:50%;transform:rotate(-14deg) scaleX(1.25);opacity:.9;clip-path:inset(0 0 50% 0)}
+.h1{font-size:30px;font-weight:800;margin:14px 0 4px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:15px;line-height:1.4}
+.pill{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);font-weight:600;font-size:15px;white-space:nowrap}
+.pill.dk{background:linear-gradient(180deg,#1b1b1d,#0b0b0c);color:var(--gold2);border:1.5px solid var(--gold);box-shadow:0 0 14px rgba(198,164,91,.35)}
+.row{display:flex;gap:8px;align-items:center}
+.scroll{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 0 12px}
+.scroll::-webkit-scrollbar{display:none}
+.gold{height:50px;padding:0 20px;border-radius:999px;background:linear-gradient(135deg,#f6e3a4,#c6a45b 55%,#8c6a2b);color:#1a1304;font-weight:800;font-size:16px;box-shadow:0 6px 18px rgba(198,164,91,.45);display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.gold.sm{height:40px;font-size:14px;padding:0 14px}
+.search{flex:1;display:flex;align-items:center;gap:10px;height:54px;padding:0 18px;border-radius:999px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);color:#888}
+.search input{flex:1;border:0;outline:0;background:none;font-size:16px;color:var(--ink);min-width:0}
+.card{background:#fff;border-radius:24px;box-shadow:0 4px 16px rgba(0,0,0,.06);padding:16px;margin-bottom:14px}
+.dark{background:linear-gradient(160deg,#1c1c1e,#0b0b0c);color:#f4f4f4;border:1px solid rgba(198,164,91,.4)}
+.muted{color:var(--mut)}
+.tag{display:inline-block;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#f6e5b0,#e4c57f);font-size:13px;font-weight:600;margin:3px 5px 0 0}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+/* hero shop */
+.hero{border-radius:28px;background:radial-gradient(circle at 80% 20%,#3a3a3e,transparent 45%),linear-gradient(160deg,#1c1c1e,#070708);color:#fff;padding:20px;border:1px solid rgba(198,164,91,.45);margin-bottom:18px;position:relative;overflow:hidden}
+.hero .tagline{display:inline-block;padding:7px 14px;background:rgba(255,255,255,.14);border-radius:999px;font-size:12px;letter-spacing:.03em;margin-bottom:12px}
+.hero .big{font:italic 900 52px/1 Georgia,serif;margin:4px 0 10px;background:linear-gradient(180deg,#fff,#cfcfcf 60%,#8c8c8c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 0 16px;color:#dedede;font-size:15px;max-width:62%;line-height:1.45}
+.hero ul{list-style:none;margin:0;padding:0;position:absolute;right:16px;bottom:94px;width:46%;display:grid;gap:12px;font-size:13px;color:#f1f1f1}
+.hero li{display:flex;gap:8px;align-items:center}
+.hero .btns{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn2{height:50px;padding:0 18px;border-radius:999px;background:#fff;color:#111;font-weight:700;font-size:15px}
+.crown{position:absolute;right:10px;top:8px;font-size:76px;opacity:.95;filter:drop-shadow(0 6px 10px rgba(198,164,91,.5))}
+/* service cards */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc{border-radius:24px;padding:16px;min-height:200px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.07);text-align:left;position:relative;overflow:hidden;border:1px solid rgba(198,164,91,.5)}
+.sc.dk{background:linear-gradient(160deg,#1f1f22,#0a0a0b);color:#fff}
+.sc h3{margin:0 0 8px;font-size:17px;line-height:1.2;max-width:78%}
+.sc p{margin:0;font-size:13px;color:var(--mut);line-height:1.4;max-width:80%}
+.sc.dk p{color:#cfcfcf}
+.sc .ic{position:absolute;right:10px;bottom:16px;font-size:50px}
+.sc .ar{position:absolute;left:14px;bottom:14px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--gold)}
+/* team */
+.seg{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+.seg::-webkit-scrollbar{display:none}
+.plist{display:grid;gap:12px}
+.player{background:#fff;border-radius:24px;box-shadow:0 4px 16px rgba(0,0,0,.06);padding:14px;display:grid;grid-template-columns:72px 1fr;gap:12px;position:relative}
+.av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;background:linear-gradient(160deg,#4b4b4f,#111);box-shadow:0 0 0 3px var(--gold),0 0 0 6px #fff inset}
+.player .nm{font-weight:800;font-size:18px}
+.player .meta{font-size:13px;color:var(--mut);margin:4px 0 8px}
+.player .st{position:absolute;right:14px;top:14px}
+.invite{margin-top:10px;width:100%;height:44px;border-radius:999px;background:linear-gradient(180deg,#1b1b1d,#0b0b0c);color:var(--gold2);font-weight:700;border:1px solid var(--gold);cursor:pointer}
+.invite.done{background:#e9e9e7;color:#555;border-color:#ccc}
+/* reels */
+.reels{background:#0b0b0c;margin:0 -16px;padding:16px 16px 0;min-height:calc(100vh - 110px);color:#fff}
+.reels .card{background:transparent;box-shadow:none;padding:0}
+.rtabs .pill{background:#17171a;color:#eee;box-shadow:none;border:1px solid #2b2b2f}
+.rtabs .pill.on{border:1.5px solid var(--gold);color:var(--gold2);background:#17171a;box-shadow:0 0 14px rgba(198,164,91,.35)}
+.vid{position:relative;border-radius:28px;overflow:hidden;height:calc(100vh - 290px);min-height:420px;max-height:640px;background:#111;margin-top:12px}
+.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.85))}
+.vid .play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;font-size:30px}
+.rail{position:absolute;right:10px;bottom:120px;display:grid;gap:16px;text-align:center;font-size:13px}
+.rail button{display:grid;justify-items:center;gap:4px;color:#fff;font-weight:600}
+.rail span.i{font-size:28px;width:52px;height:52px;border-radius:50%;background:rgba(20,20,22,.6);display:grid;place-items:center}
+.rail .liked span.i{background:linear-gradient(180deg,#fbe6a7,#c6a45b)}
+.vinfo{position:absolute;left:14px;right:78px;bottom:58px;font-size:14px;line-height:1.45}
+.vinfo b{font-size:16px}
+.bar2{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:10px;font-size:13px}
+.bar2 .track{flex:1;height:4px;background:rgba(255,255,255,.25);border-radius:4px;position:relative}
+.bar2 .track i{position:absolute;left:0;top:0;bottom:0;width:32%;background:var(--gold2);border-radius:4px}
+/* chat */
+.chatbox{background:linear-gradient(160deg,#1c1c1e,#070708);border-radius:28px;min-height:420px;padding:16px;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(198,164,91,.3)}
+.bot{display:flex;gap:10px;align-items:center;background:rgba(198,164,91,.12);border:1px solid rgba(198,164,91,.6);border-radius:18px;padding:12px 14px;color:#fff;max-width:92%}
+.bot b{display:block}
+.msg{max-width:78%;padding:10px 14px;border-radius:18px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);font-size:15px}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,#f6e3a4,#c6a45b);color:#1a1304}
+.msg small{display:block;font-weight:700;font-size:12px;opacity:.7;margin-bottom:2px}
+.comp{display:flex;gap:10px;align-items:center;margin-top:14px}
+.comp input{flex:1;height:52px;border-radius:999px;border:1px solid #d6d6d6;padding:0 18px;background:#fff;outline:0;font-size:16px}
+.sq{width:52px;height:52px;border-radius:18px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);display:grid;place-items:center;font-size:20px}
+.sq.gold{background:linear-gradient(135deg,#f6e3a4,#c6a45b);color:#1a1304}
+.note{font-size:13px;color:var(--mut);margin:14px 0 0;line-height:1.4}
+/* bottom nav */
+.tabbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);width:calc(min(430px,100vw) - 32px);height:78px;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 10px 30px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:space-around;padding:6px;z-index:30}
+.tabbar button{flex:1;height:64px;border-radius:999px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13px;font-weight:600;color:#171717}
+.tabbar button .i{font-size:22px;line-height:1}
+.tabbar button.on{background:linear-gradient(180deg,#1b1b1d,#0b0b0c);color:var(--gold2);border:1.5px solid var(--gold);box-shadow:0 0 16px rgba(198,164,91,.4)}
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}
+.ov.on{display:block}
+.drawer{position:absolute;left:0;top:0;bottom:0;width:80%;max-width:340px;background:#f1f1ef;transform:translateX(-100%);transition:transform .25s ease;padding:70px 0 20px;overflow:auto}
+.ov.on .drawer{transform:none}
+.drawer button{display:block;width:100%;text-align:left;padding:20px 24px;font-size:18px;border-bottom:1px solid #d9d9d6;margin:0 0 0 0;color:#111}
+.drawer button.cur{font-weight:800}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-24px);opacity:0;background:#0e0e0f;color:var(--gold2);padding:12px 18px;border-radius:16px;z-index:60;transition:.25s;max-width:90%;text-align:center;font-size:15px;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
 <body>
-<main id="main"><section class="scr" id="s-shop" hidden><div class="frame" style="aspect-ratio:852/1705"><img src="assets/psa-ui/screens/shop.jpg" alt="Màn hình Shop" draggable="false"><button class="hs" data-k="drawer" data-a="" data-msg="" style="left:3.521%;top:0.293%;width:9.977%;height:4.106%" aria-label="drawer"></button><button class="hs" data-k="toast" data-a="Bạn có 1 thông báo mới" data-msg="Bạn có 1 thông báo mới" style="left:75.704%;top:0.293%;width:9.390%;height:4.106%" aria-label="bell"></button><button class="hs" data-k="go" data-a="account" data-msg="" style="left:87.089%;top:0.293%;width:9.155%;height:4.106%" aria-label="user"></button><button class="hs" data-k="go" data-a="team" data-msg="" style="left:6.455%;top:26.393%;width:25.000%;height:4.692%" aria-label="btn"></button><button class="hs" data-k="toast" data-a="Đăng ký cần máy chủ xác thực." data-msg="Đăng ký cần máy chủ xác thực." style="left:32.394%;top:26.804%;width:25.352%;height:3.754%" aria-label="btn"></button><input class="hsi" id="shopQ" style="left:5.869%;top:39.589%;width:76.291%;height:4.106%" placeholder="" aria-label="shopQ"><button class="hs" data-k="toast" data-a="Đã chọn: Tất cả" data-msg="Đã chọn: Tất cả" style="left:5.869%;top:44.985%;width:13.850%;height:3.402%" aria-label="chip"></button><button class="hs" data-k="toast" data-a="Đã chọn: Tài chính" data-msg="Đã chọn: Tài chính" style="left:21.479%;top:44.985%;width:19.366%;height:3.402%" aria-label="chip"></button><button class="hs" data-k="toast" data-a="Đã chọn: Booking" data-msg="Đã chọn: Booking" style="left:42.488%;top:44.985%;width:18.545%;height:3.402%" aria-label="chip"></button><button class="hs" data-k="toast" data-a="Đã chọn: MMO" data-msg="Đã chọn: MMO" style="left:62.559%;top:44.985%;width:15.376%;height:3.402%" aria-label="chip"></button><button class="hs" data-k="toast" data-a="Đã chọn: Thiết kế" data-msg="Đã chọn: Thiết kế" style="left:79.343%;top:44.985%;width:17.606%;height:3.402%" aria-label="chip"></button><button class="hs" data-k="toast" data-a="Mở dịch vụ Tài chính" data-msg="Mở dịch vụ Tài chính" style="left:4.108%;top:55.132%;width:44.953%;height:16.012%" aria-label="card"></button><button class="hs" data-k="toast" data-a="Mở dịch vụ MMO" data-msg="Mở dịch vụ MMO" style="left:51.174%;top:55.132%;width:44.836%;height:16.012%" aria-label="card"></button><button class="hs" data-k="toast" data-a="Mở dịch vụ Booking" data-msg="Mở dịch vụ Booking" style="left:4.108%;top:72.434%;width:44.953%;height:16.188%" aria-label="card"></button><button class="hs" data-k="toast" data-a="Mở dịch vụ Website" data-msg="Mở dịch vụ Website" style="left:51.174%;top:72.434%;width:44.836%;height:16.188%" aria-label="card"></button><button class="hs" data-k="go" data-a="shop" style="left:4.108%;top:91.496%;width:18.427%;height:5.572%" aria-label="Shop"></button><button class="hs" data-k="go" data-a="chat" style="left:22.535%;top:91.496%;width:18.427%;height:5.572%" aria-label="Chat"></button><button class="hs" data-k="go" data-a="team" style="left:40.962%;top:91.496%;width:18.427%;height:5.572%" aria-label="Đồng đội"></button><button class="hs" data-k="go" data-a="account" style="left:59.390%;top:91.496%;width:18.427%;height:5.572%" aria-label="Tài khoản"></button><button class="hs" data-k="go" data-a="support" style="left:77.817%;top:91.496%;width:18.427%;height:5.572%" aria-label="Hỗ trợ"></button></div></section><section class="scr" id="s-chat" hidden><div class="frame" style="aspect-ratio:852/1600"><img src="assets/psa-ui/screens/chat.jpg" alt="Màn hình Chat" draggable="false"><div class="dyn" id="chatDyn" style="left:5.282%;top:39.062%;width:89.789%;height:25.625%"></div><button class="hs" data-k="drawer" data-a="" data-msg="" style="left:2.347%;top:1.562%;width:8.803%;height:4.375%" aria-label="drawer"></button><button class="hs" data-k="toast" data-a="Bạn có 1 thông báo mới" data-msg="Bạn có 1 thông báo mới" style="left:79.812%;top:1.250%;width:8.216%;height:4.375%" aria-label="bell"></button><button class="hs" data-k="go" data-a="account" data-msg="" style="left:89.789%;top:1.250%;width:8.216%;height:4.375%" aria-label="user"></button><input class="hsi" id="chatMsg" style="left:2.934%;top:66.375%;width:62.793%;height:5.188%" placeholder="" aria-label="chatMsg"><button class="hs" data-k="toast" data-a="Gửi ảnh cần máy chủ." data-msg="Gửi ảnh cần máy chủ." style="left:67.488%;top:66.375%;width:7.629%;height:5.188%" aria-label="img"></button><button class="hs" data-k="toast" data-a="Tạo bài viết cần máy chủ." data-msg="Tạo bài viết cần máy chủ." style="left:76.526%;top:66.375%;width:7.981%;height:5.188%" aria-label="plus"></button><button class="hs" data-k="send" data-a="" data-msg="" style="left:86.854%;top:66.375%;width:10.563%;height:5.188%" aria-label="send"></button><button class="hs" data-k="go" data-a="shop" style="left:4.108%;top:83.125%;width:18.427%;height:6.875%" aria-label="Shop"></button><button class="hs" data-k="go" data-a="chat" style="left:22.535%;top:83.125%;width:18.427%;height:6.875%" aria-label="Chat"></button><button class="hs" data-k="go" data-a="team" style="left:40.962%;top:83.125%;width:18.427%;height:6.875%" aria-label="Đồng đội"></button><button class="hs" data-k="go" data-a="account" style="left:59.390%;top:83.125%;width:18.427%;height:6.875%" aria-label="Tài khoản"></button><button class="hs" data-k="go" data-a="support" style="left:77.817%;top:83.125%;width:18.427%;height:6.875%" aria-label="Hỗ trợ"></button></div></section><section class="scr" id="s-team" hidden><div class="frame" style="aspect-ratio:852/1600"><img src="assets/psa-ui/screens/team.jpg" alt="Màn hình Đồng đội" draggable="false"><button class="hs" data-k="drawer" data-a="" data-msg="" style="left:2.347%;top:1.562%;width:8.216%;height:4.375%" aria-label="drawer"></button><button class="hs" data-k="toast" data-a="Bạn có 1 thông báo mới" data-msg="Bạn có 1 thông báo mới" style="left:79.812%;top:1.250%;width:8.216%;height:4.375%" aria-label="bell"></button><button class="hs" data-k="go" data-a="account" data-msg="" style="left:89.202%;top:1.250%;width:8.803%;height:4.375%" aria-label="user"></button><button class="hs" data-k="toast" data-a="Đang ở Tìm đồng đội" data-msg="Đang ở Tìm đồng đội" style="left:3.521%;top:8.125%;width:24.648%;height:3.875%" aria-label="tab"></button><button class="hs" data-k="toast" data-a="Đội/Clan cần máy chủ." data-msg="Đội/Clan cần máy chủ." style="left:30.516%;top:8.125%;width:17.606%;height:3.875%" aria-label="tab"></button><button class="hs" data-k="toast" data-a="Tuyển thành viên cần máy chủ." data-msg="Tuyển thành viên cần máy chủ." style="left:50.469%;top:8.125%;width:24.648%;height:3.875%" aria-label="tab"></button><button class="hs" data-k="toast" data-a="Lịch sử ghép cần máy chủ." data-msg="Lịch sử ghép cần máy chủ." style="left:77.465%;top:8.125%;width:19.953%;height:3.875%" aria-label="tab"></button><input class="hsi" id="teamQ" style="left:3.521%;top:23.750%;width:80.399%;height:4.688%" placeholder="" aria-label="teamQ"><button class="hs" data-k="toast" data-a="Bộ lọc nâng cao đang được hoàn thiện." data-msg="Bộ lọc nâng cao đang được hoàn thiện." style="left:86.268%;top:23.750%;width:9.977%;height:4.688%" aria-label="filter"></button><button class="hs" data-k="invite" data-a="0" style="left:73.357%;top:45.938%;width:22.300%;height:3.750%" aria-label="Mời lập đội"><span class="ov" id="inv0"></span></button><button class="hs" data-k="invite" data-a="1" style="left:73.357%;top:57.000%;width:22.300%;height:3.625%" aria-label="Mời lập đội"><span class="ov" id="inv1"></span></button><button class="hs" data-k="invite" data-a="2" style="left:73.357%;top:67.812%;width:22.300%;height:3.750%" aria-label="Mời lập đội"><span class="ov" id="inv2"></span></button><button class="hs" data-k="invite" data-a="3" style="left:73.357%;top:78.750%;width:22.300%;height:3.750%" aria-label="Mời lập đội"><span class="ov" id="inv3"></span></button><button class="hs" data-k="go" data-a="shop" style="left:4.108%;top:85.938%;width:18.427%;height:6.875%" aria-label="Shop"></button><button class="hs" data-k="go" data-a="chat" style="left:22.535%;top:85.938%;width:18.427%;height:6.875%" aria-label="Chat"></button><button class="hs" data-k="go" data-a="team" style="left:40.962%;top:85.938%;width:18.427%;height:6.875%" aria-label="Đồng đội"></button><button class="hs" data-k="go" data-a="account" style="left:59.390%;top:85.938%;width:18.427%;height:6.875%" aria-label="Tài khoản"></button><button class="hs" data-k="go" data-a="support" style="left:77.817%;top:85.938%;width:18.427%;height:6.875%" aria-label="Hỗ trợ"></button></div></section><section class="scr" id="s-account" hidden><div class="frame" style="aspect-ratio:852/1600"><img src="assets/psa-ui/screens/account.jpg" alt="Màn hình Tài khoản" draggable="false"><button class="hs" data-k="drawer" data-a="" data-msg="" style="left:2.347%;top:1.562%;width:8.216%;height:4.375%" aria-label="drawer"></button><button class="hs" data-k="toast" data-a="Bạn có 1 thông báo mới" data-msg="Bạn có 1 thông báo mới" style="left:79.812%;top:1.250%;width:8.216%;height:4.375%" aria-label="bell"></button><button class="hs" data-k="go" data-a="account" data-msg="" style="left:89.789%;top:1.562%;width:8.216%;height:4.375%" aria-label="user"></button><button class="hs" data-k="toast" data-a="Nạp tiền cần cổng thanh toán." data-msg="Nạp tiền cần cổng thanh toán." style="left:72.183%;top:28.125%;width:21.714%;height:3.875%" aria-label="topup"></button><button class="hs" data-k="toast" data-a="Lịch sử giao dịch" data-msg="Lịch sử giao dịch" style="left:2.934%;top:35.000%;width:22.887%;height:7.187%" aria-label="qa"></button><button class="hs" data-k="toast" data-a="Đơn hàng của bạn" data-msg="Đơn hàng của bạn" style="left:27.582%;top:35.000%;width:22.300%;height:7.187%" aria-label="qa"></button><button class="hs" data-k="toast" data-a="Kho vật phẩm" data-msg="Kho vật phẩm" style="left:51.643%;top:35.000%;width:21.714%;height:7.187%" aria-label="qa"></button><button class="hs" data-k="toast" data-a="Mã giảm giá" data-msg="Mã giảm giá" style="left:75.117%;top:35.000%;width:21.714%;height:7.187%" aria-label="qa"></button><button class="hs" data-k="go" data-a="spend" data-msg="" style="left:2.934%;top:44.500%;width:94.484%;height:4.625%" aria-label="row"></button><button class="hs" data-k="go" data-a="spend" data-msg="" style="left:2.934%;top:49.125%;width:94.484%;height:4.562%" aria-label="row"></button><button class="hs" data-k="toast" data-a="Bảo mật đã xác thực" data-msg="Bảo mật đã xác thực" style="left:2.934%;top:53.688%;width:94.484%;height:4.625%" aria-label="row"></button><button class="hs" data-k="toast" data-a="Cài đặt tài khoản" data-msg="Cài đặt tài khoản" style="left:2.934%;top:58.312%;width:94.484%;height:4.562%" aria-label="row"></button><button class="hs" data-k="go" data-a="support" data-msg="" style="left:2.934%;top:62.875%;width:94.484%;height:4.562%" aria-label="row"></button><button class="hs" data-k="toast" data-a="Về PSA" data-msg="Về PSA" style="left:2.934%;top:67.438%;width:94.484%;height:4.562%" aria-label="row"></button><button class="hs" data-k="toast" data-a="Đăng xuất cần máy chủ xác thực." data-msg="Đăng xuất cần máy chủ xác thực." style="left:2.934%;top:74.500%;width:93.897%;height:5.375%" aria-label="logout"></button><button class="hs" data-k="go" data-a="shop" style="left:4.108%;top:85.625%;width:18.427%;height:6.875%" aria-label="Shop"></button><button class="hs" data-k="go" data-a="chat" style="left:22.535%;top:85.625%;width:18.427%;height:6.875%" aria-label="Chat"></button><button class="hs" data-k="go" data-a="team" style="left:40.962%;top:85.625%;width:18.427%;height:6.875%" aria-label="Đồng đội"></button><button class="hs" data-k="go" data-a="account" style="left:59.390%;top:85.625%;width:18.427%;height:6.875%" aria-label="Tài khoản"></button><button class="hs" data-k="go" data-a="support" style="left:77.817%;top:85.625%;width:18.427%;height:6.875%" aria-label="Hỗ trợ"></button></div></section><section class="scr" id="s-support" hidden><div class="frame" style="aspect-ratio:852/1600"><img src="assets/psa-ui/screens/support.jpg" alt="Màn hình Hỗ trợ" draggable="false"><button class="hs" data-k="drawer" data-a="" data-msg="" style="left:2.347%;top:1.562%;width:8.216%;height:4.375%" aria-label="drawer"></button><button class="hs" data-k="toast" data-a="Bạn có 1 thông báo mới" data-msg="Bạn có 1 thông báo mới" style="left:79.812%;top:1.250%;width:8.216%;height:4.375%" aria-label="bell"></button><button class="hs" data-k="go" data-a="account" data-msg="" style="left:89.789%;top:1.562%;width:8.216%;height:4.375%" aria-label="user"></button><button class="hs" data-k="toast" data-a="Chat trực tiếp cần máy chủ." data-msg="Chat trực tiếp cần máy chủ." style="left:2.934%;top:24.062%;width:22.300%;height:9.688%" aria-label="q"></button><button class="hs" data-k="toast" data-a="Tạo yêu cầu cần máy chủ." data-msg="Tạo yêu cầu cần máy chủ." style="left:26.995%;top:24.062%;width:22.535%;height:9.688%" aria-label="q"></button><button class="hs" data-k="toast" data-a="Hướng dẫn đang được cập nhật." data-msg="Hướng dẫn đang được cập nhật." style="left:51.291%;top:24.062%;width:22.653%;height:9.688%" aria-label="q"></button><button class="hs" data-k="toast" data-a="Câu hỏi thường gặp đang được cập nhật." data-msg="Câu hỏi thường gặp đang được cập nhật." style="left:75.117%;top:24.062%;width:22.535%;height:9.688%" aria-label="q"></button><button class="hs" data-k="toast" data-a="Nạp / Rút tiền" data-msg="Nạp / Rút tiền" style="left:2.934%;top:39.688%;width:46.948%;height:5.938%" aria-label="topic"></button><button class="hs" data-k="toast" data-a="Tài khoản &amp; Bảo mật" data-msg="Tài khoản &amp; Bảo mật" style="left:51.056%;top:39.688%;width:46.362%;height:5.938%" aria-label="topic"></button><button class="hs" data-k="toast" data-a="Tài khoản game" data-msg="Tài khoản game" style="left:2.934%;top:46.250%;width:46.948%;height:5.938%" aria-label="topic"></button><button class="hs" data-k="toast" data-a="Lỗi kỹ thuật" data-msg="Lỗi kỹ thuật" style="left:51.056%;top:46.250%;width:46.362%;height:5.938%" aria-label="topic"></button><button class="hs" data-k="toast" data-a="Đơn hàng &amp; Mua hàng" data-msg="Đơn hàng &amp; Mua hàng" style="left:2.934%;top:52.812%;width:46.948%;height:5.938%" aria-label="topic"></button><button class="hs" data-k="toast" data-a="Sự kiện &amp; Khuyến mãi" data-msg="Sự kiện &amp; Khuyến mãi" style="left:51.056%;top:52.812%;width:46.362%;height:5.938%" aria-label="topic"></button><button class="hs" data-k="toast" data-a="Mở Zalo hỗ trợ" data-msg="Mở Zalo hỗ trợ" style="left:2.934%;top:75.000%;width:22.887%;height:9.062%" aria-label="contact"></button><button class="hs" data-k="toast" data-a="Mở Messenger hỗ trợ" data-msg="Mở Messenger hỗ trợ" style="left:26.995%;top:75.000%;width:22.887%;height:9.062%" aria-label="contact"></button><button class="hs" data-k="toast" data-a="Mở Telegram hỗ trợ" data-msg="Mở Telegram hỗ trợ" style="left:51.056%;top:75.000%;width:22.887%;height:9.062%" aria-label="contact"></button><button class="hs" data-k="toast" data-a="Email: support@psa.vn" data-msg="Email: support@psa.vn" style="left:75.117%;top:75.000%;width:22.887%;height:9.062%" aria-label="contact"></button><button class="hs" data-k="go" data-a="shop" style="left:4.108%;top:85.625%;width:18.427%;height:6.875%" aria-label="Shop"></button><button class="hs" data-k="go" data-a="chat" style="left:22.535%;top:85.625%;width:18.427%;height:6.875%" aria-label="Chat"></button><button class="hs" data-k="go" data-a="team" style="left:40.962%;top:85.625%;width:18.427%;height:6.875%" aria-label="Đồng đội"></button><button class="hs" data-k="go" data-a="account" style="left:59.390%;top:85.625%;width:18.427%;height:6.875%" aria-label="Tài khoản"></button><button class="hs" data-k="go" data-a="support" style="left:77.817%;top:85.625%;width:18.427%;height:6.875%" aria-label="Hỗ trợ"></button></div></section><section class="scr" id="s-admin" hidden><div class="frame" style="aspect-ratio:852/1600"><img src="assets/psa-ui/screens/admin.jpg" alt="Màn hình Quản trị" draggable="false"><button class="hs" data-k="drawer" data-a="" data-msg="" style="left:2.347%;top:1.562%;width:8.216%;height:4.375%" aria-label="drawer"></button><button class="hs" data-k="toast" data-a="Bạn có 1 thông báo mới" data-msg="Bạn có 1 thông báo mới" style="left:79.812%;top:1.250%;width:8.216%;height:4.375%" aria-label="bell"></button><button class="hs" data-k="go" data-a="account" data-msg="" style="left:89.789%;top:1.562%;width:8.216%;height:4.375%" aria-label="user"></button><button class="hs" data-k="toast" data-a="Cần quyền quản trị và máy chủ." data-msg="Cần quyền quản trị và máy chủ." style="left:38.732%;top:16.875%;width:22.887%;height:8.438%" aria-label="ring"></button><button class="hs" data-k="toast" data-a="Cần quyền quản trị và máy chủ." data-msg="Cần quyền quản trị và máy chủ." style="left:10.563%;top:22.188%;width:23.474%;height:8.438%" aria-label="ring"></button><button class="hs" data-k="toast" data-a="Cần quyền quản trị và máy chủ." data-msg="Cần quyền quản trị và máy chủ." style="left:66.315%;top:22.188%;width:22.887%;height:8.438%" aria-label="ring"></button><button class="hs" data-k="toast" data-a="Cần quyền quản trị và máy chủ." data-msg="Cần quyền quản trị và máy chủ." style="left:3.521%;top:33.750%;width:23.239%;height:9.062%" aria-label="ring"></button><button class="hs" data-k="toast" data-a="Cần quyền quản trị và máy chủ." data-msg="Cần quyền quản trị và máy chủ." style="left:73.357%;top:33.750%;width:23.474%;height:9.062%" aria-label="ring"></button><button class="hs" data-k="toast" data-a="Cần quyền quản trị và máy chủ." data-msg="Cần quyền quản trị và máy chủ." style="left:11.150%;top:45.625%;width:22.887%;height:8.750%" aria-label="ring"></button><button class="hs" data-k="toast" data-a="Cần quyền quản trị và máy chủ." data-msg="Cần quyền quản trị và máy chủ." style="left:66.315%;top:45.625%;width:22.887%;height:8.750%" aria-label="ring"></button><button class="hs" data-k="toast" data-a="Cần quyền quản trị và máy chủ." data-msg="Cần quyền quản trị và máy chủ." style="left:37.559%;top:51.250%;width:24.648%;height:9.375%" aria-label="ring"></button><button class="hs" data-k="toast" data-a="Thêm sản phẩm cần máy chủ." data-msg="Thêm sản phẩm cần máy chủ." style="left:4.108%;top:77.188%;width:19.953%;height:7.500%" aria-label="qa"></button><button class="hs" data-k="toast" data-a="Duyệt đơn cần máy chủ." data-msg="Duyệt đơn cần máy chủ." style="left:26.995%;top:77.188%;width:22.300%;height:7.500%" aria-label="qa"></button><button class="hs" data-k="toast" data-a="Tạo sự kiện cần máy chủ." data-msg="Tạo sự kiện cần máy chủ." style="left:51.056%;top:77.188%;width:22.300%;height:7.500%" aria-label="qa"></button><button class="hs" data-k="toast" data-a="Gửi thông báo cần máy chủ." data-msg="Gửi thông báo cần máy chủ." style="left:75.117%;top:77.188%;width:21.127%;height:7.500%" aria-label="qa"></button><button class="hs" data-k="go" data-a="shop" style="left:4.108%;top:87.500%;width:18.427%;height:5.000%" aria-label="Shop"></button><button class="hs" data-k="go" data-a="chat" style="left:22.535%;top:87.500%;width:18.427%;height:5.000%" aria-label="Chat"></button><button class="hs" data-k="go" data-a="team" style="left:40.962%;top:87.500%;width:18.427%;height:5.000%" aria-label="Đồng đội"></button><button class="hs" data-k="go" data-a="account" style="left:59.390%;top:87.500%;width:18.427%;height:5.000%" aria-label="Tài khoản"></button><button class="hs" data-k="go" data-a="admin" style="left:77.817%;top:87.500%;width:18.427%;height:5.000%" aria-label="Quản trị"></button></div></section><section class="scr" id="s-spend" hidden><div class="frame" style="aspect-ratio:852/1600"><img src="assets/psa-ui/screens/spend.jpg" alt="Màn hình Chi tiêu" draggable="false"><button class="hs" data-k="drawer" data-a="" data-msg="" style="left:2.347%;top:1.562%;width:8.216%;height:4.375%" aria-label="drawer"></button><button class="hs" data-k="toast" data-a="Bạn có 1 thông báo mới" data-msg="Bạn có 1 thông báo mới" style="left:79.812%;top:1.250%;width:8.216%;height:4.375%" aria-label="bell"></button><button class="hs" data-k="go" data-a="account" data-msg="" style="left:89.789%;top:1.562%;width:8.216%;height:4.375%" aria-label="user"></button><button class="hs" data-k="sheet" data-a="expense" data-msg="" style="left:2.347%;top:83.750%;width:22.887%;height:6.875%" aria-label="btn"></button><button class="hs" data-k="sheet" data-a="income" data-msg="" style="left:26.995%;top:83.750%;width:22.300%;height:6.875%" aria-label="btn"></button><button class="hs" data-k="toast" data-a="Tạo mục tiêu: sẽ bổ sung sau." data-msg="Tạo mục tiêu: sẽ bổ sung sau." style="left:51.056%;top:83.750%;width:22.300%;height:6.875%" aria-label="btn"></button><button class="hs" data-k="toast" data-a="Báo cáo chi tiết đang được hoàn thiện." data-msg="Báo cáo chi tiết đang được hoàn thiện." style="left:75.117%;top:83.750%;width:22.300%;height:6.875%" aria-label="btn"></button><button class="hs" data-k="toast" data-a="Tạo mục tiêu: sẽ bổ sung sau." data-msg="Tạo mục tiêu: sẽ bổ sung sau." style="left:75.704%;top:66.562%;width:19.953%;height:2.812%" aria-label="pill"></button><button class="hs" data-k="go" data-a="shop" style="left:4.108%;top:91.562%;width:18.427%;height:6.875%" aria-label="Shop"></button><button class="hs" data-k="go" data-a="chat" style="left:22.535%;top:91.562%;width:18.427%;height:6.875%" aria-label="Chat"></button><button class="hs" data-k="go" data-a="team" style="left:40.962%;top:91.562%;width:18.427%;height:6.875%" aria-label="Đồng đội"></button><button class="hs" data-k="go" data-a="account" style="left:59.390%;top:91.562%;width:18.427%;height:6.875%" aria-label="Tài khoản"></button><button class="hs" data-k="go" data-a="spend" style="left:77.817%;top:91.562%;width:18.427%;height:6.875%" aria-label="Chi tiêu"></button></div></section><section class="scr" id="s-reels" hidden><div class="frame" style="aspect-ratio:852/1640"><img src="assets/psa-ui/screens/reels.jpg" alt="Màn hình Reels" draggable="false"><button class="hs" data-k="drawer" data-a="" data-msg="" style="left:2.347%;top:1.524%;width:8.216%;height:4.268%" aria-label="drawer"></button><button class="hs" data-k="toast" data-a="Bạn có 1 thông báo mới" data-msg="Bạn có 1 thông báo mới" style="left:79.812%;top:1.220%;width:8.216%;height:4.268%" aria-label="bell"></button><button class="hs" data-k="go" data-a="account" data-msg="" style="left:89.789%;top:1.524%;width:8.216%;height:4.268%" aria-label="user"></button><button class="hs" data-k="toast" data-a="Đăng video cần tài khoản và máy chủ." data-msg="Đăng video cần tài khoản và máy chủ." style="left:71.362%;top:7.622%;width:25.822%;height:4.573%" aria-label="post"></button><button class="hs" data-k="toast" data-a="Dành cho bạn" data-msg="Dành cho bạn" style="left:2.934%;top:14.329%;width:22.887%;height:5.488%" aria-label="tab"></button><button class="hs" data-k="toast" data-a="Đang theo dõi" data-msg="Đang theo dõi" style="left:28.169%;top:14.329%;width:21.714%;height:5.488%" aria-label="tab"></button><button class="hs" data-k="toast" data-a="Thịnh hành" data-msg="Thịnh hành" style="left:53.404%;top:14.329%;width:21.127%;height:5.488%" aria-label="tab"></button><button class="hs" data-k="toast" data-a="Khám phá" data-msg="Khám phá" style="left:76.878%;top:14.329%;width:20.540%;height:5.488%" aria-label="tab"></button><button class="hs" data-k="like" data-a="" data-msg="" style="left:87.441%;top:42.683%;width:9.390%;height:4.573%" aria-label="like"></button><button class="hs" data-k="toast" data-a="Bình luận cần máy chủ." data-msg="Bình luận cần máy chủ." style="left:87.441%;top:50.305%;width:9.390%;height:5.488%" aria-label="rail"></button><button class="hs" data-k="share" data-a="" data-msg="" style="left:87.441%;top:58.232%;width:9.390%;height:5.488%" aria-label="rail"></button><button class="hs" data-k="toast" data-a="Đã lưu video" data-msg="Đã lưu video" style="left:87.441%;top:65.854%;width:9.390%;height:5.183%" aria-label="rail"></button><button class="hs" data-k="toast" data-a="Đã theo dõi" data-msg="Đã theo dõi" style="left:42.840%;top:71.646%;width:16.432%;height:3.659%" aria-label="follow"></button><button class="hs" data-k="go" data-a="shop" style="left:4.108%;top:91.159%;width:18.427%;height:6.707%" aria-label="Shop"></button><button class="hs" data-k="go" data-a="chat" style="left:22.535%;top:91.159%;width:18.427%;height:6.707%" aria-label="Chat"></button><button class="hs" data-k="go" data-a="team" style="left:40.962%;top:91.159%;width:18.427%;height:6.707%" aria-label="Đồng đội"></button><button class="hs" data-k="go" data-a="reels" style="left:59.390%;top:91.159%;width:18.427%;height:6.707%" aria-label="Reels"></button><button class="hs" data-k="go" data-a="account" style="left:77.817%;top:91.159%;width:18.427%;height:6.707%" aria-label="Tài khoản"></button></div></section><section class="scr" id="s-fish" hidden><div class="frame" style="aspect-ratio:1672/941"><img src="assets/psa-ui/screens/fish.jpg" alt="Màn hình Câu cá" draggable="false"><div class="res" id="fres"></div><button class="hs" data-k="go" data-a="account" data-msg="" style="left:1.196%;top:2.657%;width:4.785%;height:4.251%" aria-label="back"></button><button class="hs" data-k="toast" data-a="Câu Cá" data-msg="Câu Cá" style="left:1.077%;top:12.752%;width:11.782%;height:7.439%" aria-label="menu"></button><button class="hs" data-k="toast" data-a="Cửa hàng cần máy chủ." data-msg="Cửa hàng cần máy chủ." style="left:1.077%;top:21.785%;width:11.782%;height:7.439%" aria-label="menu"></button><button class="hs" data-k="toast" data-a="Nhiệm vụ đang được cập nhật." data-msg="Nhiệm vụ đang được cập nhật." style="left:1.077%;top:30.818%;width:11.782%;height:6.908%" aria-label="menu"></button><button class="hs" data-k="toast" data-a="Sự kiện đang được cập nhật." data-msg="Sự kiện đang được cập nhật." style="left:1.077%;top:39.532%;width:11.782%;height:7.226%" aria-label="menu"></button><button class="hs" data-k="toast" data-a="Bảng xếp hạng cần máy chủ." data-msg="Bảng xếp hạng cần máy chủ." style="left:1.077%;top:48.353%;width:11.782%;height:6.908%" aria-label="menu"></button><button class="hs" data-k="toast" data-a="Hướng dẫn đang được cập nhật." data-msg="Hướng dẫn đang được cập nhật." style="left:1.077%;top:56.854%;width:11.782%;height:6.908%" aria-label="menu"></button><button class="hs" data-k="cast" data-a="" data-msg="" style="left:46.950%;top:72.264%;width:11.962%;height:22.317%" aria-label="cast"></button><button class="hs" data-k="toast" data-a="Thu cần" data-msg="Thu cần" style="left:62.201%;top:78.640%;width:9.569%;height:11.158%" aria-label="ctl"></button><button class="hs" data-k="toast" data-a="Tự động câu" data-msg="Tự động câu" style="left:73.266%;top:78.640%;width:8.373%;height:11.158%" aria-label="ctl"></button><button class="hs" data-k="toast" data-a="Túi cá: sẽ bổ sung sau." data-msg="Túi cá: sẽ bổ sung sau." style="left:87.919%;top:74.389%;width:8.672%;height:14.878%" aria-label="bag"></button></div></section><section class="scr" id="s-survival" hidden><div class="frame" style="aspect-ratio:1672/941"><img src="assets/psa-ui/screens/survival.jpg" alt="Màn hình Survival" draggable="false"><button class="hs" data-k="go" data-a="shop" data-msg="" style="left:2.392%;top:1.594%;width:8.373%;height:6.376%" aria-label="logo"></button><button class="hs" data-k="toast" data-a="Cửa hàng cần máy chủ." data-msg="Cửa hàng cần máy chủ." style="left:1.196%;top:26.567%;width:12.261%;height:5.845%" aria-label="menu"></button><button class="hs" data-k="toast" data-a="Vũ khí" data-msg="Vũ khí" style="left:1.196%;top:34.006%;width:12.261%;height:6.376%" aria-label="menu"></button><button class="hs" data-k="toast" data-a="Nhân vật" data-msg="Nhân vật" style="left:1.196%;top:41.445%;width:12.261%;height:5.845%" aria-label="menu"></button><button class="hs" data-k="toast" data-a="Kho đồ" data-msg="Kho đồ" style="left:1.196%;top:48.353%;width:12.261%;height:6.376%" aria-label="menu"></button><button class="hs" data-k="toast" data-a="Nhiệm vụ" data-msg="Nhiệm vụ" style="left:1.196%;top:55.792%;width:12.261%;height:6.376%" aria-label="menu"></button><button class="hs" data-k="toast" data-a="Sự kiện" data-msg="Sự kiện" style="left:1.196%;top:63.231%;width:12.261%;height:5.845%" aria-label="menu"></button><button class="hs" data-k="toast" data-a="Bang hội cần máy chủ." data-msg="Bang hội cần máy chủ." style="left:1.196%;top:70.138%;width:12.261%;height:6.376%" aria-label="menu"></button><button class="hs" data-k="mode" data-a="solo" data-msg="" style="left:77.751%;top:66.419%;width:6.280%;height:8.502%" aria-label="mode"></button><button class="hs" data-k="mode" data-a="duo" data-msg="" style="left:84.928%;top:66.419%;width:6.280%;height:8.502%" aria-label="mode"></button><button class="hs" data-k="mode" data-a="squad" data-msg="" style="left:91.806%;top:66.419%;width:6.280%;height:8.502%" aria-label="mode"></button><button class="hs" data-k="toast" data-a="Sinh tồn cần máy chủ game." data-msg="Sinh tồn cần máy chủ game." style="left:77.452%;top:26.567%;width:21.531%;height:11.158%" aria-label="tile"></button><button class="hs" data-k="toast" data-a="Tử chiến cần máy chủ game." data-msg="Tử chiến cần máy chủ game." style="left:77.452%;top:38.789%;width:21.531%;height:10.096%" aria-label="tile"></button><button class="hs" data-k="toast" data-a="Xếp hạng cần máy chủ game." data-msg="Xếp hạng cần máy chủ game." style="left:77.452%;top:49.947%;width:21.531%;height:10.096%" aria-label="tile"></button><button class="hs" data-k="play" data-a="" data-msg="" style="left:71.471%;top:80.234%;width:28.409%;height:14.346%" aria-label="play"></button><button class="hs" data-k="toast" data-a="Bạn bè cần máy chủ." data-msg="Bạn bè cần máy chủ." style="left:27.512%;top:89.267%;width:7.775%;height:6.908%" aria-label="bot"></button><button class="hs" data-k="toast" data-a="Xếp hạng cần máy chủ." data-msg="Xếp hạng cần máy chủ." style="left:36.184%;top:89.267%;width:7.775%;height:6.908%" aria-label="bot"></button><button class="hs" data-k="toast" data-a="Thành tích đang được cập nhật." data-msg="Thành tích đang được cập nhật." style="left:43.959%;top:89.267%;width:7.775%;height:6.908%" aria-label="bot"></button><button class="hs" data-k="toast" data-a="Tùy chỉnh đang được cập nhật." data-msg="Tùy chỉnh đang được cập nhật." style="left:51.734%;top:89.267%;width:8.074%;height:6.908%" aria-label="bot"></button><button class="hs" data-k="toast" data-a="Huấn luyện đang được cập nhật." data-msg="Huấn luyện đang được cập nhật." style="left:60.407%;top:89.267%;width:7.775%;height:6.908%" aria-label="bot"></button></div></section></main>
-<div class="drawer" id="drawer"><div class="panel" id="panel"></div></div>
-<div class="sheet" id="sheet"><div class="box"><b id="shTitle" style="font-size:18px">Thêm giao dịch</b><input id="shAmt" type="number" min="0" placeholder="Số tiền (₫)"><input id="shCat" placeholder="Danh mục, ví dụ: Ăn uống"><input id="shNote" placeholder="Ghi chú"><button class="go" id="shSave">Lưu giao dịch</button></div></div>
+<div id="app">
+
+<!-- ===== SHOP ===== -->
+<section class="screen" id="s-shop">
+  <header class="hdr"><button class="hbtn" data-menu aria-label="Menu">☰</button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới">🔔<i class="dot"></i></button><button class="hbtn" data-go="account" aria-label="Tài khoản">👤</button></div></header>
+  <div class="hero">
+    <span class="tagline">● PSA DIGITAL SERVICES • FINANCE • BOOKING • MMO</span>
+    <div class="big">PSA</div>
+    <div class="crown">👑</div>
+    <p>Nền tảng dịch vụ số toàn diện về <b>Tài chính – Booking – MMO – Thiết kế Website</b>, kết nối cộng đồng và gia tăng thu nhập cho bạn.</p>
+    <ul><li>🪙 Dịch vụ tài chính an toàn</li><li>✈️ Đặt dịch vụ &amp; Booking</li><li>📶 Kiếm tiền online (MMO)</li><li>‹/› Thiết kế &amp; phát triển Website</li></ul>
+    <div class="btns" style="margin-top:110px"><button class="gold" data-toast="Đang mở danh mục dịch vụ">Khám phá dịch vụ →</button><button class="btn2" data-toast="Đăng ký cần máy chủ xác thực">Đăng ký tài khoản</button></div>
+  </div>
+  <h2 class="h1">🛒 Dịch vụ nổi bật</h2>
+  <div class="row" style="margin:12px 0"><label class="search">🔍<input id="shopQ" placeholder="Tìm dịch vụ, sản phẩm..."></label><button class="hbtn" style="width:54px;height:54px" data-toast="Chế độ xem lưới">▦</button></div>
+  <div class="scroll" id="chips"></div>
+  <h2 class="h1" style="font-size:24px">✦ Danh mục nổi bật</h2>
+  <div class="svc" id="svc"></div>
+</section>
+
+<!-- ===== CHAT ===== -->
+<section class="screen" id="s-chat">
+  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới">🔔<i class="dot"></i></button><button class="hbtn" data-go="account">👤</button></div></header>
+  <h2 class="h1">🌍 Chat thế giới</h2>
+  <p class="sub">Trò chuyện nhanh cùng cộng đồng PSA.</p>
+  <div class="chatbox" id="chatBox">
+    <div class="bot"><span style="font-size:30px">🤖</span><div><b>PDM BOT ✔</b>Chào mừng bạn đến với cộng đồng PSA!</div></div>
+  </div>
+  <div class="comp"><input id="chatIn" placeholder="Nhập tin nhắn..."><button class="sq" data-toast="Gửi ảnh cần máy chủ">🖼</button><button class="sq gold" id="sendBtn" aria-label="Gửi">➤</button></div>
+  <p class="note">ⓘ Bạn hiện tại lưu tin nhắn trên thiết bị của bạn. Muốn chat trực tiếp với người khác qua Internet cần kết nối máy chủ và tài khoản đăng nhập.</p>
+</section>
+
+<!-- ===== ĐỒNG ĐỘI ===== -->
+<section class="screen" id="s-team">
+  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới">🔔<i class="dot"></i></button><button class="hbtn" data-go="account">👤</button></div></header>
+  <div class="scroll" id="teamTabs"></div>
+  <h2 class="h1">🎮 Tìm Đồng Đội</h2>
+  <p class="sub">Kết nối, lập đội và chinh phục mọi tựa game cùng cộng đồng PSA.</p>
+  <div class="row" style="margin-bottom:12px"><label class="search">🔍<input id="teamQ" placeholder="Tìm theo tên, game, vị trí..."></label><button class="sq gold" data-toast="Bộ lọc nâng cao đang được hoàn thiện">⏷</button></div>
+  <div class="seg" id="teamFilters"></div>
+  <div class="seg" id="teamSeg" style="margin-bottom:14px"></div>
+  <div class="plist" id="players"></div>
+</section>
+
+<!-- ===== TÀI KHOẢN ===== -->
+<section class="screen" id="s-account">
+  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới">🔔<i class="dot"></i></button><button class="hbtn">👤</button></div></header>
+  <div class="card dark" style="display:flex;gap:14px;align-items:center">
+    <div class="av" style="width:72px;height:72px;font-size:18px">NTP</div>
+    <div><div style="font-weight:800;font-size:19px">Ngô Tấn Phát ✔</div><div class="muted" style="color:#bbb;font-size:14px">ID: PSA100001</div><span class="tag" style="margin-top:6px">★ VIP Pro</span></div>
+  </div>
+  <div class="card" style="padding:12px 16px"><div class="row" style="justify-content:space-between"><b>Lv. 88</b><span class="muted" style="font-size:13px">EXP: 680.000 / 1.000.000</span></div><div style="height:8px;background:#e6e6e3;border-radius:8px;margin-top:8px;overflow:hidden"><i style="display:block;width:68%;height:100%;background:linear-gradient(90deg,#f3dc92,#c6a45b)"></i></div></div>
+  <div class="card dark row" style="justify-content:space-between"><div><div style="color:#bbb;font-size:14px">Số dư ví</div><b id="balance" style="font-size:24px;color:var(--gold2)">2.500.000 đ</b></div><button class="gold sm" data-toast="Nạp tiền cần cổng thanh toán">＋ Nạp tiền</button></div>
+  <div class="svc" style="grid-template-columns:repeat(4,1fr);gap:8px">
+    <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Lịch sử giao dịch">📋<br>Lịch sử giao dịch</button>
+    <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Đơn hàng của bạn">📦<br>Đơn hàng</button>
+    <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Kho vật phẩm">👜<br>Kho vật phẩm</button>
+    <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Mã giảm giá">🎟<br>Mã giảm giá</button>
+  </div>
+  <div class="card" style="padding:4px 16px;margin-top:14px">
+    <button class="menurow" data-toast="Mục tiêu cá nhân">🎯 Mục tiêu cá nhân <span>›</span></button>
+    <button class="menurow" data-go="spend">💼 Quản lý chi tiêu <span>›</span></button>
+    <button class="menurow" data-toast="Bảo mật đã xác thực">🛡 Bảo mật tài khoản <span class="ok">✔ Đã xác thực ›</span></button>
+    <button class="menurow" data-toast="Cài đặt tài khoản">⚙ Cài đặt tài khoản <span>›</span></button>
+    <button class="menurow" data-go="support">🎧 Hỗ trợ &amp; Khiếu nại <span>›</span></button>
+    <button class="menurow" data-toast="PSA - nền tảng dịch vụ số">ⓘ Về PSA <span>›</span></button>
+  </div>
+  <button class="card" style="width:100%;text-align:center;font-weight:700;border:1px solid var(--gold);margin-top:6px" data-toast="Đăng xuất cần máy chủ xác thực">⎆ Đăng xuất</button>
+</section>
+
+<!-- ===== HỖ TRỢ ===== -->
+<section class="screen" id="s-support">
+  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới">🔔<i class="dot"></i></button><button class="hbtn" data-go="account">👤</button></div></header>
+  <h2 class="h1">🎧 Hỗ trợ khách hàng</h2>
+  <p class="sub">Giải đáp thắc mắc, hỗ trợ giao dịch và kỹ thuật 24/7.</p>
+  <div class="svc" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">
+    <button class="sc dk" style="min-height:0;padding:14px 6px;text-align:center;font-size:12px" data-toast="Chat trực tiếp cần máy chủ">💬<br>Chat trực tiếp</button>
+    <button class="sc dk" style="min-height:0;padding:14px 6px;text-align:center;font-size:12px" data-toast="Tạo yêu cầu cần máy chủ">🎫<br>Tạo yêu cầu</button>
+    <button class="sc dk" style="min-height:0;padding:14px 6px;text-align:center;font-size:12px" data-toast="Hướng dẫn đang được cập nhật">📖<br>Hướng dẫn</button>
+    <button class="sc dk" style="min-height:0;padding:14px 6px;text-align:center;font-size:12px" data-toast="Câu hỏi thường gặp đang được cập nhật">❓<br>FAQ</button>
+  </div>
+  <h3 style="margin:10px 0">📣 Chọn chủ đề hỗ trợ</h3>
+  <div class="svc" id="topics"></div>
+  <div class="card dark row" style="justify-content:space-between;margin-top:14px"><div><b style="font-size:20px">Hỗ trợ <span style="color:var(--gold2)">24/7</span></b><div style="color:#bbb;font-size:14px">● Đội ngũ luôn sẵn sàng hỗ trợ bạn</div></div><span style="font-size:36px">🎧</span></div>
+  <h3 style="margin:10px 0">📞 Liên hệ nhanh</h3>
+  <div class="svc" style="gap:10px"><button class="sc" style="min-height:120px;text-align:center" data-toast="Mở Zalo hỗ trợ"><b>Zalo</b><br><small class="muted">Chat qua Zalo</small></button><button class="sc" style="min-height:120px;text-align:center" data-toast="Mở Messenger hỗ trợ"><b>Messenger</b><br><small class="muted">Chat qua Facebook</small></button><button class="sc" style="min-height:120px;text-align:center" data-toast="Mở Telegram hỗ trợ"><b>Telegram</b><br><small class="muted">Nhận hỗ trợ nhanh</small></button><button class="sc" style="min-height:120px;text-align:center" data-toast="Email: support@psa.vn"><b>Email</b><br><small class="muted">support@psa.vn</small></button></div>
+</section>
+
+<!-- ===== REELS ===== -->
+<section class="screen" id="s-reels">
+  <div class="reels">
+    <header class="hdr" style="color:#fff"><button class="hbtn" data-menu>☰</button><div class="logo" style="color:#fff">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới">🔔<i class="dot"></i></button><button class="hbtn" data-go="account">👤</button></div></header>
+    <div class="row" style="justify-content:space-between;margin-top:6px">
+      <div class="row" style="gap:12px"><span style="font-size:40px">🎬</span><div><div style="font:italic 900 26px/1 Georgia,serif;letter-spacing:.02em">PHATS REELS</div><div style="color:#aaa;font-size:13px;margin-top:4px">Xem • Đăng • Chia sẻ video cộng đồng PDM</div></div></div>
+    </div>
+    <div style="margin-top:12px"><button class="gold sm" data-toast="Đăng video cần tài khoản và máy chủ">＋ Đăng video</button></div>
+    <div class="scroll rtabs" style="margin-top:12px" id="reelTabs"></div>
+    <div class="vid">
+      <img id="reelImg" src="assets/psa-ui/reels-poster.jpg" alt="">
+      <div class="shade"></div>
+      <div class="play">▶</div>
+      <div class="rail">
+        <button id="likeBtn" class="" data-like><span class="i">♥</span><b id="likeN">12,8K</b></button>
+        <button data-toast="Bình luận cần máy chủ"><span class="i">💬</span>1.245</button>
+        <button data-share><span class="i">↗</span>892</button>
+        <button data-toast="Đã lưu video"><span class="i">🔖</span>Lưu</button>
+      </div>
+      <div class="vinfo"><b>Ngô Tấn Phát ✔</b> &nbsp;<span class="pill" style="height:30px;font-size:13px;padding:0 12px;color:var(--gold2);background:rgba(0,0,0,.4);border:1px solid var(--gold);box-shadow:none" data-toast="Đã theo dõi">+ Theo dõi</span><div class="muted" style="color:#ccc">2,6M người theo dõi</div><div style="margin-top:8px">The Future Of The City 🌸 | Tokyo 3D<br>Map demo – Thành phố tương lai 🌃✨ <span style="color:#aaa">… xem thêm</span></div></div>
+      <div class="bar2"><span>▮▮</span><div class="track"><i></i></div><span>00:12 / 01:00</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="s-spend"><header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header><h2 class="h1">💼 Chi tiêu &amp; Mục tiêu</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
+<section class="screen" id="s-admin"><header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header><h2 class="h1">👑 Quản trị</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
+<section class="screen" id="s-fish"><header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header><h2 class="h1">🎣 Game câu cá</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
+<section class="screen" id="s-survival"><header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header><h2 class="h1">🔫 PHATS Survival</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
+
+</div>
+
+<nav class="tabbar" id="tabbar"></nav>
+
+<div class="ov" id="drawer" onclick="if(event.target===this)closeMenu()">
+  <div class="drawer" id="drawerPanel"></div>
+</div>
 <div id="toast"></div>
-<script>const TITLES={"shop": "Shop", "chat": "Chat", "team": "Đồng đội", "account": "Tài khoản", "support": "Hỗ trợ", "reels": "Reels", "admin": "Quản trị", "spend": "Chi tiêu", "fish": "Câu cá", "survival": "Survival"};
+
+<script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let tt; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2000)}
-const ROUTES=['shop','chat','team','account','support','reels','admin','spend','fish','survival'];
-function route(){const r=(location.hash||'#shop').slice(1);return ROUTES.includes(r)?r:'shop'}
-function show(){const r=route();$$('.scr').forEach(s=>s.hidden=s.id!=='s-'+r);renderChat();renderInv();window.scrollTo(0,0)}
-function go(k){closeDrawer();if(location.hash==='#'+k)show();else location.hash=k}
-function openDrawer(){$('#drawer').classList.add('open')}
-function closeDrawer(){$('#drawer').classList.remove('open')}
-function renderChat(){const d=$('#chatDyn');if(!d)return;const m=store.get('psa_chat',[]);d.innerHTML=m.map(x=>`<div class="bub ${x.me?'me':''}"><b>${esc(x.who)}</b>${esc(x.text)}</div>`).join('');d.scrollTop=d.scrollHeight}
-const INV=store.get('psa_inv',{});
-function renderInv(){for(let i=0;i<4;i++){const e=document.getElementById('inv'+i);if(e){e.classList.toggle('on',!!INV[i]);e.textContent='✔ Đã mời'}}}
-function sendChat(){const i=$('#chatMsg');const t=(i.value||'').trim();if(!t)return;const m=store.get('psa_chat',[]);m.push({who:'Bạn',text:t,me:1});store.set('psa_chat',m);i.value='';renderChat();setTimeout(()=>{const x=store.get('psa_chat',[]);x.push({who:'PDM BOT',text:'Cảm ơn bạn đã tham gia cộng đồng PSA!'});store.set('psa_chat',x);renderChat()},700)}
-function openSheet(type){const s=$('#sheet');s.dataset.type=type;$('#shTitle').textContent=type==='income'?'Thêm thu nhập':'Thêm chi tiêu';s.classList.add('open')}
-function saveTx(){const a=Number($('#shAmt').value);if(!Number.isFinite(a)||a<=0)return toast('Vui lòng nhập số tiền hợp lệ.');const tx=store.get('psa_tx',[]);tx.push({t:$('#sheet').dataset.type,a,c:($('#shCat').value||'Khác').trim(),note:($('#shNote').value||'').trim(),d:Date.now()});store.set('psa_tx',tx);$('#sheet').classList.remove('open');$('#shAmt').value='';$('#shCat').value='';$('#shNote').value='';toast('Đã lưu giao dịch')}
-const FISH={pts:store.get('psa_fish',{pts:0}).pts||0};
-const NAMES=[['Cá rô',10],['Cá chép',20],['Cá vàng',35],['Cá lóc',50],['Cá hiếm',100]];
-function cast(){const r=$('#fres');if(!r)return;if(Math.random()<.18){r.textContent='Tuột mất cá rồi! Thử lại nhé.';return}const k=Math.floor(Math.random()*NAMES.length);FISH.pts+=NAMES[k][1];store.set('psa_fish',FISH);r.textContent=`Câu được ${NAMES[k][0]}! +${NAMES[k][1]} điểm (tổng ${FISH.pts})`}
-let mode='squad';
-function setMode(m){mode=m;$$('[data-k=mode]').forEach(b=>b.classList.toggle('sel',b.dataset.a===m))}
-let liked=false;
+const ROUTES=[['shop','Shop','🛍'],['chat','Chat','💬'],['team','Đồng đội','🎮'],['account','Tài khoản','👤'],['support','Hỗ trợ','🎧'],['reels','Reels','🎬'],['admin','Quản trị','👑'],['spend','Chi tiêu','💼'],['fish','Câu cá','🎣'],['survival','Survival','🔫']];
+const TABS=['shop','chat','team','account','support'];
+const CHIPS=['Tất cả','Tài chính','Booking','MMO','Thiết kế'];
+const SVC=[
+ {t:'Dịch vụ Tài chính',d:'Hỗ trợ quản lý tài chính, thanh toán và các giải pháp phát triển tài sản hiệu quả.',i:'🪙',dk:1},
+ {t:'Kiếm tiền online (MMO)',d:'Khám phá công cụ, hướng dẫn và giải pháp xây dựng nguồn thu nhập online.',i:'💻'},
+ {t:'Booking & Đặt dịch vụ',d:'Đặt vé máy bay, khách sạn và các dịch vụ du lịch.',i:'✈️',dk:1},
+ {t:'Thiết kế Website',d:'Thiết kế website chuyên nghiệp, tối ưu hiệu suất và trải nghiệm người dùng.',i:'🖥️'}
+];
+const TOPICS=[['💳','Nạp / Rút tiền','Hỗ trợ giao dịch, ví tiền'],['👤','Tài khoản & Bảo mật','Xác thực, đổi mật khẩu'],['🎮','Tài khoản game','Liên kết, lỗi đăng nhập'],['🔧','Lỗi kỹ thuật','Báo lỗi, khắc phục sự cố'],['🛒','Đơn hàng & Mua hàng','Kiểm tra và xử lý đơn hàng'],['🎁','Sự kiện & Khuyến mãi','Thông tin và quyền lợi']];
+const TEAM_TABS=['Tìm đồng đội','Đội/Clan','Tuyển thành viên','Lịch sử ghép'];
+const FILTERS=['Tất cả game ▾','Tất cả khu vực ▾','Giới tính ▾','Mic ▾'];
+const SEG=['⭐ Đề xuất','● Đang online','📍 Gần bạn'];
+const PLAYERS=[
+ {n:'Ngô Tấn Phát',g:'Nam',y:2008,p:'TP. HCM',s:'on',t:['Liên Quân','PUBG','Genshin'],c:'#4b4b4f'},
+ {n:'Phương Thùy',g:'Nữ',y:2009,p:'Hà Nội',s:'on',t:['Liên Minh','TFT','FC Mobile'],c:'#6b4f5b'},
+ {n:'Lục Tử Kỳ',g:'Nam',y:2007,p:'Đà Nẵng',s:'fight',t:['Call of Duty','PUBG','Free Fire'],c:'#5b5b63'},
+ {n:'Vương Ngữ Yên',g:'Nữ',y:2008,p:'Cần Thơ',s:'on',t:['Genshin','Liên Quân','TFT'],c:'#6a6a78'}
+];
+const invited=JSON.parse(localStorage.getItem('psa_inv')||'{}');
+const chat=JSON.parse(localStorage.getItem('psa_chat')||'[]');
+let liked=false, likeN=12800;
+
+let tt; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* render */
+function renderShop(){
+  $('#chips').innerHTML=CHIPS.map((c,i)=>`<button class="pill ${i?'':'dk'}" data-chip="${c}">${c}</button>`).join('');
+  drawSvc('');
+}
+function drawSvc(q){
+  $('#svc').innerHTML=SVC.filter(s=>s.t.toLowerCase().includes(q.toLowerCase())).map(s=>`<button class="sc ${s.dk?'dk':''}" data-toast="Mở ${esc(s.t)}"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><span class="ar">→</span><span class="ic">${s.i}</span></button>`).join('');
+}
+function renderChat(){
+  const box=$('#chatBox');
+  box.querySelectorAll('.msg').forEach(m=>m.remove());
+  chat.forEach(m=>{const d=document.createElement('div');d.className='msg'+(m.me?' me':'');d.innerHTML=`<small>${esc(m.who)}</small>${esc(m.text)}`;box.appendChild(d)});
+  box.scrollTop=box.scrollHeight;
+}
+function renderTeam(){
+  $('#teamTabs').innerHTML=TEAM_TABS.map((t,i)=>`<button class="pill ${i?'':'dk'}" data-toast="${i?t+' - đang hoàn thiện':''}">${t}</button>`).join('');
+  $('#teamFilters').innerHTML=FILTERS.map(f=>`<button class="pill" data-toast="Bộ lọc: ${esc(f)}">${esc(f)}</button>`).join('');
+  $('#teamSeg').innerHTML=SEG.map((s,i)=>`<button class="pill ${i?'':'dk'}" data-seg="${i}">${s}</button>`).join('');
+  drawPlayers('');
+}
+function drawPlayers(q){
+  $('#players').innerHTML=PLAYERS.filter(p=>(p.n+' '+p.t.join(' ')+' '+p.p).toLowerCase().includes(q.toLowerCase())).map((p,i)=>{
+    const id=PLAYERS.indexOf(p),done=!!invited[id];
+    const st=p.s==='on'?'<span class="badge" style="background:#1fa04a">+ Online</span>':'<span class="badge" style="background:#e8860b">Trong trận</span>';
+    const init=p.n.split(' ').map(w=>w[0]).slice(-2).join('');
+    return `<div class="player"><div class="av" style="background:linear-gradient(160deg,${p.c},#111)">${esc(init)}</div><div><div class="st">${st}</div><div class="nm">${esc(p.n)} <span style="color:#2a7de1">✔</span></div><div class="meta">${p.g==='Nam'?'♂':'♀'} ${p.g} · ${p.y} · 📍 ${esc(p.p)}</div><div>${p.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><button class="invite ${done?'done':''}" data-inv="${id}">${done?'✔ Đã mời':'👥 Mời lập đội'}</button></div></div>`}).join('');
+}
+function renderSupport(){
+  $('#topics').innerHTML=TOPICS.map(t=>`<button class="sc" data-toast="${esc(t[1])}"><div style="font-size:24px">${t[0]}</div><h3 style="margin-top:8px">${esc(t[1])}</h3><p>${esc(t[2])}</p><span class="ar">›</span></button>`).join('');
+}
+function renderReels(){
+  $('#reelTabs').innerHTML=['🔥 Dành cho bạn','Đang theo dõi','📈 Thịnh hành','🧭 Khám phá'].map((t,i)=>`<button class="pill ${i?'':'on'}" data-toast="${i?t:'Đang xem: Dành cho bạn'}">${t}</button>`).join('');
+  $('#likeN').textContent=(liked?'12,9K':'12,8K');
+  $('#likeBtn').classList.toggle('liked',liked);
+}
+function renderTabs(){
+  const cur=document.querySelector('.screen.on')?.id.slice(2)||'shop';
+  $('#tabbar').innerHTML=TABS.map(k=>{const r=ROUTES.find(x=>x[0]===k);return `<button class="${cur===k?'on':''}" data-go="${k}"><span class="i">${r[2]}</span>${r[1]}</button>`}).join('');
+  $('#drawerPanel').innerHTML=ROUTES.map(r=>`<button class="${cur===r[0]?'cur':''}" data-go="${r[0]}">${r[1]}</button>`).join('');
+}
+
+/* navigation */
+function go(id){
+  $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  window.scrollTo(0,0);
+  closeMenu();
+  renderTabs();
+  history.replaceState(null,'','#'+id);
+}
+function openMenu(){$('#drawer').classList.add('on')}
+function closeMenu(){$('#drawer').classList.remove('on')}
+
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-k]');
-  if(!b)return;
-  const k=b.dataset.k,a=b.dataset.a;
-  if(k==='go')go(a);
-  else if(k==='drawer')openDrawer();
-  else if(k==='toast')toast(b.dataset.msg);
-  else if(k==='send')sendChat();
-  else if(k==='invite'){INV[a]=!INV[a];store.set('psa_inv',INV);renderInv();toast(INV[a]?'Đã gửi lời mời (lưu trên thiết bị)':'Đã hủy lời mời')}
-  else if(k==='sheet')openSheet(a);
-  else if(k==='cast')cast();
-  else if(k==='mode')setMode(a);
-  else if(k==='play')toast('Vào trận cần máy chủ game.');
-  else if(k==='like'){liked=!liked;b.classList.toggle('sel',liked);toast(liked?'Đã thích video':'Đã bỏ thích')}
-  else if(k==='share'){if(navigator.share)navigator.share({title:'PSA Reels',text:'PHATS REELS'}).catch(()=>{});else toast('Đã sao chép liên kết')}
+  const t=e.target.closest('button,[data-go],[data-menu],[data-toast]');
+  if(!t)return;
+  if(t.matches('[data-menu]')){openMenu();return}
+  if(t.dataset.go){go(t.dataset.go);return}
+  if(t.dataset.chip!==undefined){$$('[data-chip]').forEach(b=>b.classList.toggle('dk',b===t));return}
+  if(t.dataset.seg!==undefined){$$('[data-seg]').forEach(b=>b.classList.toggle('dk',b===t));return}
+  if(t.dataset.inv!==undefined){const id=t.dataset.inv;invited[id]=!invited[id];localStorage.setItem('psa_inv',JSON.stringify(invited));drawPlayers($('#teamQ').value);toast(invited[id]?'Đã gửi lời mời (lưu trên thiết bị)':'Đã hủy lời mời');return}
+  if(t.hasAttribute('data-like')){liked=!liked;likeN+=liked?100:-100;renderReels();toast(liked?'Đã thích video':'Đã bỏ thích');return}
+  if(t.hasAttribute('data-share')){if(navigator.share)navigator.share({title:'PSA Reels',text:'PHATS REELS'}).catch(()=>{});else toast('Đã sao chép liên kết');return}
+  if(t.dataset.toast){toast(t.dataset.toast);return}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='chatMsg')sendChat();if(e.key==='Escape'){closeDrawer();$('#sheet').classList.remove('open')}});
-$('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeDrawer()});
-$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.classList.remove('open')});
-$('#shSave').addEventListener('click',saveTx);
-$('#panel').innerHTML=ROUTES.map(r=>`<button data-r="${r}">${TITLES[r]}</button>`).join('');
-$('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)go(b.dataset.r)});
-window.addEventListener('hashchange',show);
-setMode('squad');
-show();
+$('#shopQ').addEventListener('input',e=>drawSvc(e.target.value));
+$('#teamQ').addEventListener('input',e=>drawPlayers(e.target.value));
+function send(){const v=$('#chatIn').value.trim();if(!v)return;chat.push({who:'Bạn',text:v,me:1});chat.push({who:'PDM BOT',text:'Cảm ơn bạn đã tham gia cộng đồng PSA!'});localStorage.setItem('psa_chat',JSON.stringify(chat));$('#chatIn').value='';renderChat()}
+$('#sendBtn').addEventListener('click',send);
+$('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+
+renderShop(); renderChat(); renderTeam(); renderSupport(); renderReels();
+go((location.hash||'#shop').slice(1)||'shop');
 </script>
-</body></html>
+</body>
+</html>
