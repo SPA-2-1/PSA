@@ -1788,3 +1788,17 @@ header.pdm-main-header.psa-header-v2{
   .pdm-drawer-backdrop{z-index:100100!important}
   .pdm-side-drawer{z-index:100101!important}
 }
+
+/* PSA header: remove the centered P monogram while keeping header actions aligned. */
+@media(max-width:900px){
+  header.pdm-main-header.psa-header-v2>.psa-brand-centered{
+    display:none!important;
+    visibility:hidden!important;
+    width:0!important;min-width:0!important;max-width:0!important;
+    height:0!important;min-height:0!important;
+    margin:0!important;padding:0!important;overflow:hidden!important;
+  }
+  header.pdm-main-header.psa-header-v2{
+    justify-content:space-between!important;
+  }
+}
