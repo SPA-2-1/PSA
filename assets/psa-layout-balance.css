@@ -1171,3 +1171,61 @@ body{
  #psaServiceCatalog .psa-service-card h3{font-size:11px!important}
  #psaServiceCatalog .psa-service-card p{font-size:8.5px!important}
 }
+
+/* PSA iPhone layout balance — slightly wider content with safe side gutters */
+@media (max-width: 699px) {
+  .hero-banner,
+  .banner.hero-banner {
+    width: calc(100% - 32px) !important;
+    max-width: none !important;
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+  }
+
+  .promo-strip {
+    width: calc(100% - 32px) !important;
+    max-width: none !important;
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+  }
+
+  #shop.panel {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  #shop.panel > h2,
+  #psaServiceCatalog {
+    width: calc(100% - 32px) !important;
+    max-width: none !important;
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+  }
+
+  #psaServiceCatalog .psa-service-grid {
+    width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 11px !important;
+  }
+
+  #psaServiceCatalog .psa-service-card {
+    min-width: 0 !important;
+  }
+
+  .panel:not(#shop) {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+@media (min-width: 700px) {
+  .hero-banner,
+  .banner.hero-banner,
+  .promo-strip,
+  #psaServiceCatalog {
+    width: min(100% - 40px, 1040px) !important;
+    max-width: 1040px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
