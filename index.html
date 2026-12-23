@@ -6148,5 +6148,47 @@ header.pdm-main-header.psa-header-v2 .psa-monogram small{
 }
 </style>
 
+
+<style id="psa-admin-neon-tight-v26">
+/* Remove the oversized outer disc; restore the original neon-purple admin palette. */
+#accountAdminTools .pdm-admin-orbit:before{display:none!important;content:none!important}
+#accountAdminTools .pdm-orbit-center{
+  border:1.5px solid rgba(235,119,255,.95)!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 30% 20%,#43206b,#151024 70%)!important;
+  box-shadow:0 0 0 4px rgba(172,55,225,.12),0 0 22px rgba(194,45,255,.42),inset 0 0 18px rgba(227,54,255,.22)!important;
+}
+#accountAdminTools .pdm-orbit-center img{filter:none!important}
+#accountAdminTools .pdm-orbit-item{
+  border:1px solid rgba(197,102,235,.82)!important;
+  border-radius:50%!important;
+  background:linear-gradient(145deg,rgba(48,27,70,.98),rgba(17,13,31,.99))!important;
+  color:#fff!important;
+  box-shadow:0 0 12px rgba(171,48,226,.28),inset 0 0 12px rgba(207,74,255,.12)!important;
+}
+#accountAdminTools .pdm-orbit-item span{
+  color:#f0b8ff!important;filter:drop-shadow(0 0 6px #d72cff)!important;
+  text-shadow:0 0 8px rgba(215,44,255,.65)!important;
+}
+#accountAdminTools .pdm-orbit-item b{
+  color:#fff!important;text-shadow:0 0 5px rgba(215,44,255,.35)!important;
+}
+#accountAdminTools .pdm-orbit-item:active,
+#accountAdminTools .pdm-orbit-item:focus-visible{
+  border-color:#ff6cda!important;
+  background:linear-gradient(145deg,#43206b,#171024)!important;
+  box-shadow:0 0 0 3px rgba(235,119,255,.16),0 0 18px rgba(255,55,205,.48)!important;
+}
+/* Pull all eight controls closer to the central admin button. */
+#accountAdminTools.pdm-admin-orbit-card .pdm-admin-orbit.is-open .pdm-orbit-item{
+  transform:translate(-50%,-50%) rotate(calc(var(--i)*45deg)) translateY(calc(var(--orbit-size)*-.29)) rotate(calc(var(--i)*-45deg)) scale(1)!important;
+}
+@media(max-width:380px){
+  #accountAdminTools.pdm-admin-orbit-card .pdm-admin-orbit.is-open .pdm-orbit-item{
+    transform:translate(-50%,-50%) rotate(calc(var(--i)*45deg)) translateY(calc(var(--orbit-size)*-.29)) rotate(calc(var(--i)*-45deg)) scale(1)!important;
+  }
+}
+</style>
+
 </body>
 </html>
