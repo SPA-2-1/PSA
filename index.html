@@ -6636,5 +6636,71 @@ header.pdm-main-header.psa-header-v2 .psa-royal-mark small{display:none!importan
 }
 </style>
 
+
+<style id="psa-mobile-nav-compact-clearance-v39">
+/* Compact floating navigation: reduce obstruction over service cards on iPhone. */
+@media(max-width:699px){
+  nav.bottom.pdm-icon-nav,
+  .bottom.pdm-icon-nav,
+  .pdm-icon-nav.bottom{
+    height:62px!important;
+    min-height:62px!important;
+    max-height:62px!important;
+    padding:4px 6px!important;
+    bottom:calc(3px + env(safe-area-inset-bottom))!important;
+    left:14px!important;
+    right:14px!important;
+    width:auto!important;
+    max-width:calc(100vw - 28px)!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:2px!important;
+    border-radius:24px!important;
+    box-sizing:border-box!important;
+  }
+  nav.bottom.pdm-icon-nav>button,
+  .bottom.pdm-icon-nav>button,
+  .pdm-icon-nav.bottom>button{
+    height:52px!important;
+    min-height:52px!important;
+    max-height:52px!important;
+    min-width:0!important;
+    flex:1 1 0!important;
+    padding:3px 1px!important;
+    gap:2px!important;
+    border-radius:19px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+  }
+  nav.bottom.pdm-icon-nav>button img,
+  .bottom.pdm-icon-nav>button img,
+  .pdm-icon-nav.bottom>button img,
+  nav.bottom.pdm-icon-nav>button svg,
+  .bottom.pdm-icon-nav>button svg,
+  .pdm-icon-nav.bottom>button svg{
+    width:19px!important;height:19px!important;
+    max-width:19px!important;max-height:19px!important;
+    flex:0 0 19px!important;
+  }
+  nav.bottom.pdm-icon-nav>button span,
+  .bottom.pdm-icon-nav>button span,
+  .pdm-icon-nav.bottom>button span{
+    font-size:9px!important;
+    line-height:1!important;
+    margin:0!important;
+  }
+  #shop.panel,#shop.panel.active{
+    padding-bottom:calc(230px + env(safe-area-inset-bottom))!important;
+  }
+  #psaServiceCatalog .psa-service-grid{
+    padding-bottom:28px!important;
+    margin-bottom:12px!important;
+  }
+}
+</style>
+
 </body>
 </html>
