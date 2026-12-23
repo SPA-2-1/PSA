@@ -132,6 +132,56 @@ button{border:0;background:none;padding:0;cursor:pointer}
 .hbtn svg{display:block}.tabbar button .i{display:grid;place-items:center;height:24px}.tabbar button .i svg{width:22px;height:22px}
 #toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-24px);opacity:0;background:#0e0e0f;color:var(--gold2);padding:12px 18px;border-radius:16px;z-index:60;transition:.25s;max-width:90%;text-align:center;font-size:15px;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Tinh chỉnh kích thước (bản gọn) ===== */
+.logo{font-size:24px!important}
+.logo::before{left:-10px!important;right:-10px!important;border-width:2.5px!important}
+.hbtn{width:42px!important;height:42px!important}
+.hbtn svg{width:18px!important;height:18px!important}
+.hdr{padding:8px 0 4px!important}
+.h1{font-size:20px!important;margin:10px 0 2px!important}
+.sub{font-size:13px!important;margin:0 0 10px!important}
+.card{border-radius:18px!important;padding:12px!important;margin-bottom:10px!important}
+.pill{height:34px!important;padding:0 12px!important;font-size:13px!important}
+.gold{height:40px!important;padding:0 14px!important;font-size:14px!important}
+.gold.sm{height:34px!important;font-size:13px!important}
+.search{height:44px!important;padding:0 14px!important}
+.search input{font-size:14px!important}
+.hero2{padding:16px!important;min-height:0!important;border-radius:20px!important;margin-bottom:12px!important}
+.hero2 .tagline{font-size:9px!important;padding:5px 10px!important}
+.hero2 .big{font-size:40px!important;margin:10px 0 6px!important}
+.hero2 p{font-size:12.5px!important;max-width:100%!important;margin:0 0 10px!important}
+.hero2 ul{font-size:12px!important;max-width:100%!important;gap:6px!important;margin:6px 0 12px!important}
+.hero2 li svg{width:18px!important;height:18px!important;flex:0 0 18px!important}
+.hero2 .btns .gold,.hero2 .btn2{height:36px!important;font-size:12.5px!important;padding:0 14px!important}
+.hero2 .art{width:34%!important;max-width:150px!important;right:-4px!important;bottom:-2px!important}
+.sc{min-height:150px!important;border-radius:18px!important;padding:12px!important}
+.sc h3{font-size:13.5px!important;margin:0 0 5px!important}
+.sc p{font-size:11px!important}
+.sc .ic{width:44%!important;max-width:96px!important}
+.sc .ar{width:26px!important;height:26px!important;font-size:12px!important;bottom:10px!important;left:10px!important}
+.tabbar{height:62px!important;width:calc(min(430px,100vw) - 24px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important}
+.tabbar button{height:50px!important;font-size:10.5px!important}
+.tabbar button .i svg{width:18px!important;height:18px!important}
+.msec{font-size:10px!important;padding:14px 16px 6px!important}
+.mico{width:26px!important;height:26px!important;font-size:11px!important;margin-right:10px!important}
+.drawer button{font-size:14px!important;padding:12px 16px!important}
+.tag{font-size:11px!important;padding:4px 9px!important}
+.player{padding:10px!important;gap:10px!important;grid-template-columns:52px 1fr!important;border-radius:18px!important}
+.av{width:52px!important;height:52px!important;font-size:16px!important}
+.player .nm{font-size:14px!important}
+.player .meta{font-size:11px!important}
+.invite{height:36px!important;font-size:13px!important}
+#app{padding-bottom:86px!important}
+
+.fld{display:grid;gap:4px;font-size:12px;color:#555;margin:8px 0}
+.fld input{height:38px;border:1px solid #d6d6d6;border-radius:12px;padding:0 12px;font:inherit;font-size:14px;background:#fff;color:#111}
+.stat2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.stat2 .card{margin:0;text-align:center;display:grid;gap:2px}
+.stat2 b{font-size:17px}.stat2 span{font-size:11px}
+.admgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.admtile{background:#fff;border:1px solid #e0cf9f;border-radius:14px;padding:14px 10px;font-weight:700;font-size:13px;color:#111;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.admtile:hover{background:#fbf7ea}
 </style>
 </head>
 <body>
@@ -191,13 +241,14 @@ button{border:0;background:none;padding:0;cursor:pointer}
 
 <!-- ===== TÀI KHOẢN ===== -->
 <section class="screen" id="s-account">
+  <button class="gold sm" data-go="login" style="margin-bottom:8px">Đăng nhập / Đăng ký</button>
   <header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button><button class="hbtn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div></header>
   <div class="card dark" style="display:flex;gap:14px;align-items:center">
     <div class="av" style="width:72px;height:72px;font-size:18px">NTP</div>
     <div><div style="font-weight:800;font-size:19px">Ngô Tấn Phát ✔</div><div class="muted" style="color:#bbb;font-size:14px">ID: PSA100001</div><span class="tag" style="margin-top:6px">★ VIP Pro</span></div>
   </div>
   <div class="card" style="padding:12px 16px"><div class="row" style="justify-content:space-between"><b>Lv. 88</b><span class="muted" style="font-size:13px">EXP: 680.000 / 1.000.000</span></div><div style="height:8px;background:#e6e6e3;border-radius:8px;margin-top:8px;overflow:hidden"><i style="display:block;width:68%;height:100%;background:linear-gradient(90deg,#f3dc92,#c6a45b)"></i></div></div>
-  <div class="card dark row" style="justify-content:space-between"><div><div style="color:#bbb;font-size:14px">Số dư ví</div><b id="balance" style="font-size:24px;color:var(--gold2)">2.500.000 đ</b></div><button class="gold sm" data-toast="Nạp tiền cần cổng thanh toán">＋ Nạp tiền</button></div>
+  <div class="card dark row" style="justify-content:space-between"><div><div style="color:#bbb;font-size:14px">Số dư ví</div><b id="balance" style="font-size:24px;color:var(--gold2)">2.500.000 đ</b></div><button class="gold sm" data-go="topup">＋ Nạp tiền</button></div>
   <div class="svc" style="grid-template-columns:repeat(4,1fr);gap:8px">
     <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Lịch sử giao dịch">📋<br>Lịch sử giao dịch</button>
     <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Đơn hàng của bạn">📦<br>Đơn hàng</button>
@@ -205,7 +256,7 @@ button{border:0;background:none;padding:0;cursor:pointer}
     <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Mã giảm giá">🎟<br>Mã giảm giá</button>
   </div>
   <div class="card" style="padding:4px 16px;margin-top:14px">
-    <button class="menurow" data-toast="Mục tiêu cá nhân">🎯 Mục tiêu cá nhân <span>›</span></button>
+    <button class="menurow" data-go="spend">🎯 Mục tiêu cá nhân <span>›</span></button>
     <button class="menurow" data-go="spend">💼 Quản lý chi tiêu <span>›</span></button>
     <button class="menurow" data-toast="Bảo mật đã xác thực">🛡 Bảo mật tài khoản <span class="ok">✔ Đã xác thực ›</span></button>
     <button class="menurow" data-toast="Cài đặt tài khoản">⚙ Cài đặt tài khoản <span>›</span></button>
@@ -265,6 +316,62 @@ button{border:0;background:none;padding:0;cursor:pointer}
 
 </div>
 
+<!-- ===== ĐĂNG NHẬP / ĐĂNG KÝ ===== -->
+<section class="screen" id="s-login">
+  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header>
+  <h2 class="h1">Tài khoản PSA</h2>
+  <p class="sub">Đăng nhập để nạp tiền, theo dõi đơn hàng và đồng đội.</p>
+  <div class="card">
+    <div class="row" style="margin-bottom:10px"><button class="pill dk" id="tabLogin">Đăng nhập</button><button class="pill" id="tabReg">Đăng ký</button></div>
+    <label class="fld">Tên tài khoản<input id="lgUser" autocomplete="username" maxlength="20"></label>
+    <label class="fld">Mật khẩu<input id="lgPass" type="password" autocomplete="current-password"></label>
+    <label class="fld" id="lgPass2Wrap" style="display:none">Nhập lại mật khẩu<input id="lgPass2" type="password" autocomplete="new-password"></label>
+    <p id="lgMsg" class="muted" style="min-height:18px;font-size:12px;margin:6px 0"></p>
+    <button class="gold" id="lgBtn" style="width:100%">Đăng nhập</button>
+    <p class="muted" style="font-size:11px;margin:10px 0 0">Tài khoản lưu trên thiết bị này. Đăng nhập trên nhiều máy cần máy chủ.</p>
+  </div>
+</section>
+
+<!-- ===== QUẢN TRỊ ===== -->
+<section class="screen" id="s-admin">
+  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header>
+  <h2 class="h1">Trung tâm quản trị</h2>
+  <p class="sub">Quản lý sản phẩm, đơn hàng, người dùng và nạp rút.</p>
+  <div class="stat2">
+    <div class="card"><b>12.680</b><span class="muted">Người dùng</span></div>
+    <div class="card"><b>3.420</b><span class="muted">Đơn hàng</span></div>
+    <div class="card"><b>156,8M ₫</b><span class="muted">Doanh thu</span></div>
+    <div class="card"><b>3.275</b><span class="muted">Đang online</span></div>
+  </div>
+  <div class="admgrid">
+    <button class="admtile" data-toast="Quản lý sản phẩm: cần máy chủ để lưu dữ liệu">Quản lý sản phẩm</button>
+    <button class="admtile" data-toast="Quản lý đơn hàng: cần máy chủ">Quản lý đơn hàng</button>
+    <button class="admtile" data-toast="Quản lý người dùng: cần máy chủ">Quản lý người dùng</button>
+    <button class="admtile" data-go="topup">Quản lý nạp / rút</button>
+    <button class="admtile" data-toast="Quản lý game & dịch vụ: cần máy chủ">Game & dịch vụ</button>
+    <button class="admtile" data-toast="Sự kiện & khuyến mãi: cần máy chủ">Sự kiện & khuyến mãi</button>
+    <button class="admtile" data-toast="Thống kê & báo cáo: cần máy chủ">Thống kê & báo cáo</button>
+    <button class="admtile" data-toast="Cài đặt hệ thống: cần máy chủ">Cài đặt hệ thống</button>
+  </div>
+</section>
+
+<!-- ===== NẠP TIỀN ===== -->
+<section class="screen" id="s-topup">
+  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header>
+  <h2 class="h1">Nạp tiền vào ví</h2>
+  <p class="sub">Chọn số tiền, chuyển khoản đúng nội dung để được cộng vào ví.</p>
+  <div class="card">
+    <div class="row" style="flex-wrap:wrap;gap:6px">
+      <button class="pill" data-amt="100000">100.000 ₫</button><button class="pill" data-amt="200000">200.000 ₫</button><button class="pill" data-amt="500000">500.000 ₫</button><button class="pill" data-amt="1000000">1.000.000 ₫</button>
+    </div>
+    <label class="fld">Số tiền (₫)<input id="tpAmt" type="number" min="10000" step="10000" placeholder="Tối thiểu 10.000 ₫"></label>
+    <button class="gold" id="tpMake" style="width:100%">Tạo nội dung chuyển khoản</button>
+    <div id="tpOut" style="display:none;margin-top:12px;padding:12px;border-radius:14px;background:#f1f1ef;font-size:13px;line-height:1.6"></div>
+  </div>
+  <div class="card"><b style="font-size:13px">Trạng thái tự động</b><p class="muted" style="font-size:12px;margin:6px 0 0">Cộng tiền tự động sau khi chuyển khoản cần cổng thanh toán và máy chủ xác nhận giao dịch. Chưa kết nối ở bản này, nên giao dịch sẽ ở trạng thái "chờ xác nhận".</p></div>
+  <div class="card"><b style="font-size:13px">Lịch sử nạp (trên thiết bị)</b><div id="tpHist" class="muted" style="font-size:12px;margin-top:6px">Chưa có.</div></div>
+</section>
+
 <section class="screen" id="s-generic"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1" id="genTitle"></h2><p class="sub">Mục này đang được dựng theo thiết kế Obsidian Gold. Nội dung sẽ có ở bản tiếp theo.</p></section>
 <nav class="tabbar" id="tabbar"></nav>
 
@@ -273,6 +380,8 @@ button{border:0;background:none;padding:0;cursor:pointer}
 </div>
 <div id="toast"></div>
 
+<script src="assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MENU=[
@@ -389,6 +498,90 @@ function send(){const v=$('#chatIn').value.trim();if(!v)return;chat.push({who:'B
 $('#sendBtn').addEventListener('click',send);
 $('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+
+
+/* ===== Chế độ máy chủ (khi đã điền assets/config.js) ===== */
+const REMOTE = !!(window.PSA_CONFIG && window.PSA_CONFIG.SUPABASE_URL && window.PSA_CONFIG.SUPABASE_ANON_KEY && window.supabase);
+const sb = REMOTE ? window.supabase.createClient(window.PSA_CONFIG.SUPABASE_URL, window.PSA_CONFIG.SUPABASE_ANON_KEY) : null;
+const mailOf = u => u.toLowerCase() + '@users.psa.app';
+async function remoteLogin(){
+  const u=$('#lgUser').value.trim(), p=$('#lgPass').value;
+  if(u.length<3)return lgMsg('Tên tài khoản tối thiểu 3 ký tự.');
+  if(p.length<6)return lgMsg('Mật khẩu tối thiểu 6 ký tự.');
+  if(lgMode==='reg'){
+    if($('#lgPass2').value!==p)return lgMsg('Mật khẩu nhập lại không khớp.');
+    const {error}=await sb.auth.signUp({email:mailOf(u),password:p,options:{data:{username:u}}});
+    if(error)return lgMsg(error.message);
+    lgSet('login');return lgMsg('Đăng ký xong. Hãy đăng nhập.',true);
+  }
+  const {error}=await sb.auth.signInWithPassword({email:mailOf(u),password:p});
+  if(error)return lgMsg('Sai tài khoản hoặc mật khẩu.');
+  $('#lgPass').value='';toast('Xin chào '+u);go('account');loadRemoteAccount();
+}
+async function loadRemoteAccount(){
+  if(!REMOTE)return;
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user)return;
+  const {data}=await sb.from('profiles').select('username,balance').eq('id',user.id).single();
+  if(data){document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent=data.username);document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(data.balance).toLocaleString('vi-VN')+' ₫');}
+}
+async function remoteTopup(){
+  const a=Number($('#tpAmt').value);
+  if(!Number.isFinite(a)||a<10000)return toast('Số tiền tối thiểu 10.000 ₫');
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user){toast('Hãy đăng nhập trước khi nạp');go('login');return}
+  const code='PSA'+(user.user_metadata?.username||'U').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)+Math.floor(1000+Math.random()*9000);
+  const {error}=await sb.from('topups').insert({user_id:user.id,amount:a,code});
+  if(error)return toast('Không tạo được lệnh nạp: '+error.message);
+  const o=$('#tpOut');o.style.display='block';
+  o.innerHTML=`Số tiền: <b>${a.toLocaleString('vi-VN')} ₫</b><br>Nội dung chuyển khoản: <b>${esc(code)}</b><br><span class="muted">Ví sẽ được cộng sau khi cổng thanh toán xác nhận.</span>`;
+}
+
+/* ===== Tài khoản & nạp tiền (lưu trên thiết bị) ===== */
+const ACC_KEY='psa_accounts', SESS_KEY='psa_session', TP_KEY='psa_topups';
+let lgMode='login';
+const hashPw=x=>{let h=5381;for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return 'h'+(h>>>0).toString(36)};
+const accs=()=>{try{return JSON.parse(localStorage.getItem(ACC_KEY)||'{}')}catch(e){return{}}};
+function lgSet(m){lgMode=m;$('#tabLogin').classList.toggle('dk',m==='login');$('#tabReg').classList.toggle('dk',m==='reg');$('#lgPass2Wrap').style.display=m==='reg'?'grid':'none';$('#lgBtn').textContent=m==='reg'?'Đăng ký':'Đăng nhập';$('#lgMsg').textContent=''}
+function lgMsg(t,ok){const e=$('#lgMsg');e.textContent=t;e.style.color=ok?'#1f7a3d':'#b42318'}
+function lgSubmit(){
+  if(REMOTE)return remoteLogin();
+  const u=$('#lgUser').value.trim(), p=$('#lgPass').value;
+  if(u.length<3)return lgMsg('Tên tài khoản tối thiểu 3 ký tự.');
+  if(p.length<6)return lgMsg('Mật khẩu tối thiểu 6 ký tự.');
+  const db=accs();
+  if(lgMode==='reg'){
+    if($('#lgPass2').value!==p)return lgMsg('Mật khẩu nhập lại không khớp.');
+    if(db[u])return lgMsg('Tên tài khoản đã tồn tại.');
+    db[u]=hashPw(p);localStorage.setItem(ACC_KEY,JSON.stringify(db));
+    lgSet('login');lgMsg('Đăng ký xong. Hãy đăng nhập.',true);return;
+  }
+  if(!db[u])return lgMsg('Tài khoản không tồn tại. Hãy đăng ký.');
+  if(db[u]!==hashPw(p))return lgMsg('Sai mật khẩu.');
+  localStorage.setItem(SESS_KEY,u);$('#lgPass').value='';toast('Xin chào '+u);go('account');
+}
+function tpHist(){const h=JSON.parse(localStorage.getItem(TP_KEY)||'[]');$('#tpHist').innerHTML=h.length?h.slice(-6).reverse().map(x=>`<div>${new Date(x.d).toLocaleString('vi-VN')} · ${Number(x.a).toLocaleString('vi-VN')} ₫ · <b>chờ xác nhận</b> · nội dung: ${esc(x.c)}</div>`).join(''):'Chưa có.'}
+function tpMake(){
+  if(REMOTE)return remoteTopup();
+  const a=Number($('#tpAmt').value);
+  if(!Number.isFinite(a)||a<10000)return toast('Số tiền tối thiểu 10.000 ₫');
+  const u=localStorage.getItem(SESS_KEY);
+  if(!u){toast('Hãy đăng nhập trước khi nạp');go('login');return}
+  const code='PSA'+u.toUpperCase().slice(0,8)+Math.floor(Math.random()*9000+1000);
+  const h=JSON.parse(localStorage.getItem(TP_KEY)||'[]');h.push({a,c:code,d:Date.now()});localStorage.setItem(TP_KEY,JSON.stringify(h));
+  const o=$('#tpOut');o.style.display='block';o.innerHTML=`Số tiền: <b>${a.toLocaleString('vi-VN')} ₫</b><br>Nội dung chuyển khoản: <b>${esc(code)}</b><br><span class="muted">Ghi đúng nội dung để được xác nhận. Số tài khoản nhận sẽ hiển thị khi có cổng thanh toán.</span>`;
+  tpHist();
+}
+$('#tabLogin').addEventListener('click',()=>lgSet('login'));
+$('#tabReg').addEventListener('click',()=>lgSet('reg'));
+$('#lgBtn').addEventListener('click',lgSubmit);
+['#lgUser','#lgPass','#lgPass2'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')lgSubmit()}));
+$('#tpMake').addEventListener('click',tpMake);
+$$('[data-amt]').forEach(b=>b.addEventListener('click',()=>{$('#tpAmt').value=b.dataset.amt}));
+const _go=go;
+go=function(id){ if(id==='topup')tpHist(); _go(id); };
+const sess=localStorage.getItem(SESS_KEY);
+if(sess){ $$('.hdr').forEach(()=>{}); }
 
 renderShop(); renderChat(); renderTeam(); renderSupport(); renderReels();
 go((location.hash||'#shop').slice(1)||'shop');
