@@ -23,11 +23,14 @@ jobs:
         run: |
           set -euo pipefail
           archive=""
-          if [ -f PSA-code.zip ]; then
-            archive="PSA-code.zip"
-          elif [ -f PSA-screens.zip ]; then
-            archive="PSA-screens.zip"
-          else
+          for candidate in PSA-polished.zip PSA-code.zip PSA-screens.zip; do
+            if [ -f "$candidate" ]; then
+              archive="$candidate"
+              break
+            fi
+          done
+
+          if [ -z "$archive" ]; then
             echo "No supported PSA archive found; nothing to extract."
             exit 0
           fi
@@ -55,5 +58,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Extract PSA archive and publish updated site"
+          git commit -m "Extract PSA polished archive and publish updated site"
           git push
