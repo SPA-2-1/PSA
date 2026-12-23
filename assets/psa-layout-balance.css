@@ -1574,11 +1574,11 @@ nav.bottom.pdm-icon-nav > button span,
     position:relative!important;
     left:50%!important;
     transform:translateX(-50%)!important;
-    width:calc(100vw - 8px)!important;
-    max-width:calc(100vw - 8px)!important;
+    width:calc(100vw - 4px)!important;
+    max-width:calc(100vw - 4px)!important;
     margin-left:0!important;
     margin-right:0!important;
-    padding:0 8px calc(112px + env(safe-area-inset-bottom))!important;
+    padding:0 2px calc(112px + env(safe-area-inset-bottom))!important;
     box-sizing:border-box!important;
     overflow:visible!important;
   }
@@ -1600,8 +1600,8 @@ nav.bottom.pdm-icon-nav > button span,
     position:relative!important;
     left:50%!important;
     transform:translateX(-50%)!important;
-    width:calc(100vw - 24px)!important;
-    max-width:calc(100vw - 24px)!important;
+    width:calc(100vw - 4px)!important;
+    max-width:calc(100vw - 4px)!important;
     margin-left:0!important;
     margin-right:0!important;
     box-sizing:border-box!important;
