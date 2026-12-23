@@ -6895,6 +6895,70 @@ body.psa-admin-view #accountAdminTools.pdm-admin-orbit-card{
  };
 })();
 </script>
+
+<style id="psa-dedicated-admin-tab-v44">
+#psaAdminPanel{display:none!important}
+#psaAdminPanel.active{display:block!important}
+#psaAdminPanel .psa-admin-heading{max-width:900px;margin:22px auto 14px;padding:0 16px}
+#psaAdminPanel .psa-admin-heading h2{margin:0 0 6px;font-size:clamp(23px,6vw,32px);color:#17130b}
+#psaAdminPanel .psa-admin-heading p{margin:0;color:#777}
+#psaAdminPanel #accountAdminTools.pdm-admin-orbit-card{
+ display:block!important;position:relative!important;inset:auto!important;
+ width:calc(100% - 24px)!important;max-width:900px!important;height:auto!important;
+ margin:12px auto 30px!important;padding:18px 12px 22px!important;
+ overflow:visible!important;transform:none!important;pointer-events:auto!important;
+ background:rgba(255,255,255,.88)!important;border:1px solid #c8aa62!important;
+ border-radius:22px!important;box-shadow:0 8px 24px rgba(20,16,8,.09)!important;
+}
+#psaAdminPanel #accountAdminTools .pdm-admin-orbit{
+ position:relative!important;inset:auto!important;width:min(100%,560px)!important;
+ height:min(100vw,560px)!important;max-width:560px!important;margin:12px auto!important;
+ pointer-events:auto!important;
+}
+#psaAdminPanel #accountAdminTools .pdm-orbit-center,
+#psaAdminPanel #accountAdminTools .pdm-orbit-item{pointer-events:auto!important}
+#psaAdminPanel #accountAdminTools>h3{display:block!important;color:#17130b!important}
+#psaAdminPanel #accountAdminTools>.pdm-orbit-hint{display:block!important;color:#777!important}
+@media(max-width:699px){
+ #psaAdminPanel #accountAdminTools .pdm-admin-orbit{height:min(100vw,430px)!important}
+ #psaAdminPanel #accountAdminTools .pdm-orbit-item{width:68px!important;min-height:46px!important}
+}
+</style>
+<script id="psa-dedicated-admin-tab-v44-js">
+(function(){
+ function installAdminPanel(){
+  const nav=document.querySelector('nav.bottom.pdm-icon-nav');
+  const card=document.getElementById('accountAdminTools');
+  if(!nav||!card||document.getElementById('psaAdminPanel'))return;
+  const panel=document.createElement('section');
+  panel.id='psaAdminPanel';
+  panel.className='panel';
+  panel.innerHTML='<div class="psa-admin-heading"><h2>♛ Trung tâm quản trị</h2><p>Quản lý hệ thống, người dùng, sản phẩm và dịch vụ PSA.</p></div>';
+  document.body.insertBefore(panel,card);
+  panel.appendChild(card);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installAdminPanel);
+ else installAdminPanel();
+
+ window.pdmOpenAdminNav=async function(btn){
+  if(typeof window.pdmRequireAdmin==='function'&&!await window.pdmRequireAdmin())return;
+  if(typeof window.refreshAdminVisibility==='function')await window.refreshAdminVisibility();
+  installAdminPanel();
+  const panel=document.getElementById('psaAdminPanel');
+  const card=document.getElementById('accountAdminTools');
+  if(!panel||!card){alert('Không tải được trang quản trị. Vui lòng tải lại trang.');return;}
+  card.style.setProperty('display','block','important');
+  if(typeof window.openTab==='function')window.openTab('psaAdminPanel',btn);
+  else{
+   document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+   panel.classList.add('active');
+   document.querySelectorAll('nav.bottom.pdm-icon-nav>button').forEach(x=>x.classList.remove('active'));
+   btn&&btn.classList.add('active');
+   window.scrollTo({top:0,behavior:'smooth'});
+  }
+ };
+})();
+</script>
 </body>
 </html>
 
