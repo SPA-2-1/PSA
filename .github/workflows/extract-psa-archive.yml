@@ -1,0 +1,50 @@
+name: Extract and publish PSA archive
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract PSA-screens.zip into repository root
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f PSA-screens.zip ]; then
+            echo "No PSA-screens.zip found; nothing to extract."
+            exit 0
+          fi
+          mkdir -p .psa-extract
+          unzip -q -o PSA-screens.zip -d .psa-extract
+          if [ ! -d .psa-extract/PSA ]; then
+            echo "Archive does not contain the expected PSA/ folder."
+            exit 1
+          fi
+          cp -a .psa-extract/PSA/. .
+          rm -rf .psa-extract PSA-screens.zip
+
+      - name: Commit extracted files
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo "No extracted changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract PSA archive and publish updated site"
+          git push
