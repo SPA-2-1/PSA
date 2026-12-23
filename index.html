@@ -6961,7 +6961,7 @@ body.psa-admin-view #accountAdminTools.pdm-admin-orbit-card{
     <button onclick="adminNotifications()"><b>♧</b>Gửi thông báo</button>
    </div>
   </div>`;
-  document.body.insertBefore(panel,card);
+  const siteHeader=document.querySelector('header.pdm-main-header');\n  if(siteHeader)siteHeader.insertAdjacentElement('afterend',panel);\n  else document.body.insertBefore(panel,card);
   panel.appendChild(card);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installAdminPanel);
@@ -7042,6 +7042,30 @@ body:not(.psa-home-view) .banner.hero-banner{
 #psaAdminPanel .psa-admin-quick button:last-child{border:0}
 #psaAdminPanel .psa-admin-quick b{font-size:28px;color:#bd923d}
 @media(min-width:700px){#psaAdminPanel .psa-admin-orbit-visual{margin-left:0;margin-right:0}#psaAdminPanel .psa-admin-node{width:22%}}
+</style>
+
+<style id="psa-admin-layout-contrast-fix-v47">
+/* Keep the dedicated admin tab immediately below the site header. */
+#psaAdminPanel.panel{position:relative!important;order:0!important;margin:0!important;padding:12px 12px 120px!important;min-height:0!important}
+body.psa-admin-view #psaAdminPanel{display:block!important}
+body.psa-admin-view #psaAdminPanel~.banner,
+body.psa-admin-view #psaAdminPanel~section:not(#psaAdminPanel){display:none!important}
+/* Restore legible contrast on the dark-gold admin dashboard. */
+#psaAdminPanel .psa-admin-heading h2 span{display:inline-flex!important;align-items:center!important;color:#f4d98e!important;background:#17130b!important;border:1px solid #d6ad52!important;text-shadow:none!important}
+#psaAdminPanel .psa-admin-node,
+#psaAdminPanel .psa-admin-node:visited,
+#psaAdminPanel .psa-admin-node b{color:#fff!important;text-shadow:0 1px 2px #000!important}
+#psaAdminPanel .psa-admin-node i{color:#f7d978!important;text-shadow:0 0 8px #dba83d!important}
+#psaAdminPanel .psa-admin-core{color:#fff!important}
+#psaAdminPanel .psa-admin-core b{color:#fff!important}
+#psaAdminPanel .psa-admin-core span,
+#psaAdminPanel .psa-admin-core strong{color:#f6d46f!important}
+#psaAdminPanel .psa-admin-orbit-visual{margin-top:10px!important}
+@media(max-width:699px){
+ #psaAdminPanel .psa-admin-heading{margin:4px 4px 14px!important}
+ #psaAdminPanel .psa-admin-heading h2{font-size:clamp(22px,6vw,29px)!important}
+ #psaAdminPanel .psa-admin-orbit-visual{height:clamp(380px,112vw,470px)!important}
+}
 </style>
 </body>
 </html>
