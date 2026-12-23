@@ -6753,5 +6753,18 @@ header.pdm-main-header.psa-header-v2 .psa-royal-mark small{display:none!importan
 }
 </style>
 
+
+<style id="psa-featured-services-home-only-v41">
+/* Featured services belong exclusively to the home/shop tab. */
+#shop:not(.active) > h2,
+#shop:not(.active) #psaServiceCatalog{
+  display:none!important;
+}
+#shop.active > h2,
+#shop.active #psaServiceCatalog{
+  display:block;
+}
+</style>
+
 </body>
 </html>
