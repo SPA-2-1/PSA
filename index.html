@@ -6190,5 +6190,44 @@ header.pdm-main-header.psa-header-v2 .psa-monogram small{
 }
 </style>
 
+
+<style id="psa-chat-obsidian-gold-v27">
+/* Replace the remaining purple neon styling in the community chat with PSA gold. */
+#chat .chatbox{
+  border:1.5px solid #c6a45b!important;
+  background:linear-gradient(145deg,#171614 0%,#29251d 55%,#0b0b0a 100%)!important;
+  box-shadow:inset 0 0 18px rgba(198,164,91,.09),0 5px 18px rgba(50,35,12,.08)!important;
+}
+#chat .message{
+  background:linear-gradient(120deg,#8c6b2f,#c6a45b)!important;
+  color:#171512!important;border:1px solid #e5cf91!important;
+  box-shadow:0 3px 10px rgba(125,91,35,.16)!important;
+}
+#chat .message b{color:#171512!important}
+#chat .chat-send-btn{
+  background:linear-gradient(135deg,#e5cf91,#b28a43)!important;
+  border:1px solid #a9823b!important;border-radius:17px!important;
+  box-shadow:0 3px 10px rgba(125,91,35,.16)!important;
+}
+#chat .chat-send-btn svg{stroke:#171512!important}
+#chat .psa-chat-switch button.active,
+#chat .psa-chat-switch button[aria-selected="true"]{
+  background:linear-gradient(145deg,#171717,#050505)!important;
+  color:#e1c98f!important;border:1px solid #c49a4b!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.12)!important;text-shadow:none!important;
+}
+#chat .psa-chat-switch button{ text-shadow:none!important; }
+#chat .psa-chat-switch button.active,
+#chat .psa-chat-switch button.active *{text-shadow:none!important}
+@media(max-width:699px){
+  nav.bottom.pdm-icon-nav > button.active img,
+  .bottom.pdm-icon-nav > button.active img,
+  .pdm-icon-nav > button.active img{
+    filter:brightness(0) saturate(100%) invert(82%) sepia(35%) saturate(510%) hue-rotate(2deg)!important;
+    -webkit-filter:brightness(0) saturate(100%) invert(82%) sepia(35%) saturate(510%) hue-rotate(2deg)!important;
+  }
+}
+</style>
+
 </body>
 </html>
