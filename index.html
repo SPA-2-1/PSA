@@ -12,9 +12,9 @@
 html,body{margin:0;background:#dcdcd9;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
 button,input,select{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
-#app{position:relative;top:0!important;max-width:430px;min-height:100vh;margin:0 auto!important;background:var(--bg);overflow:visible!important;padding-top:0!important;padding-bottom:110px;transform:none!important}
-html,body{margin:0!important;padding-top:0!important;scroll-behavior:auto!important;overflow-x:hidden}
-body{min-height:100vh;position:relative;top:0!important}
+#app{position:fixed!important;inset:0!important;top:0!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:100%;max-width:430px;height:100vh;height:100dvh;min-height:0;margin:0!important;background:var(--bg);overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;padding:0 0 calc(110px + env(safe-area-inset-bottom,0px))!important;overscroll-behavior-y:contain}
+html,body{margin:0!important;padding:0!important;min-height:100%;overflow:hidden!important;scroll-behavior:auto!important}
+body{position:relative;top:0!important;width:100%;height:100vh;height:100dvh}
 .screen{position:relative;top:0!important;margin-top:0!important;transform:none!important;scroll-margin-top:0}
 .screen{display:none;padding:0 16px 16px}
 .screen.on{display:block}
@@ -498,11 +498,11 @@ function go(id){
   }
   // Reset mọi tầng cuộn trên Safari/iOS khi đổi tab.
   const resetPSAScroll=()=>{
+    const app=document.getElementById('app');
+    if(app) app.scrollTo({top:0,left:0,behavior:'instant'});
     window.scrollTo(0,0);
     document.documentElement.scrollTop=0;
     document.body.scrollTop=0;
-    const app=document.getElementById('app');
-    if(app) app.scrollTop=0;
     const active=document.querySelector('.screen.on');
     if(active) active.scrollTop=0;
   };
