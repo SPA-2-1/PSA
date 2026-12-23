@@ -6933,7 +6933,34 @@ body.psa-admin-view #accountAdminTools.pdm-admin-orbit-card{
   const panel=document.createElement('section');
   panel.id='psaAdminPanel';
   panel.className='panel';
-  panel.innerHTML='<div class="psa-admin-heading"><h2>♛ Trung tâm quản trị</h2><p>Quản lý hệ thống, người dùng, sản phẩm và dịch vụ PSA.</p></div>';
+  panel.innerHTML=`
+  <div class="psa-admin-dashboard">
+   <div class="psa-admin-heading"><h2>♛ Trung tâm quản trị <span>Admin Panel</span></h2><p>Quản lý hệ thống, người dùng, sản phẩm và dịch vụ PSA.</p></div>
+   <div class="psa-admin-orbit-visual" aria-label="Các khu vực quản trị">
+    <button class="psa-admin-node node-top" onclick="adminSellerListings()"><i>▱</i><b>Quản lý sản phẩm</b></button>
+    <button class="psa-admin-node node-ul" onclick="adminCustomerDirectory()"><i>♙♙</i><b>Quản lý người dùng</b></button>
+    <button class="psa-admin-node node-ur" onclick="adminOrders()"><i>▤</i><b>Quản lý đơn hàng</b></button>
+    <button class="psa-admin-node node-left" onclick="adminSellerApplications()"><i>🎮</i><b>Game & dịch vụ</b></button>
+    <button class="psa-admin-node node-right" onclick="adminWalletTopups()"><i>▣</i><b>Quản lý nạp/rút</b></button>
+    <div class="psa-admin-core"><strong>♛</strong><b>PSA</b><span>Admin</span></div>
+    <button class="psa-admin-node node-bl" onclick="adminOrders()"><i>▥</i><b>Thống kê & Báo cáo</b></button>
+    <button class="psa-admin-node node-br" onclick="adminNotifications()"><i>✧</i><b>Sự kiện & Khuyến mãi</b></button>
+    <button class="psa-admin-node node-bottom" onclick="adminAiVideoSettings()"><i>⚙</i><b>Cài đặt hệ thống</b></button>
+   </div>
+   <div class="psa-admin-stats">
+    <div><b>♙</b><strong>—</strong><small>Người dùng</small></div>
+    <div><b>🛒</b><strong>—</strong><small>Đơn hàng</small></div>
+    <div><b>▤</b><strong>—</strong><small>Doanh thu</small></div>
+    <div><b class="online">⌁</b><strong>—</strong><small>Trực tuyến</small></div>
+   </div>
+   <h3 class="psa-admin-quick-title">🚀 Thao tác nhanh</h3>
+   <div class="psa-admin-quick">
+    <button onclick="adminSellerListings()"><b>⊕</b>Thêm sản phẩm</button>
+    <button onclick="adminOrders()"><b>▣</b>Duyệt đơn</button>
+    <button onclick="adminNotifications()"><b>⚑</b>Tạo sự kiện</button>
+    <button onclick="adminNotifications()"><b>♧</b>Gửi thông báo</button>
+   </div>
+  </div>`;
   document.body.insertBefore(panel,card);
   panel.appendChild(card);
  }
@@ -6975,6 +7002,46 @@ body:not(.psa-home-view) .banner.hero-banner{
 }
 /* Keep the chat switch near the header instead of inheriting stray top spacing. */
 #chat .psa-chat-switch{margin-top:0!important}
+</style>
+
+<style id="psa-admin-dashboard-reference-v46">
+#psaAdminPanel{padding:10px 12px 130px!important;background:transparent!important}
+#psaAdminPanel .psa-admin-dashboard{max-width:900px;margin:0 auto}
+#psaAdminPanel .psa-admin-heading{margin:10px 4px 16px!important;padding:0!important}
+#psaAdminPanel .psa-admin-heading h2{font-size:clamp(23px,6.4vw,34px)!important;line-height:1.12;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#psaAdminPanel .psa-admin-heading h2 span{font-size:12px;background:#171717;color:#f4d98e;border:1px solid #c69b48;border-radius:22px;padding:7px 12px}
+#psaAdminPanel .psa-admin-heading p{font-size:14px;line-height:1.5}
+#psaAdminPanel #accountAdminTools{display:none!important}
+#psaAdminPanel .psa-admin-orbit-visual{position:relative;height:clamp(390px,112vw,560px);max-height:560px;margin:12px -12px 20px;overflow:hidden;border-radius:26px;background:radial-gradient(ellipse at center,#4a3b20 0%,#171717 48%,#080808 72%);border:1px solid #cda64e;box-shadow:0 12px 30px #0003}
+#psaAdminPanel .psa-admin-orbit-visual:before{content:"";position:absolute;inset:12%;border:5px solid #d7ad4e;border-radius:50%;box-shadow:0 0 20px #e9b94f,inset 0 0 18px #e9b94f}
+#psaAdminPanel .psa-admin-orbit-visual:after{content:"";position:absolute;inset:21%;border:1px solid #d4a946;border-radius:50%;box-shadow:0 0 0 10px #c49b4022,0 0 25px #f4ca5d66}
+#psaAdminPanel .psa-admin-core{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:31%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#282019,#050505);border:5px double #edc85f;box-shadow:0 0 0 8px #d6a83d44,0 0 28px #f6c75a;color:white}
+#psaAdminPanel .psa-admin-core strong{font-size:clamp(30px,9vw,48px);color:#f6d46f;line-height:1}
+#psaAdminPanel .psa-admin-core b{font-size:clamp(22px,6vw,34px)}
+#psaAdminPanel .psa-admin-core span{font-size:clamp(16px,4.8vw,24px);font-weight:800;color:#f0c85a}
+#psaAdminPanel .psa-admin-node{position:absolute;z-index:3;width:25%;min-height:66px;padding:8px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:2px solid #d6a744;border-radius:22px;background:linear-gradient(145deg,#25221c,#050505);color:#fff;box-shadow:0 0 13px #e7b94d88;text-align:center}
+#psaAdminPanel .psa-admin-node i{font-style:normal;font-size:clamp(20px,6vw,34px);color:#f5d46f;line-height:1.1}
+#psaAdminPanel .psa-admin-node b{font-size:clamp(9px,2.8vw,14px);line-height:1.2}
+#psaAdminPanel .node-top{top:2%;left:37.5%}
+#psaAdminPanel .node-ul{top:18%;left:7%}
+#psaAdminPanel .node-ur{top:18%;right:7%}
+#psaAdminPanel .node-left{top:43%;left:1%}
+#psaAdminPanel .node-right{top:43%;right:1%}
+#psaAdminPanel .node-bl{bottom:18%;left:7%}
+#psaAdminPanel .node-br{bottom:18%;right:7%}
+#psaAdminPanel .node-bottom{bottom:2%;left:37.5%}
+#psaAdminPanel .psa-admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 24px}
+#psaAdminPanel .psa-admin-stats>div{min-width:0;padding:12px 4px;border-radius:17px;background:linear-gradient(145deg,#28231a,#080808);border:1px solid #cda64e;color:#fff;text-align:center;display:flex;flex-direction:column;gap:4px;box-shadow:0 5px 12px #0002}
+#psaAdminPanel .psa-admin-stats b{font-size:20px;color:#f5d46f}
+#psaAdminPanel .psa-admin-stats strong{font-size:clamp(13px,3.5vw,19px);color:#f4d36c;white-space:nowrap}
+#psaAdminPanel .psa-admin-stats small{font-size:clamp(9px,2.7vw,12px);color:#fff}
+#psaAdminPanel .psa-admin-stats .online{color:#51db8c}
+#psaAdminPanel .psa-admin-quick-title{font-size:22px;margin:0 0 12px;color:#171717}
+#psaAdminPanel .psa-admin-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 4px;border-radius:22px;background:#fff;border:1px solid #ddd7c9;box-shadow:0 6px 18px #0002}
+#psaAdminPanel .psa-admin-quick button{border:0;border-right:1px solid #ddd;background:transparent;color:#171717;font-weight:750;font-size:clamp(9px,2.8vw,13px);display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 2px}
+#psaAdminPanel .psa-admin-quick button:last-child{border:0}
+#psaAdminPanel .psa-admin-quick b{font-size:28px;color:#bd923d}
+@media(min-width:700px){#psaAdminPanel .psa-admin-orbit-visual{margin-left:0;margin-right:0}#psaAdminPanel .psa-admin-node{width:22%}}
 </style>
 </body>
 </html>
