@@ -6959,6 +6959,23 @@ body.psa-admin-view #accountAdminTools.pdm-admin-orbit-card{
  };
 })();
 </script>
+
+<style id="psa-chat-top-gap-fix-v45">
+/* Remove the hidden homepage hero's layout footprint on every secondary tab. */
+body:not(.psa-home-view)>.banner.hero-banner,
+body:not(.psa-home-view) .banner.hero-banner{
+ display:none!important;
+ height:0!important;min-height:0!important;max-height:0!important;
+ margin:0!important;padding:0!important;border:0!important;
+}
+/* Secondary panels start directly below the compact header. */
+#chat.panel,#find.panel,#account.panel,#support.panel,#psaAdminPanel.panel{
+ margin-top:0!important;
+ padding-top:8px!important;
+}
+/* Keep the chat switch near the header instead of inheriting stray top spacing. */
+#chat .psa-chat-switch{margin-top:0!important}
+</style>
 </body>
 </html>
 
