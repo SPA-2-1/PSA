@@ -182,6 +182,10 @@ button{border:0;background:none;padding:0;cursor:pointer}
 .admgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .admtile{background:#fff;border:1px solid #e0cf9f;border-radius:14px;padding:14px 10px;font-weight:700;font-size:13px;color:#111;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .admtile:hover{background:#fbf7ea}
+.rowi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
+.rowi:last-child{border-bottom:0}
+.mini{border:1px solid #c9a24a;border-radius:999px;padding:4px 10px;font-size:12px;background:#fff;white-space:nowrap}
+.fld textarea,.fld select{min-height:34px;border:1px solid #d6d6d6;border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;background:#fff;color:#111}
 </style>
 </head>
 <body>
@@ -309,10 +313,7 @@ button{border:0;background:none;padding:0;cursor:pointer}
   </div>
 </section>
 
-<section class="screen" id="s-spend"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1">💼 Chi tiêu &amp; Mục tiêu</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
 <section class="screen" id="s-admin"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1">👑 Quản trị</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
-<section class="screen" id="s-fish"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1">🎣 Game câu cá</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
-<section class="screen" id="s-survival"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1">🔫 PHATS Survival</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
 
 </div>
 
@@ -372,6 +373,7 @@ button{border:0;background:none;padding:0;cursor:pointer}
   <div class="card"><b style="font-size:13px">Lịch sử nạp (trên thiết bị)</b><div id="tpHist" class="muted" style="font-size:12px;margin-top:6px">Chưa có.</div></div>
 </section>
 
+<section class="screen" id="s-feature"></section>
 <section class="screen" id="s-generic"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1" id="genTitle"></h2><p class="sub">Mục này đang được dựng theo thiết kế Obsidian Gold. Nội dung sẽ có ở bản tiếp theo.</p></section>
 <nav class="tabbar" id="tabbar"></nav>
 
@@ -468,10 +470,11 @@ function renderTabs(){
 
 /* navigation */
 function go(id){
-  const known=ROUTES.find(r=>r[0]===id);
   $$('.screen').forEach(x=>x.classList.remove('on'));
   const sec=document.getElementById('s-'+id);
-  if(sec){sec.classList.add('on')}else{$('#genTitle').textContent=known?known[1]:'PSA';document.getElementById('s-generic').classList.add('on')}
+  if(FEATURES[id]){renderFeature(id);$('#s-feature').classList.add('on')}
+  else if(sec){sec.classList.add('on')}
+  else{$('#genTitle').textContent=(ROUTES.find(r=>r[0]===id)||[0,'PSA'])[1];document.getElementById('s-generic').classList.add('on')}
   window.scrollTo(0,0);
   closeMenu();
   renderTabs();
@@ -582,6 +585,64 @@ const _go=go;
 go=function(id){ if(id==='topup')tpHist(); _go(id); };
 const sess=localStorage.getItem(SESS_KEY);
 if(sess){ $$('.hdr').forEach(()=>{}); }
+
+const FEATURES={"fish":{"t":"Game câu cá","d":"Thả cần để bắt cá. Mỗi con cá cho điểm."},"ai-video": {"t": "PHATS AI VIDEO", "d": "Mô tả video bạn muốn. Hệ thống tạo video và gửi lại.", "note": "Tạo video AI cần dịch vụ máy chủ. Yêu cầu được ghi nhận và xử lý sau.", "fields": [{"k": "prompt", "l": "Mô tả video", "tag": "textarea"}, {"k": "sec", "l": "Độ dài (giây)", "type": "number"}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu của bạn", "st": "Chờ xử lý", "primary": "prompt"}, "community": {"t": "Cộng đồng", "d": "Đăng bài và xem bài trong cộng đồng PDM.", "fields": [{"k": "text", "l": "Nội dung bài", "tag": "textarea"}], "btn": "Đăng bài", "listT": "Bài bạn đã đăng", "primary": "text", "note": "Bài đăng hiện lưu trên thiết bị. Chia sẻ với mọi người cần máy chủ."}, "friends": {"t": "Bạn bè của tôi", "d": "Danh sách bạn bè.", "fields": [{"k": "name", "l": "Tên người chơi"}], "btn": "Thêm bạn", "listT": "Bạn bè", "primary": "name"}, "friend-req": {"t": "Lời mời kết bạn", "d": "Ghi lại lời mời bạn đã gửi hoặc nhận.", "fields": [{"k": "name", "l": "Tên người chơi"}, {"k": "dir", "l": "Loại", "tag": "select", "opts": ["Tôi gửi", "Tôi nhận"]}], "btn": "Ghi lời mời", "listT": "Lời mời", "primary": "name", "secondary": "dir"}, "chat-tps": {"t": "Chat TPS", "d": "Ghi chú trao đổi của nhóm TPS.", "fields": [{"k": "text", "l": "Tin nhắn", "tag": "textarea"}], "btn": "Lưu", "listT": "Tin nhắn", "primary": "text"}, "spend": {"t": "Quản lý chi tiêu & mục tiêu", "d": "Ghi thu chi và theo dõi số dư của bạn.", "fields": [{"k": "amount", "l": "Số tiền (₫)", "type": "number"}, {"k": "type", "l": "Loại", "tag": "select", "opts": ["Chi tiêu", "Thu nhập"]}, {"k": "cat", "l": "Danh mục"}, {"k": "note", "l": "Ghi chú"}], "btn": "Lưu giao dịch", "listT": "Giao dịch", "primary": "cat", "secondary": "note", "amountKey": "amount", "sumKey": "type"}, "survival": {"t": "PHATS SURVIVAL", "d": "Tạo đội chơi. Vào trận cần máy chủ game.", "note": "Vào trận và xếp hạng cần máy chủ game. Đội bạn tạo được lưu trên thiết bị.", "fields": [{"k": "team", "l": "Tên đội"}, {"k": "mode", "l": "Chế độ", "tag": "select", "opts": ["Solo", "Đội 2", "Đội 4"]}], "btn": "Tạo đội", "listT": "Đội của bạn", "primary": "team", "secondary": "mode"}, "game-lib": {"t": "Kho game của tôi", "d": "Các game bạn đang chơi.", "fields": [{"k": "name", "l": "Tên game"}, {"k": "hours", "l": "Số giờ đã chơi", "type": "number"}], "btn": "Thêm game", "listT": "Game của bạn", "primary": "name", "secondary": "hours"}, "ai-image": {"t": "Tạo ảnh AI", "d": "Mô tả ảnh bạn muốn.", "note": "Tạo ảnh AI cần dịch vụ máy chủ. Yêu cầu được ghi nhận.", "fields": [{"k": "prompt", "l": "Mô tả ảnh", "tag": "textarea"}, {"k": "size", "l": "Kích thước", "tag": "select", "opts": ["1024×1024", "1920×1080", "1080×1920"]}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu tạo ảnh", "st": "Chờ xử lý", "primary": "prompt", "secondary": "size"}, "travel": {"t": "PHATS TREVAL", "d": "Yêu cầu đặt vé và tour du lịch.", "fields": [{"k": "from", "l": "Điểm đi"}, {"k": "to", "l": "Điểm đến"}, {"k": "date", "l": "Ngày đi", "type": "date"}], "btn": "Gửi yêu cầu đặt", "listT": "Yêu cầu đặt", "st": "Chờ xác nhận", "primary": "to", "secondary": "from"}, "membership": {"t": "PHATS MEMBERSHIP", "d": "Chọn gói thành viên để nhận ưu đãi.", "static": [["Gói Tiêu chuẩn", "Giảm 5% dịch vụ"], ["Gói VIP Pro", "Giảm 15%, ưu tiên hỗ trợ"]], "fields": [{"k": "plan", "l": "Chọn gói", "tag": "select", "opts": ["Tiêu chuẩn", "VIP Pro"]}], "btn": "Đăng ký gói", "listT": "Gói đã chọn", "st": "Chờ thanh toán", "primary": "plan"}, "lang": {"t": "Học tiếng Trung / Hàn", "d": "Đăng ký lớp học.", "fields": [{"k": "lang", "l": "Ngôn ngữ", "tag": "select", "opts": ["Tiếng Trung", "Tiếng Hàn"]}, {"k": "level", "l": "Trình độ", "tag": "select", "opts": ["Cơ bản", "Trung cấp", "Nâng cao"]}], "btn": "Đăng ký học", "listT": "Lớp đã đăng ký", "st": "Chờ xếp lớp", "primary": "lang", "secondary": "level"}, "trading": {"t": "PHATS AI TRADING", "d": "Không phải tư vấn đầu tư. Hãy cân nhắc rủi ro trước khi giao dịch.", "note": "Giao dịch tự động cần kết nối sàn và máy chủ. Trang này chỉ ghi nhận yêu cầu.", "fields": [{"k": "cap", "l": "Vốn dự kiến (₫)", "type": "number"}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu", "st": "Chờ xem xét", "primary": "cap"}, "capcut": {"t": "Các mẫu CapCut", "d": "Chọn mẫu video để dùng trong CapCut.", "static": [["Mẫu tin tức", "Nhịp nhanh, chữ lớn"], ["Mẫu sản phẩm", "Zoom và chuyển cảnh mượt"], ["Mẫu lời chúc", "Nhạc nhẹ, chữ mềm"]], "fields": [{"k": "pick", "l": "Mẫu muốn lấy", "tag": "select", "opts": ["Mẫu tin tức", "Mẫu sản phẩm", "Mẫu lời chúc"]}], "btn": "Yêu cầu mẫu", "listT": "Yêu cầu", "st": "Đã gửi", "primary": "pick"}, "finance": {"t": "Tài chính", "d": "Tính số tiền cần tiết kiệm mỗi tháng để đạt mục tiêu.", "fields": [{"k": "goal", "l": "Mục tiêu (₫)", "type": "number"}, {"k": "now", "l": "Đã có (₫)", "type": "number"}, {"k": "months", "l": "Số tháng", "type": "number"}], "btn": "Tính", "calc": 1}, "music": {"t": "Âm nhạc", "d": "Danh sách nhạc yêu thích.", "fields": [{"k": "song", "l": "Tên bài hát"}, {"k": "artist", "l": "Ca sĩ"}], "btn": "Thêm", "listT": "Bài hát", "primary": "song", "secondary": "artist"}, "ai-code": {"t": "AI viết code", "d": "Mô tả việc bạn cần viết code.", "note": "Viết code bằng AI cần dịch vụ máy chủ. Yêu cầu được ghi nhận.", "fields": [{"k": "task", "l": "Yêu cầu", "tag": "textarea"}, {"k": "lang", "l": "Ngôn ngữ", "tag": "select", "opts": ["JavaScript", "Python", "Khác"]}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu", "st": "Chờ xử lý", "primary": "task", "secondary": "lang"}, "mmo": {"t": "Kiếm tiền với MMO", "d": "Checklist bắt đầu kiếm tiền online.", "static": [["Bước 1", "Chọn một kênh và đặt mục tiêu thu nhập"], ["Bước 2", "Thử 3 nguồn trong 30 ngày, đo kết quả"], ["Bước 3", "Ghi chi phí và doanh thu mỗi tuần"]], "fields": [{"k": "step", "l": "Bước đã làm"}], "btn": "Đánh dấu", "listT": "Tiến độ", "primary": "step"}, "web": {"t": "Thiết kế Website", "d": "Gửi yêu cầu thiết kế website.", "fields": [{"k": "biz", "l": "Tên doanh nghiệp"}, {"k": "need", "l": "Nhu cầu", "tag": "textarea"}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu", "st": "Chờ báo giá", "primary": "biz", "secondary": "need"}, "cooking": {"t": "Học nấu ăn", "d": "Công thức món ăn. Ghi lại món bạn đã nấu.", "static": [["Cơm chiên trứng", "10 phút · 2 người"], ["Canh chua", "30 phút · 4 người"], ["Gà xào sả ớt", "25 phút · 3 người"]], "fields": [{"k": "dish", "l": "Món đã nấu", "tag": "select", "opts": ["Cơm chiên trứng", "Canh chua", "Gà xào sả ớt"]}], "btn": "Ghi lại", "listT": "Món đã nấu", "primary": "dish"}, "booking": {"t": "Booking", "d": "Yêu cầu đặt vé máy bay hoặc khách sạn.", "fields": [{"k": "type", "l": "Loại", "tag": "select", "opts": ["Vé máy bay", "Khách sạn"]}, {"k": "detail", "l": "Chi tiết", "tag": "textarea"}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu", "st": "Chờ xác nhận", "primary": "type", "secondary": "detail"}, "social": {"t": "Quản lý mạng xã hội", "d": "Lên lịch nội dung đăng.", "fields": [{"k": "post", "l": "Nội dung"}, {"k": "date", "l": "Ngày đăng", "type": "date"}], "btn": "Lên lịch", "listT": "Lịch đăng", "primary": "post", "secondary": "date"}};
+
+/* ===== Các mục trong menu: màn hình dùng chung ===== */
+const FISH_NAMES=[['Cá rô',10],['Cá chép',20],['Cá vàng',35],['Cá lóc',50],['Cá hiếm',100]];
+function featList(id){try{return JSON.parse(localStorage.getItem('psa_f_'+id)||'[]')}catch(e){return[]}}
+function featSave(id,l){localStorage.setItem('psa_f_'+id,JSON.stringify(l))}
+function renderFeature(id){
+  const F=FEATURES[id], sec=$('#s-feature');
+  if(id==='fish')return renderFish(sec);
+  const items=featList(id);
+  const fields=(F.fields||[]).map(f=>{
+    const at=`name="${f.k}" id="ff_${f.k}"`;
+    const ctl=f.tag==='textarea'?`<textarea ${at} rows="3"></textarea>`:f.tag==='select'?`<select ${at}>${f.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input ${at} type="${f.type||'text'}">`;
+    return `<label class="fld">${esc(f.l)}${ctl}</label>`;
+  }).join('');
+  const stat=(F.static||[]).map(x=>`<div class="rowi"><b>${esc(x[0])}</b><span class="muted">${esc(x[1])}</span></div>`).join('');
+  let sumLine='';
+  if(F.amountKey){const tot=items.reduce((a,x)=>a+(x.type==='Thu nhập'?1:-1)*Number(x.amount||0),0);sumLine=`<div class="rowi"><b>Số dư ghi nhận</b><b>${tot.toLocaleString('vi-VN')} ₫</b></div>`}
+  const list=items.map((x,i)=>`<div class="rowi"><div><b>${esc(x[F.primary]||'Mục')}</b>${F.secondary&&x[F.secondary]?`<div class="muted" style="font-size:12px">${esc(x[F.secondary])}${F.amountKey?' · '+Number(x[F.amountKey]).toLocaleString('vi-VN')+' ₫':''}</div>`:(F.amountKey?`<div class="muted" style="font-size:12px">${Number(x[F.amountKey]).toLocaleString('vi-VN')} ₫</div>`:'')}<div class="muted" style="font-size:11px">${x.st?esc(x.st)+' · ':''}${new Date(x.d).toLocaleDateString('vi-VN')}</div></div><button class="mini" data-fdel="${i}">Xóa</button></div>`).join('')||'<p class="muted" style="margin:6px 0">Chưa có mục nào.</p>';
+  sec.innerHTML=`<header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header>
+  <h2 class="h1">${esc(F.t)}</h2><p class="sub">${esc(F.d)}</p>
+  ${F.note?`<div class="card"><p class="muted" style="margin:0;font-size:12px">${esc(F.note)}</p></div>`:''}
+  ${F.fields?`<form class="card" id="ffForm">${fields}<button class="gold" type="submit" style="width:100%;margin-top:6px">${esc(F.btn||'Lưu')}</button><div id="ffRes" style="margin-top:8px;font-size:13px"></div></form>`:''}
+  ${stat?`<div class="card">${stat}</div>`:''}
+  ${F.calc?'':`<div class="card"><b style="font-size:13px">${esc(F.listT||'Đã lưu')}</b>${sumLine}<div style="margin-top:6px">${list}</div></div>`}`;
+  const form=$('#ffForm');
+  if(form)form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v={};(F.fields||[]).forEach(f=>{v[f.k]=(form.elements[f.k]||{}).value||''});
+    if(F.calc){
+      const goal=Number(v.goal),now=Number(v.now)||0,m=Number(v.months);
+      if(!(goal>0)||!(m>0))return toast('Nhập mục tiêu và số tháng');
+      const need=Math.max(0,goal-now);
+      $('#ffRes').innerHTML=`Cần tiết kiệm mỗi tháng: <b>${Math.ceil(need/m).toLocaleString('vi-VN')} ₫</b>`;return;
+    }
+    if(!v[F.primary]&&!(F.primary==='type'))return toast('Vui lòng nhập thông tin còn thiếu');
+    const l=featList(id);l.push(Object.assign({},v,{st:F.st||'',d:Date.now()}));featSave(id,l);
+    toast('Đã lưu');renderFeature(id);
+  });
+  sec.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=()=>{const l=featList(id);l.splice(+b.dataset.fdel,1);featSave(id,l);renderFeature(id)});
+}
+function renderFish(sec){
+  const f=JSON.parse(localStorage.getItem('psa_fish')||'{"pts":0,"n":0,"log":[]}');
+  sec.innerHTML=`<header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header>
+  <h2 class="h1">Game câu cá</h2><p class="sub">Thả cần để bắt cá. Mỗi con cá cho điểm.</p>
+  <div class="card rowi"><div><b>${f.pts}</b> <span class="muted">điểm</span></div><div><b>${f.n}</b> <span class="muted">con đã câu</span></div></div>
+  <div class="card"><button class="gold" id="castBtn" style="width:100%">Thả cần</button><p id="castRes" style="margin:10px 0 0;font-size:14px;min-height:20px"></p></div>
+  <div class="card"><b style="font-size:13px">Nhật ký</b><div style="margin-top:6px">${f.log.slice(0,8).map(x=>`<div class="rowi"><span>${esc(x.n)}</span><span class="muted">+${x.p}</span></div>`).join('')||'<p class="muted">Chưa câu được cá nào.</p>'}</div></div>`;
+  $('#castBtn').onclick=()=>{
+    const r=$('#castRes');
+    if(Math.random()<0.18){r.textContent='Cá tuột mất rồi, thử lại nhé.';return}
+    const k=Math.floor(Math.random()*FISH_NAMES.length),[n,p]=FISH_NAMES[k];
+    f.pts+=p;f.n++;f.log.unshift({n,p});f.log=f.log.slice(0,30);
+    localStorage.setItem('psa_fish',JSON.stringify(f));
+    r.textContent=`Câu được ${n}! +${p} điểm`;renderFish(sec);$('#castRes').textContent=`Câu được ${n}! +${p} điểm`;
+  };
+}
 
 renderShop(); renderChat(); renderTeam(); renderSupport(); renderReels();
 go((location.hash||'#shop').slice(1)||'shop');
