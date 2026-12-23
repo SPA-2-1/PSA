@@ -6702,5 +6702,56 @@ header.pdm-main-header.psa-header-v2 .psa-royal-mark small{display:none!importan
 }
 </style>
 
+
+<style id="psa-bottom-nav-hard-height-fix-v40">
+/* Hard cap the floating tab bar height; safe-area padding was making it visually oversized. */
+@media(max-width:699px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+  html{scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+  nav.bottom.pdm-icon-nav,
+  .bottom.pdm-icon-nav{
+    position:fixed!important;
+    top:auto!important;
+    left:14px!important;right:14px!important;
+    bottom:calc(2px + env(safe-area-inset-bottom))!important;
+    width:auto!important;max-width:calc(100vw - 28px)!important;
+    height:56px!important;min-height:56px!important;max-height:56px!important;
+    padding:2px 5px!important;
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:center!important;gap:1px!important;
+    border-radius:22px!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+  }
+  nav.bottom.pdm-icon-nav>button,
+  .bottom.pdm-icon-nav>button{
+    height:48px!important;min-height:48px!important;max-height:48px!important;
+    min-width:0!important;width:100%!important;
+    padding:2px 0!important;margin:0!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    gap:1px!important;border-radius:17px!important;
+    box-sizing:border-box!important;overflow:hidden!important;
+  }
+  nav.bottom.pdm-icon-nav>button img,
+  .bottom.pdm-icon-nav>button img{
+    width:18px!important;height:18px!important;
+    min-width:18px!important;min-height:18px!important;
+    max-width:18px!important;max-height:18px!important;
+    object-fit:contain!important;flex:0 0 18px!important;
+  }
+  nav.bottom.pdm-icon-nav>button span,
+  .bottom.pdm-icon-nav>button span{
+    display:block!important;margin:0!important;padding:0!important;
+    font-size:9px!important;line-height:10px!important;
+    white-space:nowrap!important;
+  }
+  #shop.panel,#shop.panel.active{
+    padding-bottom:calc(260px + env(safe-area-inset-bottom))!important;
+  }
+}
+</style>
+
 </body>
 </html>
