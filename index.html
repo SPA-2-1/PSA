@@ -172,6 +172,27 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
 
 /* vương miện & khung ẩn */
 .hidden{display:none!important}
+
+/* tinh chỉnh bản gọn */
+.ico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:rgba(217,182,92,.1);border:1px solid var(--line);color:var(--gold);flex:none;vertical-align:middle;font-style:normal}
+.ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qtile .ico,.card .ico{margin:0 auto 6px}
+.menurow{justify-content:flex-start;gap:10px}
+.menurow>span{margin-left:auto}
+.menurow .ico{margin-right:2px}
+.hero2{padding:14px 16px;margin-bottom:12px}
+.hero2 .big{margin:8px 0 6px;font-size:34px}
+.hero2 p{max-width:100%;margin-bottom:8px;font-size:12.5px}
+.hero2 ul{max-width:100%;margin:4px 0 10px}
+.hero2 .btns{max-width:100%}
+.hero2 .tagline{max-width:100%;font-size:9px}
+.sc{min-height:118px;padding:14px}
+.sc .ar{left:auto;right:12px;bottom:12px}
+.sc p{max-width:82%}
+.sc h3{max-width:82%}
+.svc{gap:10px}
+.card.menu,.card.menu{padding:2px 14px}
+.qtile{min-height:76px;padding:12px 6px}
 </style>
 </head>
 <body>
@@ -196,7 +217,7 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
       <li><svg viewBox="0 0 24 24"><path d="M8 6L2 12l6 6M16 6l6 6-6 6M14 4l-4 16" stroke="url(#gG)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Thiết kế &amp; phát triển Website</li>
     </ul>
     <div class="btns"><button class="gold" data-toast="Đang mở danh mục dịch vụ">Khám phá dịch vụ →</button><button class="btn2" data-toast="Đăng ký cần máy chủ xác thực">Đăng ký tài khoản</button></div>
-    <img class="art" src="assets/3d/crown.png" alt="Vương miện PSA 3D">
+    
   </div>
   <h2 class="h1">Dịch vụ nổi bật</h2>
   <div class="row" style="margin:12px 0"><label class="search"><span style="color:var(--mut);display:grid"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="shopQ" placeholder="Tìm dịch vụ, sản phẩm..."></label><button class="hbtn" style="width:54px;height:54px" data-toast="Chế độ xem lưới">▦</button></div>
@@ -240,20 +261,20 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
   <div class="card" style="padding:12px 16px"><div class="row" style="justify-content:space-between"><b>Lv. 88</b><span class="muted" style="font-size:13px">EXP: 680.000 / 1.000.000</span></div><div style="height:8px;background:#e6e6e3;border-radius:8px;margin-top:8px;overflow:hidden"><i style="display:block;width:68%;height:100%;background:linear-gradient(90deg,#f3dc92,#c6a45b)"></i></div></div>
   <div class="card dark row" style="justify-content:space-between"><div><div style="color:#bbb;font-size:14px">Số dư ví</div><b id="balance" style="font-size:24px;color:var(--gold2)">2.500.000 đ</b></div><button class="gold sm" data-go="topup">＋ Nạp tiền</button></div>
   <div class="svc" style="grid-template-columns:repeat(4,1fr);gap:8px">
-    <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Lịch sử giao dịch">📋<br>Lịch sử giao dịch</button>
-    <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Đơn hàng của bạn">📦<br>Đơn hàng</button>
-    <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Kho vật phẩm">👜<br>Kho vật phẩm</button>
-    <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Mã giảm giá">🎟<br>Mã giảm giá</button>
+    <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Lịch sử giao dịch"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8 12h8M8 16h5"/></svg></i><br>Lịch sử giao dịch</button>
+    <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Đơn hàng của bạn"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/></svg></i><br>Đơn hàng</button>
+    <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Kho vật phẩm"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></i><br>Kho vật phẩm</button>
+    <button class="card" style="margin:0;padding:12px 4px;text-align:center;font-size:12px" data-toast="Mã giảm giá"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></i><br>Mã giảm giá</button>
   </div>
   <div class="card" style="padding:4px 16px;margin-top:14px">
-    <button class="menurow" data-go="spend">🎯 Mục tiêu cá nhân <span>›</span></button>
-    <button class="menurow" data-go="spend">💼 Quản lý chi tiêu <span>›</span></button>
-    <button class="menurow" data-toast="Bảo mật đã xác thực">🛡 Bảo mật tài khoản <span class="ok">✔ Đã xác thực ›</span></button>
-    <button class="menurow" data-toast="Cài đặt tài khoản">⚙ Cài đặt tài khoản <span>›</span></button>
-    <button class="menurow" data-go="support">🎧 Hỗ trợ &amp; Khiếu nại <span>›</span></button>
-    <button class="menurow" data-toast="PSA - nền tảng dịch vụ số">ⓘ Về PSA <span>›</span></button>
+    <button class="menurow" data-go="spend"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></i> Mục tiêu cá nhân <span>›</span></button>
+    <button class="menurow" data-go="spend"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg></i> Quản lý chi tiêu <span>›</span></button>
+    <button class="menurow" data-toast="Bảo mật đã xác thực"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i> Bảo mật tài khoản <span class="ok">✔ Đã xác thực ›</span></button>
+    <button class="menurow" data-toast="Cài đặt tài khoản"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></i> Cài đặt tài khoản <span>›</span></button>
+    <button class="menurow" data-go="support"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></i> Hỗ trợ &amp; Khiếu nại <span>›</span></button>
+    <button class="menurow" data-toast="PSA - nền tảng dịch vụ số"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i> Về PSA <span>›</span></button>
   </div>
-  <button class="card" style="width:100%;text-align:center;font-weight:700;border:1px solid var(--gold);margin-top:6px" data-toast="Đăng xuất cần máy chủ xác thực">⎆ Đăng xuất</button>
+  <button class="card" style="width:100%;text-align:center;font-weight:700;border:1px solid var(--gold);margin-top:6px" data-toast="Đăng xuất cần máy chủ xác thực"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M14 8l4 4-4 4M18 12H9"/></svg></i> Đăng xuất</button>
 </section>
 
 <!-- ===== HỖ TRỢ ===== -->
@@ -262,14 +283,14 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
   <h2 class="h1">Hỗ trợ khách hàng</h2>
   <p class="sub">Giải đáp thắc mắc, hỗ trợ giao dịch và kỹ thuật 24/7.</p>
   <div class="svc" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;align-items:stretch">
-    <button class="qtile" data-toast="Chat trực tiếp cần máy chủ">💬<br>Chat trực tiếp</button>
-    <button class="qtile" data-toast="Tạo yêu cầu cần máy chủ">🎫<br>Tạo yêu cầu</button>
-    <button class="qtile" data-toast="Hướng dẫn đang được cập nhật">📖<br>Hướng dẫn</button>
-    <button class="qtile" data-toast="Câu hỏi thường gặp đang được cập nhật">❓<br>FAQ</button>
+    <button class="qtile" data-toast="Chat trực tiếp cần máy chủ"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></i><br>Chat trực tiếp</button>
+    <button class="qtile" data-toast="Tạo yêu cầu cần máy chủ"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M9 7v10"/></svg></i><br>Tạo yêu cầu</button>
+    <button class="qtile" data-toast="Hướng dẫn đang được cập nhật"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></i><br>Hướng dẫn</button>
+    <button class="qtile" data-toast="Câu hỏi thường gặp đang được cập nhật"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></i><br>FAQ</button>
   </div>
   <h3 style="margin:10px 0">Chọn chủ đề hỗ trợ</h3>
   <div class="svc" id="topics"></div>
-  <div class="card dark row" style="justify-content:space-between;margin-top:14px"><div><b style="font-size:20px">Hỗ trợ <span style="color:var(--gold2)">24/7</span></b><div style="color:#bbb;font-size:14px">● Đội ngũ luôn sẵn sàng hỗ trợ bạn</div></div><span style="font-size:36px">🎧</span></div>
+  <div class="card dark row" style="justify-content:space-between;margin-top:14px"><div><b style="font-size:20px">Hỗ trợ <span style="color:var(--gold2)">24/7</span></b><div style="color:#bbb;font-size:14px">● Đội ngũ luôn sẵn sàng hỗ trợ bạn</div></div><span style="font-size:36px"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></i></span></div>
   <h3 style="margin:10px 0">Liên hệ nhanh</h3>
   <div class="svc" style="grid-template-columns:1fr 1fr;gap:10px"><button class="qtile light" data-toast="Mở Zalo hỗ trợ"><b>Zalo</b><br><small class="muted">Chat qua Zalo</small></button><button class="qtile light" data-toast="Mở Messenger hỗ trợ"><b>Messenger</b><br><small class="muted">Chat qua Facebook</small></button><button class="qtile light" data-toast="Mở Telegram hỗ trợ"><b>Telegram</b><br><small class="muted">Nhận hỗ trợ nhanh</small></button><button class="qtile light" data-toast="Email: support@psa.vn"><b>Email</b><br><small class="muted">support@psa.vn</small></button></div>
 </section>
@@ -418,7 +439,7 @@ const ART={
 };
 const ARTKEYS=['tai','mmo','book','web'];
 function drawSvc(q){
-  $('#svc').innerHTML=SVC.map((x,i)=>({x,i})).filter(o=>o.x.t.toLowerCase().includes(q.toLowerCase())).map(o=>`<button class="sc ${o.x.dk?'dk':''}" data-toast="Mở ${esc(o.x.t)}"><h3>${esc(o.x.t)}</h3><p>${esc(o.x.d)}</p><span class="ar">→</span><span class="ic">${ART[ARTKEYS[o.i]]}</span></button>`).join('');
+  $('#svc').innerHTML=SVC.map((x,i)=>({x,i})).filter(o=>o.x.t.toLowerCase().includes(q.toLowerCase())).map(o=>`<button class="sc ${o.x.dk?'dk':''}" data-toast="Mở ${esc(o.x.t)}"><h3>${esc(o.x.t)}</h3><p>${esc(o.x.d)}</p><span class="ar">→</span></button>`).join('');
 }
 function renderChat(){
   const box=$('#chatBox');
