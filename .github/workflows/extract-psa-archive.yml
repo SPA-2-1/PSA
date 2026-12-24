@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           archive=""
-          for candidate in PSA-v4-features.zip PSA-v3-backend.zip PSA-polished.zip PSA-code.zip PSA-screens.zip; do
+          for candidate in PSA-v5-fixes.zip PSA-v4-features.zip PSA-v3-backend.zip PSA-polished.zip PSA-code.zip PSA-screens.zip; do
             if [ -f "$candidate" ]; then
               archive="$candidate"
               break
