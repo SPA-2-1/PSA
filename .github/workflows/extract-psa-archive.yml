@@ -1,8 +1,11 @@
-name: Extract and publish PSA archive # supports PSA-v4-features.zip
+name: Extract and publish PSA archive
 
 on:
   push:
     branches: [main]
+    paths:
+      - "PSA-*.zip"
+      - ".github/workflows/extract-psa-archive.yml"
   workflow_dispatch:
 
 permissions:
@@ -22,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           archive=""
-          for candidate in PSA-v6-design.zip PSA-v5-fixes.zip PSA-v4-features.zip PSA-v3-backend.zip PSA-polished.zip PSA-code.zip PSA-screens.zip; do
+          for candidate in PSA-v7-compact.zip PSA-v6-design.zip PSA-v5-fixes.zip PSA-v4-features.zip PSA-v3-backend.zip PSA-polished.zip PSA-code.zip PSA-screens.zip; do
             if [ -f "$candidate" ]; then
               archive="$candidate"
               break
@@ -30,8 +33,8 @@ jobs:
           done
 
           if [ -z "$archive" ]; then
-            echo "No supported PSA archive found; nothing to extract."
-            exit 0
+            echo "::error::No supported PSA archive found in repository root."
+            exit 1
           fi
 
           mkdir -p .psa-extract
@@ -41,6 +44,12 @@ jobs:
             source_dir=".psa-extract/PSA"
           else
             source_dir=".psa-extract"
+          fi
+
+          if [ ! -f "$source_dir/index.html" ]; then
+            echo "::error::Archive does not contain index.html at its root (or inside PSA/)."
+            find .psa-extract -maxdepth 3 -type f | head -80
+            exit 1
           fi
 
           cp -a "$source_dir"/. .
@@ -57,5 +66,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Extract latest PSA archive and publish updated site"
+          git commit -m "Extract PSA v7 compact archive and publish updated site"
           git push
