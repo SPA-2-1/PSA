@@ -3318,20 +3318,10 @@ function openTab(id,btn){
  document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
  const panel=document.getElementById(id);if(!panel)return;
  panel.classList.add("active");
- if(id!=="shop"){
-  /* Release fixed viewport state left by the iPhone home-screen scroll lock. */
-  document.documentElement.classList.remove("psa-home-locked");
-  document.body.classList.remove("psa-admin-view");
-  ["position","inset","width","top","height","min-height","overflow","overflow-y"].forEach(k=>document.body.style.removeProperty(k));
-  document.documentElement.style.removeProperty("height");
-  document.documentElement.style.removeProperty("overflow");
-  panel.style.removeProperty("top");panel.style.removeProperty("transform");
-  panel.style.removeProperty("position");panel.style.removeProperty("margin-top");
- }
  document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("active"));
  if(btn)btn.classList.add("active");
  else {const idx=["shop","chat","find","profile","wallet"].indexOf(id);if(idx>=0&&document.querySelectorAll(".bottom button")[idx])document.querySelectorAll(".bottom button")[idx].classList.add("active");}
- window.scrollTo({top:0,left:0,behavior:"auto"});
+ window.scrollTo(0,0);
  if(id==="wallet") loadWallet();
  if(id==="spa-topup"&&window.spaLoadTopupBalance)window.spaLoadTopupBalance();
 }
@@ -7588,14 +7578,6 @@ body.psa-admin-view .banner.hero-banner{display:none!important;height:0!importan
 })();
 </script>
 
-
-<style id="psa-inner-tabs-top-alignment-v50">
-@media(max-width:699px){
- .panel.active:not(#shop){position:relative!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important;float:none!important;clear:both!important;display:block!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0 auto!important;padding:12px 14px calc(118px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;align-self:flex-start!important;overflow:visible!important;visibility:visible!important}
- .panel.active:not(#shop)>.pdm-social-head:first-child{margin-top:0!important}
- .panel.active:not(#shop) textarea{max-width:100%!important;box-sizing:border-box!important}
-}
-</style>
 </body>
 </html>
 

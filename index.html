@@ -12,10 +12,7 @@
 html,body{margin:0;background:#dcdcd9;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
 button,input,select{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
-#app{position:fixed!important;inset:0!important;top:0!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:100%;max-width:430px;height:100vh;height:100dvh;min-height:0;margin:0!important;background:var(--bg);overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;padding:0 0 calc(110px + env(safe-area-inset-bottom,0px))!important;overscroll-behavior-y:contain}
-html,body{margin:0!important;padding:0!important;min-height:100%;overflow:hidden!important;scroll-behavior:auto!important}
-body{position:relative;top:0!important;width:100%;height:100vh;height:100dvh}
-.screen{position:relative;top:0!important;margin-top:0!important;transform:none!important;scroll-margin-top:0}
+#app{position:relative;max-width:430px;min-height:100vh;margin:0 auto;background:var(--bg);overflow:hidden;padding-bottom:110px}
 .screen{display:none;padding:0 16px 16px}
 .screen.on{display:block}
 /* header */
@@ -132,7 +129,7 @@ body{position:relative;top:0!important;width:100%;height:100vh;height:100dvh}
 .sc .ic img{width:100%;height:auto;display:block}
 .sc .ar{position:absolute;left:14px;bottom:14px;width:34px;height:34px;border-radius:50%;border:1.5px solid #c9a24a;display:grid;place-items:center;color:#a8842f;font-size:15px}
 .sc.dk .ar{color:#f3dc92;border-color:#c9a24a}
-.hbtn svg{display:block}.tabbar button .i{display:grid;place-items:center;height:24px}.tabbar button .i svg{width:22px;height:22px}
+.hbtn{color:#171717}.hbtn svg{display:block}.tabbar button .i{display:grid;place-items:center;height:24px}.tabbar button .i svg{width:22px;height:22px}
 #toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-24px);opacity:0;background:#0e0e0f;color:var(--gold2);padding:12px 18px;border-radius:16px;z-index:60;transition:.25s;max-width:90%;text-align:center;font-size:15px;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -189,6 +186,14 @@ body{position:relative;top:0!important;width:100%;height:100vh;height:100dvh}
 .rowi:last-child{border-bottom:0}
 .mini{border:1px solid #c9a24a;border-radius:999px;padding:4px 10px;font-size:12px;background:#fff;white-space:nowrap}
 .fld textarea,.fld select{min-height:34px;border:1px solid #d6d6d6;border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;background:#fff;color:#111}
+.reels .hbtn{background:#fff;color:#111}.reels .logo{color:#fff}
+.vid{height:calc(100vh - 360px)!important;min-height:340px!important}
+.hero2 .btns{max-width:62%}
+.hero2 .art{top:70px!important;bottom:auto!important;right:-2px!important;width:34%!important;max-width:150px!important}
+.hero2 p{max-width:62%!important}
+.qtile{display:grid;place-items:center;align-content:center;gap:4px;min-height:84px;border-radius:16px;background:linear-gradient(160deg,#1f1f22,#0a0a0b);color:#fff;border:1px solid #c9a24a;font-size:12px;padding:10px 6px;text-align:center}
+.qtile.light{background:#fff;color:#111;border:1px solid #e0cf9f}
+.qtile small{color:#777;font-size:11px}
 </style>
 </head>
 <body>
@@ -225,7 +230,7 @@ body{position:relative;top:0!important;width:100%;height:100vh;height:100dvh}
 <!-- ===== CHAT ===== -->
 <section class="screen" id="s-chat">
   <header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button><button class="hbtn" data-go="account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div></header>
-  <h2 class="h1">🌍 Chat thế giới</h2>
+  <h2 class="h1">Chat thế giới</h2>
   <p class="sub">Trò chuyện nhanh cùng cộng đồng PSA.</p>
   <div class="chatbox" id="chatBox">
     <div class="bot"><span style="font-size:30px">🤖</span><div><b>PDM BOT ✔</b>Chào mừng bạn đến với cộng đồng PSA!</div></div>
@@ -238,7 +243,7 @@ body{position:relative;top:0!important;width:100%;height:100vh;height:100dvh}
 <section class="screen" id="s-team">
   <header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button><button class="hbtn" data-go="account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div></header>
   <div class="scroll" id="teamTabs"></div>
-  <h2 class="h1">🎮 Tìm Đồng Đội</h2>
+  <h2 class="h1">Tìm Đồng Đội</h2>
   <p class="sub">Kết nối, lập đội và chinh phục mọi tựa game cùng cộng đồng PSA.</p>
   <div class="row" style="margin-bottom:12px"><label class="search">🔍<input id="teamQ" placeholder="Tìm theo tên, game, vị trí..."></label><button class="sq gold" data-toast="Bộ lọc nâng cao đang được hoàn thiện">⏷</button></div>
   <div class="seg" id="teamFilters"></div>
@@ -248,8 +253,8 @@ body{position:relative;top:0!important;width:100%;height:100vh;height:100dvh}
 
 <!-- ===== TÀI KHOẢN ===== -->
 <section class="screen" id="s-account">
-  <button class="gold sm" data-go="login" style="margin-bottom:8px">Đăng nhập / Đăng ký</button>
   <header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button><button class="hbtn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div></header>
+  <button class="gold sm" data-go="login" style="margin:0 0 8px">Đăng nhập / Đăng ký</button>
   <div class="card dark" style="display:flex;gap:14px;align-items:center">
     <div class="av" style="width:72px;height:72px;font-size:18px">NTP</div>
     <div><div style="font-weight:800;font-size:19px">Ngô Tấn Phát ✔</div><div class="muted" style="color:#bbb;font-size:14px">ID: PSA100001</div><span class="tag" style="margin-top:6px">★ VIP Pro</span></div>
@@ -276,19 +281,19 @@ body{position:relative;top:0!important;width:100%;height:100vh;height:100dvh}
 <!-- ===== HỖ TRỢ ===== -->
 <section class="screen" id="s-support">
   <header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div class="r"><button class="hbtn" data-toast="Bạn có 1 thông báo mới"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i class="dot"></i></button><button class="hbtn" data-go="account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div></header>
-  <h2 class="h1">🎧 Hỗ trợ khách hàng</h2>
+  <h2 class="h1">Hỗ trợ khách hàng</h2>
   <p class="sub">Giải đáp thắc mắc, hỗ trợ giao dịch và kỹ thuật 24/7.</p>
-  <div class="svc" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">
-    <button class="sc dk" style="min-height:0;padding:14px 6px;text-align:center;font-size:12px" data-toast="Chat trực tiếp cần máy chủ">💬<br>Chat trực tiếp</button>
-    <button class="sc dk" style="min-height:0;padding:14px 6px;text-align:center;font-size:12px" data-toast="Tạo yêu cầu cần máy chủ">🎫<br>Tạo yêu cầu</button>
-    <button class="sc dk" style="min-height:0;padding:14px 6px;text-align:center;font-size:12px" data-toast="Hướng dẫn đang được cập nhật">📖<br>Hướng dẫn</button>
-    <button class="sc dk" style="min-height:0;padding:14px 6px;text-align:center;font-size:12px" data-toast="Câu hỏi thường gặp đang được cập nhật">❓<br>FAQ</button>
+  <div class="svc" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;align-items:stretch">
+    <button class="qtile" data-toast="Chat trực tiếp cần máy chủ">💬<br>Chat trực tiếp</button>
+    <button class="qtile" data-toast="Tạo yêu cầu cần máy chủ">🎫<br>Tạo yêu cầu</button>
+    <button class="qtile" data-toast="Hướng dẫn đang được cập nhật">📖<br>Hướng dẫn</button>
+    <button class="qtile" data-toast="Câu hỏi thường gặp đang được cập nhật">❓<br>FAQ</button>
   </div>
-  <h3 style="margin:10px 0">📣 Chọn chủ đề hỗ trợ</h3>
+  <h3 style="margin:10px 0">Chọn chủ đề hỗ trợ</h3>
   <div class="svc" id="topics"></div>
   <div class="card dark row" style="justify-content:space-between;margin-top:14px"><div><b style="font-size:20px">Hỗ trợ <span style="color:var(--gold2)">24/7</span></b><div style="color:#bbb;font-size:14px">● Đội ngũ luôn sẵn sàng hỗ trợ bạn</div></div><span style="font-size:36px">🎧</span></div>
-  <h3 style="margin:10px 0">📞 Liên hệ nhanh</h3>
-  <div class="svc" style="gap:10px"><button class="sc" style="min-height:120px;text-align:center" data-toast="Mở Zalo hỗ trợ"><b>Zalo</b><br><small class="muted">Chat qua Zalo</small></button><button class="sc" style="min-height:120px;text-align:center" data-toast="Mở Messenger hỗ trợ"><b>Messenger</b><br><small class="muted">Chat qua Facebook</small></button><button class="sc" style="min-height:120px;text-align:center" data-toast="Mở Telegram hỗ trợ"><b>Telegram</b><br><small class="muted">Nhận hỗ trợ nhanh</small></button><button class="sc" style="min-height:120px;text-align:center" data-toast="Email: support@psa.vn"><b>Email</b><br><small class="muted">support@psa.vn</small></button></div>
+  <h3 style="margin:10px 0">Liên hệ nhanh</h3>
+  <div class="svc" style="grid-template-columns:1fr 1fr;gap:10px"><button class="qtile light" data-toast="Mở Zalo hỗ trợ"><b>Zalo</b><br><small class="muted">Chat qua Zalo</small></button><button class="qtile light" data-toast="Mở Messenger hỗ trợ"><b>Messenger</b><br><small class="muted">Chat qua Facebook</small></button><button class="qtile light" data-toast="Mở Telegram hỗ trợ"><b>Telegram</b><br><small class="muted">Nhận hỗ trợ nhanh</small></button><button class="qtile light" data-toast="Email: support@psa.vn"><b>Email</b><br><small class="muted">support@psa.vn</small></button></div>
 </section>
 
 <!-- ===== REELS ===== -->
@@ -316,7 +321,6 @@ body{position:relative;top:0!important;width:100%;height:100vh;height:100dvh}
   </div>
 </section>
 
-<section class="screen" id="s-admin"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1">👑 Quản trị</h2><p class="sub">Màn hình đang được dựng lại bằng code, sẽ có ở bản tiếp theo.</p></section>
 
 </div>
 
@@ -416,9 +420,8 @@ const PLAYERS=[
  {n:'Lục Tử Kỳ',g:'Nam',y:2007,p:'Đà Nẵng',s:'fight',t:['Call of Duty','PUBG','Free Fire'],c:'#5b5b63'},
  {n:'Vương Ngữ Yên',g:'Nữ',y:2008,p:'Cần Thơ',s:'on',t:['Genshin','Liên Quân','TFT'],c:'#6a6a78'}
 ];
-function safeJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(err){console.warn('PSA storage recovery:',key,err);return fallback}}
-const invited=safeJSON('psa_inv',{});
-const chat=safeJSON('psa_chat',[]);
+const invited=JSON.parse(localStorage.getItem('psa_inv')||'{}');
+const chat=JSON.parse(localStorage.getItem('psa_chat')||'[]');
 let liked=false, likeN=12800;
 
 let tt; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
@@ -474,40 +477,12 @@ function renderTabs(){
 
 /* navigation */
 function go(id){
-  const valid=ROUTES.some(r=>r[0]===id);
-  if(!valid) id='shop';
   $$('.screen').forEach(x=>x.classList.remove('on'));
-  try{
-    const sec=document.getElementById('s-'+id);
-    if(FEATURES[id]){
-      renderFeature(id);
-      $('#s-feature').classList.add('on');
-    }else if(sec){
-      sec.classList.add('on');
-    }else{
-      $('#genTitle').textContent=(ROUTES.find(r=>r[0]===id)||[0,'PSA'])[1];
-      $('#s-generic').classList.add('on');
-    }
-  }catch(err){
-    console.error('PSA tab render error:',id,err);
-    const fallback=$('#s-generic');
-    $('#genTitle').textContent='Không tải được mục này';
-    fallback.querySelector('.sub').textContent='Đã xảy ra lỗi khi mở mục. Hãy quay về Shop hoặc thử tải lại trang.';
-    fallback.classList.add('on');
-    id='shop';
-  }
-  // Reset mọi tầng cuộn trên Safari/iOS khi đổi tab.
-  const resetPSAScroll=()=>{
-    const app=document.getElementById('app');
-    if(app) app.scrollTo({top:0,left:0,behavior:'instant'});
-    window.scrollTo(0,0);
-    document.documentElement.scrollTop=0;
-    document.body.scrollTop=0;
-    const active=document.querySelector('.screen.on');
-    if(active) active.scrollTop=0;
-  };
-  resetPSAScroll();
-  requestAnimationFrame(()=>requestAnimationFrame(resetPSAScroll));
+  const sec=document.getElementById('s-'+id);
+  if(FEATURES[id]){renderFeature(id);$('#s-feature').classList.add('on')}
+  else if(sec){sec.classList.add('on')}
+  else{$('#genTitle').textContent=(ROUTES.find(r=>r[0]===id)||[0,'PSA'])[1];document.getElementById('s-generic').classList.add('on')}
+  window.scrollTo(0,0);
   closeMenu();
   renderTabs();
   history.replaceState(null,'','#'+id);
@@ -676,8 +651,6 @@ function renderFish(sec){
   };
 }
 
-// Khôi phục vị trí đầu trang khi Safari quay lại từ cache.
-window.addEventListener('pageshow',()=>{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;});
 renderShop(); renderChat(); renderTeam(); renderSupport(); renderReels();
 go((location.hash||'#shop').slice(1)||'shop');
 </script>
