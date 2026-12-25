@@ -637,19 +637,6 @@ function lgMsg(t,ok){const e=$('#lgMsg');e.textContent=t;e.style.color=ok?'#1f7a
 function lgSubmit(){
   if(!REMOTE)return lgMsg('Máy chủ đăng nhập chưa được cấu hình. Vui lòng liên hệ quản trị viên.');
   return remoteLogin();
-  const u=$('#lgUser').value.trim(), p=$('#lgPass').value;
-  if(u.length<3)return lgMsg('Tên tài khoản tối thiểu 3 ký tự.');
-  if(p.length<6)return lgMsg('Mật khẩu tối thiểu 6 ký tự.');
-  const db=accs();
-  if(lgMode==='reg'){
-    if($('#lgPass2').value!==p)return lgMsg('Mật khẩu nhập lại không khớp.');
-    if(db[u])return lgMsg('Tên tài khoản đã tồn tại.');
-    db[u]=hashPw(p);localStorage.setItem(ACC_KEY,JSON.stringify(db));
-    lgSet('login');lgMsg('Đăng ký xong. Hãy đăng nhập.',true);return;
-  }
-  if(!db[u])return lgMsg('Tài khoản không tồn tại. Hãy đăng ký.');
-  if(db[u]!==hashPw(p))return lgMsg('Sai mật khẩu.');
-  localStorage.setItem(SESS_KEY,u);$('#lgPass').value='';toast('Xin chào '+u);go('account');
 }
 async function tpHist(){
   if(REMOTE){
@@ -665,14 +652,6 @@ async function tpHist(){
 function tpMake(){
   if(!REMOTE)return toast('Máy chủ nạp tiền chưa được cấu hình.');
   return remoteTopup();
-  const a=Number($('#tpAmt').value);
-  if(!Number.isFinite(a)||a<10000)return toast('Số tiền tối thiểu 10.000 ₫');
-  const u=localStorage.getItem(SESS_KEY);
-  if(!u){toast('Hãy đăng nhập trước khi nạp');go('login');return}
-  const code='PSA'+u.toUpperCase().slice(0,8)+Math.floor(Math.random()*9000+1000);
-  const h=JSON.parse(localStorage.getItem(TP_KEY)||'[]');h.push({a,c:code,d:Date.now()});localStorage.setItem(TP_KEY,JSON.stringify(h));
-  const o=$('#tpOut');o.style.display='block';o.innerHTML=`Số tiền: <b>${a.toLocaleString('vi-VN')} ₫</b><br>Nội dung chuyển khoản: <b>${esc(code)}</b><br><span class="muted">Ghi đúng nội dung để được xác nhận. Số tài khoản nhận sẽ hiển thị khi có cổng thanh toán.</span>`;
-  tpHist();
 }
 $('#tabLogin').addEventListener('click',()=>lgSet('login'));
 $('#tabReg').addEventListener('click',()=>lgSet('reg'));
