@@ -13,8 +13,6 @@ grant all on public.sepay_webhook_events to service_role;
 
 create unique index if not exists wallet_topups_transfer_note_uidx
   on public.wallet_topups(transfer_note);
-create unique index if not exists wallet_transactions_reference_id_uidx
-  on public.wallet_transactions(reference_id);
 
 revoke insert, update, delete on public.wallet_topups from anon, authenticated;
 revoke insert, update, delete on public.wallet_transactions from anon, authenticated;
