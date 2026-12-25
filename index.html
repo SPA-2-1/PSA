@@ -604,11 +604,11 @@ async function loadRemoteAccount(){
   if(!REMOTE)return;
   const {data:{user}}=await sb.auth.getUser();
   if(!user){localStorage.removeItem(SESS_KEY);localStorage.removeItem('psa_balance');renderAccount();return;}
-  const {data,error}=await sb.from('profiles').select('username,balance').eq('id',user.id).single();
+  const {data,error}=await sb.from('profiles').select('username,auth_user_id').eq('auth_user_id',user.id).single();
   if(error||!data){console.error('Không tải được hồ sơ PSA',error);return;}
-  localStorage.setItem(SESS_KEY,data.username);localStorage.setItem('psa_balance',String(data.balance));
+  const {data:balance,error:balanceError}=await sb.rpc('psa_wallet_balance');if(balanceError){console.error('Không tải được số dư PSA',balanceError);return;}localStorage.setItem(SESS_KEY,data.username||user.email?.split('@')[0]||'PSA');localStorage.setItem('psa_balance',String(balance||0));
   document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent=data.username);
-  document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(data.balance).toLocaleString('vi-VN')+' ₫');
+  document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(balance||0).toLocaleString('vi-VN')+' ₫');
   renderAccount();
 }
 async function remoteTopup(){
@@ -642,9 +642,9 @@ async function tpHist(){
   if(REMOTE){
     const {data:{user}}=await sb.auth.getUser();
     if(!user){$('#tpHist').textContent='Đăng nhập để xem lịch sử nạp.';return;}
-    const {data,error}=await sb.from('topups').select('amount,code,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20);
+    const {data,error}=await sb.from('wallet_topups').select('amount,transfer_note,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20);
     if(error){$('#tpHist').textContent='Không tải được lịch sử nạp.';return;}
-    $('#tpHist').innerHTML=data?.length?data.map(x=>'<div style="padding:8px 0;border-bottom:1px solid var(--line)">'+new Date(x.created_at).toLocaleString('vi-VN')+' · '+Number(x.amount).toLocaleString('vi-VN')+' ₫ · <b>'+(x.status==='paid'?'Đã thanh toán':'Chờ thanh toán')+'</b><br><span class="muted">Mã: '+esc(x.code)+'</span></div>').join(''):'Chưa có.';
+    $('#tpHist').innerHTML=data?.length?data.map(x=>'<div style="padding:8px 0;border-bottom:1px solid var(--line)">'+new Date(x.created_at).toLocaleString('vi-VN')+' · '+Number(x.amount).toLocaleString('vi-VN')+' ₫ · <b>'+(x.status==='paid'?'Đã thanh toán':'Chờ thanh toán')+'</b><br><span class="muted">Mã: '+esc(x.transfer_note)+'</span></div>').join(''):'Chưa có.';
     return;
   }
   $('#tpHist').textContent='Máy chủ nạp tiền chưa được cấu hình.';
