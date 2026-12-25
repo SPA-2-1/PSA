@@ -1,28 +1,65 @@
-// PSA: nhận thông báo biến động số dư từ cổng thanh toán và cộng ví.
-// Đặt biến môi trường: WEBHOOK_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
-// Điều chỉnh field trong parseEvent() cho đúng định dạng cổng bạn dùng (SePay/Casso/...).
+// PSA: SePay webhook receiver. Keep all secrets in Supabase Edge Function secrets.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const CODE = /PSA[A-Z0-9]{1,8}\d{4}/;
+const PAYMENT_CODE = /PSA[A-F0-9]{12}/i;
 
-function parseEvent(body: any): { code: string | null; amount: number } {
-  const content: string = body?.content ?? body?.description ?? body?.data?.[0]?.description ?? "";
-  const amount = Number(body?.transferAmount ?? body?.amount ?? body?.data?.[0]?.amount ?? 0);
-  const m = String(content).toUpperCase().match(CODE);
-  return { code: m ? m[0] : null, amount };
+function parseEvent(body: Record<string, unknown>) {
+  const content = String(body.content ?? body.description ?? "");
+  const suppliedCode = String(body.code ?? "");
+  const match = suppliedCode.match(PAYMENT_CODE) || content.toUpperCase().match(PAYMENT_CODE);
+  return {
+    code: match ? match[0].toUpperCase() : null,
+    amount: Number(body.transferAmount ?? 0),
+    eventId: Number(body.id ?? 0),
+    transferType: String(body.transferType ?? "").toLowerCase()
+  };
 }
 
 Deno.serve(async (req) => {
-  if (req.method !== "POST") return new Response("method", { status: 405 });
-  const secret = Deno.env.get("WEBHOOK_SECRET");
-  if (!secret || req.headers.get("x-webhook-secret") !== secret) {
-    return new Response("unauthorized", { status: 401 });
-  }
-  const { code, amount } = parseEvent(await req.json());
-  if (!code || amount <= 0) return Response.json({ ok: true, result: "ignored" });
+  if (req.method !== "POST") return new Response("method_not_allowed", { status: 405 });
 
-  const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-  const { data, error } = await sb.rpc("credit_topup", { p_code: code, p_amount: amount });
-  if (error) return new Response(error.message, { status: 500 });
-  return Response.json({ ok: true, result: data });
+  // SePay API Key authentication: Authorization: Apikey <key>.
+  // WEBHOOK_SECRET remains supported only for existing legacy setups.
+  const expectedKey = Deno.env.get("SEPAY_WEBHOOK_API_KEY");
+  const authorization = req.headers.get("authorization") ?? "";
+  const legacySecret = Deno.env.get("WEBHOOK_SECRET");
+  const legacyHeader = req.headers.get("x-webhook-secret") ?? "";
+  const apiKeyValid = !!expectedKey && authorization === `Apikey ${expectedKey}`;
+  const legacyValid = !!legacySecret && legacyHeader === legacySecret;
+  if (!apiKeyValid && !legacyValid) {
+    return Response.json({ success: false, error: "unauthorized" }, { status: 401 });
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    body = await req.json();
+  } catch {
+    return Response.json({ success: false, error: "invalid_json" }, { status: 400 });
+  }
+
+  const event = parseEvent(body);
+  if (event.transferType !== "in" || !event.code ||
+      !Number.isSafeInteger(event.amount) || event.amount <= 0 ||
+      !Number.isSafeInteger(event.eventId) || event.eventId <= 0) {
+    return Response.json({ success: true, result: "ignored" });
+  }
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceRoleKey) {
+    return Response.json({ success: false, error: "server_not_configured" }, { status: 500 });
+  }
+
+  const sb = createClient(supabaseUrl, serviceRoleKey);
+  const { data, error } = await sb.rpc("credit_topup", {
+    p_code: event.code,
+    p_amount: event.amount,
+    p_event_id: event.eventId
+  });
+  if (error) {
+    console.error("credit_topup failed", error.message);
+    return Response.json({ success: false, error: "credit_failed" }, { status: 500 });
+  }
+
+  return Response.json({ success: true, result: data });
 });
