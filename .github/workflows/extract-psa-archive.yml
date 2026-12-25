@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           archive=""
-          for candidate in PSA-v7-compact.zip PSA-v6-design.zip PSA-v5-fixes.zip PSA-v4-features.zip PSA-v3-backend.zip PSA-polished.zip PSA-code.zip PSA-screens.zip; do
+          for candidate in PSA-v9-supabase.zip PSA-v8*.zip PSA-v7-compact.zip PSA-v6-design.zip PSA-v5-fixes.zip PSA-v4-features.zip PSA-v3-backend.zip PSA-polished.zip PSA-code.zip PSA-screens.zip; do
             if [ -f "$candidate" ]; then
               archive="$candidate"
               break
@@ -34,9 +34,11 @@ jobs:
 
           if [ -z "$archive" ]; then
             echo "::error::No supported PSA archive found in repository root."
+            ls -lah
             exit 1
           fi
 
+          echo "Extracting $archive"
           mkdir -p .psa-extract
           unzip -q -o "$archive" -d .psa-extract
 
@@ -48,7 +50,7 @@ jobs:
 
           if [ ! -f "$source_dir/index.html" ]; then
             echo "::error::Archive does not contain index.html at its root (or inside PSA/)."
-            find .psa-extract -maxdepth 3 -type f | head -80
+            find .psa-extract -maxdepth 4 -type f | head -100
             exit 1
           fi
 
@@ -66,5 +68,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Extract PSA v7 compact archive and publish updated site"
+          git commit -m "Extract PSA v9 Supabase archive and publish updated site"
           git push
