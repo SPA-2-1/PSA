@@ -335,7 +335,7 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
     <button class="li" data-toast="PSA — nền tảng dịch vụ số"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i><span class="t">Về PSA</span><span class="chev">›</span></button>
   </div>
   <button class="ghostb" data-go="login">Đăng nhập / Đăng ký</button>
-  <button class="logoutb" data-toast="Đăng xuất cần máy chủ xác thực">Đăng xuất</button>
+  <button class="logoutb" data-logout>Đăng xuất</button>
 </section>
 
 <section class="screen" id="s-support">
@@ -404,7 +404,7 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
     <label class="fld" id="lgPass2Wrap" style="display:none">Nhập lại mật khẩu<input id="lgPass2" type="password" autocomplete="new-password"></label>
     <p id="lgMsg" class="muted" style="min-height:18px;font-size:12px;margin:6px 0"></p>
     <button class="gold" id="lgBtn" style="width:100%">Đăng nhập</button>
-    <p class="muted" style="font-size:11px;margin:10px 0 0">Tài khoản lưu trên thiết bị này. Đăng nhập trên nhiều máy cần máy chủ.</p>
+    <p class="muted" style="font-size:11px;margin:10px 0 0">Tài khoản được xác thực qua Supabase và có thể đăng nhập trên nhiều thiết bị.</p>
   </div>
 </section>
 
@@ -444,8 +444,8 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
     <button class="gold" id="tpMake" style="width:100%">Tạo nội dung chuyển khoản</button>
     <div id="tpOut" style="display:none;margin-top:12px;padding:12px;border-radius:14px;background:#1F1F24;font-size:13px;line-height:1.6"></div>
   </div>
-  <div class="card"><b style="font-size:13px">Trạng thái tự động</b><p class="muted" style="font-size:12px;margin:6px 0 0">Cộng tiền tự động sau khi chuyển khoản cần cổng thanh toán và máy chủ xác nhận giao dịch. Chưa kết nối ở bản này, nên giao dịch sẽ ở trạng thái "chờ xác nhận".</p></div>
-  <div class="card"><b style="font-size:13px">Lịch sử nạp (trên thiết bị)</b><div id="tpHist" class="muted" style="font-size:12px;margin-top:6px">Chưa có.</div></div>
+  <div class="card"><b style="font-size:13px">Nạp tiền tự động qua SePay</b><p class="muted" style="font-size:12px;margin:6px 0 0">Chuyển khoản bằng QR hoặc nhập đúng mã thanh toán. Ví chỉ được cộng sau khi SePay xác minh giao dịch ngân hàng.</p></div>
+  <div class="card"><b style="font-size:13px">Lịch sử nạp</b><div id="tpHist" class="muted" style="font-size:12px;margin-top:6px">Chưa có.</div></div>
 </section>
 
 <section class="screen" id="s-feature"></section>
@@ -587,9 +587,9 @@ const REMOTE = !!(window.PSA_CONFIG && window.PSA_CONFIG.SUPABASE_URL && window.
 const sb = REMOTE ? window.supabase.createClient(window.PSA_CONFIG.SUPABASE_URL, window.PSA_CONFIG.SUPABASE_ANON_KEY) : null;
 const mailOf = u => u.toLowerCase() + '@users.psa.app';
 async function remoteLogin(){
-  const u=$('#lgUser').value.trim(), p=$('#lgPass').value;
-  if(u.length<3)return lgMsg('Tên tài khoản tối thiểu 3 ký tự.');
-  if(p.length<6)return lgMsg('Mật khẩu tối thiểu 6 ký tự.');
+  const u=$('#lgUser').value.trim().toLowerCase(), p=$('#lgPass').value;
+  if(!/^[a-z0-9_]{3,20}$/.test(u))return lgMsg('Tên tài khoản chỉ gồm chữ thường, số hoặc dấu gạch dưới (3–20 ký tự).');
+  if(p.length<8)return lgMsg('Mật khẩu phải có ít nhất 8 ký tự.');
   if(lgMode==='reg'){
     if($('#lgPass2').value!==p)return lgMsg('Mật khẩu nhập lại không khớp.');
     const {error}=await sb.auth.signUp({email:mailOf(u),password:p,options:{data:{username:u}}});
@@ -598,25 +598,33 @@ async function remoteLogin(){
   }
   const {error}=await sb.auth.signInWithPassword({email:mailOf(u),password:p});
   if(error)return lgMsg('Sai tài khoản hoặc mật khẩu.');
-  $('#lgPass').value='';toast('Xin chào '+u);go('account');loadRemoteAccount();
+  localStorage.setItem(SESS_KEY,u);$('#lgPass').value='';toast('Xin chào '+u);go('account');await loadRemoteAccount();
 }
 async function loadRemoteAccount(){
   if(!REMOTE)return;
   const {data:{user}}=await sb.auth.getUser();
-  if(!user)return;
-  const {data}=await sb.from('profiles').select('username,balance').eq('id',user.id).single();
-  if(data){document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent=data.username);document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(data.balance).toLocaleString('vi-VN')+' ₫');}
+  if(!user){localStorage.removeItem(SESS_KEY);localStorage.removeItem('psa_balance');renderAccount();return;}
+  const {data,error}=await sb.from('profiles').select('username,balance').eq('id',user.id).single();
+  if(error||!data){console.error('Không tải được hồ sơ PSA',error);return;}
+  localStorage.setItem(SESS_KEY,data.username);localStorage.setItem('psa_balance',String(data.balance));
+  document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent=data.username);
+  document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(data.balance).toLocaleString('vi-VN')+' ₫');
+  renderAccount();
 }
 async function remoteTopup(){
   const a=Number($('#tpAmt').value);
-  if(!Number.isFinite(a)||a<10000)return toast('Số tiền tối thiểu 10.000 ₫');
+  if(!Number.isSafeInteger(a)||a<10000||a>50000000)return toast('Số tiền nạp từ 10.000 ₫ đến 50.000.000 ₫');
   const {data:{user}}=await sb.auth.getUser();
-  if(!user){toast('Hãy đăng nhập trước khi nạp');go('login');return}
-  const code='PSA'+(user.user_metadata?.username||'U').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)+Math.floor(1000+Math.random()*9000);
-  const {error}=await sb.from('topups').insert({user_id:user.id,amount:a,code});
-  if(error)return toast('Không tạo được lệnh nạp: '+error.message);
+  if(!user){toast('Hãy đăng nhập trước khi nạp');go('login');return;}
+  const {data,error}=await sb.rpc('create_topup',{p_amount:a});
+  if(error||!data?.code){console.error('Tạo lệnh nạp thất bại',error);return toast('Không tạo được lệnh nạp. Vui lòng thử lại.');}
+  const code=data.code, pay=window.PSA_CONFIG?.PAYMENT||{};
+  const hasBank=!!(pay.BANK_ID&&pay.ACCOUNT_NO&&pay.ACCOUNT_NAME);
+  const qrUrl=hasBank?'https://img.vietqr.io/image/'+encodeURIComponent(pay.BANK_ID)+'-'+encodeURIComponent(pay.ACCOUNT_NO)+'-compact2.png?amount='+a+'&addInfo='+encodeURIComponent(code)+'&accountName='+encodeURIComponent(pay.ACCOUNT_NAME):'';
   const o=$('#tpOut');o.style.display='block';
-  o.innerHTML=`Số tiền: <b>${a.toLocaleString('vi-VN')} ₫</b><br>Nội dung chuyển khoản: <b>${esc(code)}</b><br><span class="muted">Ví sẽ được cộng sau khi cổng thanh toán xác nhận.</span>`;
+  const qrHtml=qrUrl?'<img src="'+qrUrl+'" alt="Mã QR nạp tiền PSA" style="width:min(260px,100%);border-radius:12px;background:#fff;padding:8px">':'<div class="muted" style="padding:14px">QR sẽ hiển thị sau khi cấu hình tài khoản ngân hàng nhận tiền.</div>';
+  o.innerHTML='<div style="text-align:center">'+qrHtml+'</div><p>Số tiền: <b>'+a.toLocaleString('vi-VN')+' ₫</b></p><p>Ngân hàng: <b>'+esc(pay.BANK_NAME||pay.BANK_ID||'Chưa cấu hình')+'</b><br>Số tài khoản: <b>'+esc(pay.ACCOUNT_NO||'Chưa cấu hình')+'</b><br>Chủ tài khoản: <b>'+esc(pay.ACCOUNT_NAME||'Chưa cấu hình')+'</b></p><p>Nội dung chuyển khoản: <b style="color:var(--gold2)">'+esc(code)+'</b></p><span class="muted">Không sửa nội dung chuyển khoản. Ví sẽ tự cộng đúng số tiền khi SePay xác nhận tiền vào.</span>';
+  await tpHist();
 }
 
 /* ===== Tài khoản & nạp tiền (lưu trên thiết bị) ===== */
@@ -627,32 +635,23 @@ const accs=()=>{try{return JSON.parse(localStorage.getItem(ACC_KEY)||'{}')}catch
 function lgSet(m){lgMode=m;$('#tabLogin').classList.toggle('dk',m==='login');$('#tabReg').classList.toggle('dk',m==='reg');$('#lgPass2Wrap').style.display=m==='reg'?'grid':'none';$('#lgBtn').textContent=m==='reg'?'Đăng ký':'Đăng nhập';$('#lgMsg').textContent=''}
 function lgMsg(t,ok){const e=$('#lgMsg');e.textContent=t;e.style.color=ok?'#1f7a3d':'#b42318'}
 function lgSubmit(){
-  if(REMOTE)return remoteLogin();
-  const u=$('#lgUser').value.trim(), p=$('#lgPass').value;
-  if(u.length<3)return lgMsg('Tên tài khoản tối thiểu 3 ký tự.');
-  if(p.length<6)return lgMsg('Mật khẩu tối thiểu 6 ký tự.');
-  const db=accs();
-  if(lgMode==='reg'){
-    if($('#lgPass2').value!==p)return lgMsg('Mật khẩu nhập lại không khớp.');
-    if(db[u])return lgMsg('Tên tài khoản đã tồn tại.');
-    db[u]=hashPw(p);localStorage.setItem(ACC_KEY,JSON.stringify(db));
-    lgSet('login');lgMsg('Đăng ký xong. Hãy đăng nhập.',true);return;
-  }
-  if(!db[u])return lgMsg('Tài khoản không tồn tại. Hãy đăng ký.');
-  if(db[u]!==hashPw(p))return lgMsg('Sai mật khẩu.');
-  localStorage.setItem(SESS_KEY,u);$('#lgPass').value='';toast('Xin chào '+u);go('account');
+  if(!REMOTE)return lgMsg('Máy chủ đăng nhập chưa được cấu hình. Vui lòng liên hệ quản trị viên.');
+  return remoteLogin();
 }
-function tpHist(){const h=JSON.parse(localStorage.getItem(TP_KEY)||'[]');$('#tpHist').innerHTML=h.length?h.slice(-6).reverse().map(x=>`<div>${new Date(x.d).toLocaleString('vi-VN')} · ${Number(x.a).toLocaleString('vi-VN')} ₫ · <b>chờ xác nhận</b> · nội dung: ${esc(x.c)}</div>`).join(''):'Chưa có.'}
+async function tpHist(){
+  if(REMOTE){
+    const {data:{user}}=await sb.auth.getUser();
+    if(!user){$('#tpHist').textContent='Đăng nhập để xem lịch sử nạp.';return;}
+    const {data,error}=await sb.from('topups').select('amount,code,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20);
+    if(error){$('#tpHist').textContent='Không tải được lịch sử nạp.';return;}
+    $('#tpHist').innerHTML=data?.length?data.map(x=>'<div style="padding:8px 0;border-bottom:1px solid var(--line)">'+new Date(x.created_at).toLocaleString('vi-VN')+' · '+Number(x.amount).toLocaleString('vi-VN')+' ₫ · <b>'+(x.status==='paid'?'Đã thanh toán':'Chờ thanh toán')+'</b><br><span class="muted">Mã: '+esc(x.code)+'</span></div>').join(''):'Chưa có.';
+    return;
+  }
+  $('#tpHist').textContent='Máy chủ nạp tiền chưa được cấu hình.';
+}
 function tpMake(){
-  if(REMOTE)return remoteTopup();
-  const a=Number($('#tpAmt').value);
-  if(!Number.isFinite(a)||a<10000)return toast('Số tiền tối thiểu 10.000 ₫');
-  const u=localStorage.getItem(SESS_KEY);
-  if(!u){toast('Hãy đăng nhập trước khi nạp');go('login');return}
-  const code='PSA'+u.toUpperCase().slice(0,8)+Math.floor(Math.random()*9000+1000);
-  const h=JSON.parse(localStorage.getItem(TP_KEY)||'[]');h.push({a,c:code,d:Date.now()});localStorage.setItem(TP_KEY,JSON.stringify(h));
-  const o=$('#tpOut');o.style.display='block';o.innerHTML=`Số tiền: <b>${a.toLocaleString('vi-VN')} ₫</b><br>Nội dung chuyển khoản: <b>${esc(code)}</b><br><span class="muted">Ghi đúng nội dung để được xác nhận. Số tài khoản nhận sẽ hiển thị khi có cổng thanh toán.</span>`;
-  tpHist();
+  if(!REMOTE)return toast('Máy chủ nạp tiền chưa được cấu hình.');
+  return remoteTopup();
 }
 $('#tabLogin').addEventListener('click',()=>lgSet('login'));
 $('#tabReg').addEventListener('click',()=>lgSet('reg'));
@@ -662,8 +661,14 @@ $('#tpMake').addEventListener('click',tpMake);
 $$('[data-amt]').forEach(b=>b.addEventListener('click',()=>{$('#tpAmt').value=b.dataset.amt}));
 const _go=go;
 go=function(id){ if(id==='topup')tpHist(); _go(id); };
-const sess=localStorage.getItem(SESS_KEY);
-if(sess){ $$('.hdr').forEach(()=>{}); }
+if(REMOTE){sb.auth.getSession().then(({data})=>{if(data.session)loadRemoteAccount();});}
+document.addEventListener('click',async e=>{
+  if(!e.target.closest('[data-logout]'))return;
+  if(!REMOTE)return toast('Máy chủ xác thực chưa sẵn sàng.');
+  const {error}=await sb.auth.signOut();
+  if(error)return toast('Không thể đăng xuất. Vui lòng thử lại.');
+  localStorage.removeItem(SESS_KEY);localStorage.removeItem('psa_balance');renderAccount();toast('Đã đăng xuất');go('shop');
+});
 
 const FEATURES={"fish":{"t":"Game câu cá","d":"Thả cần để bắt cá. Mỗi con cá cho điểm."},"ai-video": {"t": "PHATS AI VIDEO", "d": "Mô tả video bạn muốn. Hệ thống tạo video và gửi lại.", "note": "Tạo video AI cần dịch vụ máy chủ. Yêu cầu được ghi nhận và xử lý sau.", "fields": [{"k": "prompt", "l": "Mô tả video", "tag": "textarea"}, {"k": "sec", "l": "Độ dài (giây)", "type": "number"}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu của bạn", "st": "Chờ xử lý", "primary": "prompt"}, "community": {"t": "Cộng đồng", "d": "Đăng bài và xem bài trong cộng đồng PDM.", "fields": [{"k": "text", "l": "Nội dung bài", "tag": "textarea"}], "btn": "Đăng bài", "listT": "Bài bạn đã đăng", "primary": "text", "note": "Bài đăng hiện lưu trên thiết bị. Chia sẻ với mọi người cần máy chủ."}, "friends": {"t": "Bạn bè của tôi", "d": "Danh sách bạn bè.", "fields": [{"k": "name", "l": "Tên người chơi"}], "btn": "Thêm bạn", "listT": "Bạn bè", "primary": "name"}, "friend-req": {"t": "Lời mời kết bạn", "d": "Ghi lại lời mời bạn đã gửi hoặc nhận.", "fields": [{"k": "name", "l": "Tên người chơi"}, {"k": "dir", "l": "Loại", "tag": "select", "opts": ["Tôi gửi", "Tôi nhận"]}], "btn": "Ghi lời mời", "listT": "Lời mời", "primary": "name", "secondary": "dir"}, "chat-tps": {"t": "Chat TPS", "d": "Ghi chú trao đổi của nhóm TPS.", "fields": [{"k": "text", "l": "Tin nhắn", "tag": "textarea"}], "btn": "Lưu", "listT": "Tin nhắn", "primary": "text"}, "spend": {"t": "Quản lý chi tiêu & mục tiêu", "d": "Ghi thu chi và theo dõi số dư của bạn.", "fields": [{"k": "amount", "l": "Số tiền (₫)", "type": "number"}, {"k": "type", "l": "Loại", "tag": "select", "opts": ["Chi tiêu", "Thu nhập"]}, {"k": "cat", "l": "Danh mục"}, {"k": "note", "l": "Ghi chú"}], "btn": "Lưu giao dịch", "listT": "Giao dịch", "primary": "cat", "secondary": "note", "amountKey": "amount", "sumKey": "type"}, "survival": {"t": "PHATS SURVIVAL", "d": "Tạo đội chơi. Vào trận cần máy chủ game.", "note": "Vào trận và xếp hạng cần máy chủ game. Đội bạn tạo được lưu trên thiết bị.", "fields": [{"k": "team", "l": "Tên đội"}, {"k": "mode", "l": "Chế độ", "tag": "select", "opts": ["Solo", "Đội 2", "Đội 4"]}], "btn": "Tạo đội", "listT": "Đội của bạn", "primary": "team", "secondary": "mode"}, "game-lib": {"t": "Kho game của tôi", "d": "Các game bạn đang chơi.", "fields": [{"k": "name", "l": "Tên game"}, {"k": "hours", "l": "Số giờ đã chơi", "type": "number"}], "btn": "Thêm game", "listT": "Game của bạn", "primary": "name", "secondary": "hours"}, "ai-image": {"t": "Tạo ảnh AI", "d": "Mô tả ảnh bạn muốn.", "note": "Tạo ảnh AI cần dịch vụ máy chủ. Yêu cầu được ghi nhận.", "fields": [{"k": "prompt", "l": "Mô tả ảnh", "tag": "textarea"}, {"k": "size", "l": "Kích thước", "tag": "select", "opts": ["1024×1024", "1920×1080", "1080×1920"]}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu tạo ảnh", "st": "Chờ xử lý", "primary": "prompt", "secondary": "size"}, "travel": {"t": "PHATS TREVAL", "d": "Yêu cầu đặt vé và tour du lịch.", "fields": [{"k": "from", "l": "Điểm đi"}, {"k": "to", "l": "Điểm đến"}, {"k": "date", "l": "Ngày đi", "type": "date"}], "btn": "Gửi yêu cầu đặt", "listT": "Yêu cầu đặt", "st": "Chờ xác nhận", "primary": "to", "secondary": "from"}, "membership": {"t": "PHATS MEMBERSHIP", "d": "Chọn gói thành viên để nhận ưu đãi.", "static": [["Gói Tiêu chuẩn", "Giảm 5% dịch vụ"], ["Gói VIP Pro", "Giảm 15%, ưu tiên hỗ trợ"]], "fields": [{"k": "plan", "l": "Chọn gói", "tag": "select", "opts": ["Tiêu chuẩn", "VIP Pro"]}], "btn": "Đăng ký gói", "listT": "Gói đã chọn", "st": "Chờ thanh toán", "primary": "plan"}, "lang": {"t": "Học tiếng Trung / Hàn", "d": "Đăng ký lớp học.", "fields": [{"k": "lang", "l": "Ngôn ngữ", "tag": "select", "opts": ["Tiếng Trung", "Tiếng Hàn"]}, {"k": "level", "l": "Trình độ", "tag": "select", "opts": ["Cơ bản", "Trung cấp", "Nâng cao"]}], "btn": "Đăng ký học", "listT": "Lớp đã đăng ký", "st": "Chờ xếp lớp", "primary": "lang", "secondary": "level"}, "trading": {"t": "PHATS AI TRADING", "d": "Không phải tư vấn đầu tư. Hãy cân nhắc rủi ro trước khi giao dịch.", "note": "Giao dịch tự động cần kết nối sàn và máy chủ. Trang này chỉ ghi nhận yêu cầu.", "fields": [{"k": "cap", "l": "Vốn dự kiến (₫)", "type": "number"}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu", "st": "Chờ xem xét", "primary": "cap"}, "capcut": {"t": "Các mẫu CapCut", "d": "Chọn mẫu video để dùng trong CapCut.", "static": [["Mẫu tin tức", "Nhịp nhanh, chữ lớn"], ["Mẫu sản phẩm", "Zoom và chuyển cảnh mượt"], ["Mẫu lời chúc", "Nhạc nhẹ, chữ mềm"]], "fields": [{"k": "pick", "l": "Mẫu muốn lấy", "tag": "select", "opts": ["Mẫu tin tức", "Mẫu sản phẩm", "Mẫu lời chúc"]}], "btn": "Yêu cầu mẫu", "listT": "Yêu cầu", "st": "Đã gửi", "primary": "pick"}, "finance": {"t": "Tài chính", "d": "Tính số tiền cần tiết kiệm mỗi tháng để đạt mục tiêu.", "fields": [{"k": "goal", "l": "Mục tiêu (₫)", "type": "number"}, {"k": "now", "l": "Đã có (₫)", "type": "number"}, {"k": "months", "l": "Số tháng", "type": "number"}], "btn": "Tính", "calc": 1}, "music": {"t": "Âm nhạc", "d": "Danh sách nhạc yêu thích.", "fields": [{"k": "song", "l": "Tên bài hát"}, {"k": "artist", "l": "Ca sĩ"}], "btn": "Thêm", "listT": "Bài hát", "primary": "song", "secondary": "artist"}, "ai-code": {"t": "AI viết code", "d": "Mô tả việc bạn cần viết code.", "note": "Viết code bằng AI cần dịch vụ máy chủ. Yêu cầu được ghi nhận.", "fields": [{"k": "task", "l": "Yêu cầu", "tag": "textarea"}, {"k": "lang", "l": "Ngôn ngữ", "tag": "select", "opts": ["JavaScript", "Python", "Khác"]}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu", "st": "Chờ xử lý", "primary": "task", "secondary": "lang"}, "mmo": {"t": "Kiếm tiền với MMO", "d": "Checklist bắt đầu kiếm tiền online.", "static": [["Bước 1", "Chọn một kênh và đặt mục tiêu thu nhập"], ["Bước 2", "Thử 3 nguồn trong 30 ngày, đo kết quả"], ["Bước 3", "Ghi chi phí và doanh thu mỗi tuần"]], "fields": [{"k": "step", "l": "Bước đã làm"}], "btn": "Đánh dấu", "listT": "Tiến độ", "primary": "step"}, "web": {"t": "Thiết kế Website", "d": "Gửi yêu cầu thiết kế website.", "fields": [{"k": "biz", "l": "Tên doanh nghiệp"}, {"k": "need", "l": "Nhu cầu", "tag": "textarea"}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu", "st": "Chờ báo giá", "primary": "biz", "secondary": "need"}, "cooking": {"t": "Học nấu ăn", "d": "Công thức món ăn. Ghi lại món bạn đã nấu.", "static": [["Cơm chiên trứng", "10 phút · 2 người"], ["Canh chua", "30 phút · 4 người"], ["Gà xào sả ớt", "25 phút · 3 người"]], "fields": [{"k": "dish", "l": "Món đã nấu", "tag": "select", "opts": ["Cơm chiên trứng", "Canh chua", "Gà xào sả ớt"]}], "btn": "Ghi lại", "listT": "Món đã nấu", "primary": "dish"}, "booking": {"t": "Booking", "d": "Yêu cầu đặt vé máy bay hoặc khách sạn.", "fields": [{"k": "type", "l": "Loại", "tag": "select", "opts": ["Vé máy bay", "Khách sạn"]}, {"k": "detail", "l": "Chi tiết", "tag": "textarea"}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu", "st": "Chờ xác nhận", "primary": "type", "secondary": "detail"}, "social": {"t": "Quản lý mạng xã hội", "d": "Lên lịch nội dung đăng.", "fields": [{"k": "post", "l": "Nội dung"}, {"k": "date", "l": "Ngày đăng", "type": "date"}], "btn": "Lên lịch", "listT": "Lịch đăng", "primary": "post", "secondary": "date"}};
 
