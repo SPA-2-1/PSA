@@ -532,7 +532,8 @@ function drawPlayers(q){
     return `<div class="player"><div class="av" style="background:linear-gradient(160deg,${p.c},#111)">${esc(init)}</div><div><div class="st">${st}</div><div class="nm">${esc(p.n)} <span style="color:#2a7de1">✔</span></div><div class="meta">${p.g==='Nam'?'♂':'♀'} ${p.g} · ${p.y} · 📍 ${esc(p.p)}</div><div>${p.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><button class="invite ${done?'done':''}" data-inv="${id}">${done?'✔ Đã mời':'👥 Mời lập đội'}</button></div></div>`}).join('');
 }
 function renderSupport(){
-  $('#topics').innerHTML=TOPICS.map(t=>`<button class="sc" data-toast="${esc(t[1])}"><div style="font-size:24px">${t[0]}</div><h3 style="margin-top:8px">${esc(t[1])}</h3><p>${esc(t[2])}</p><span class="ar">›</span></button>`).join('');
+  const topics=$('#topics');
+  if(topics) topics.innerHTML=TOPICS.map(t=>`<button class="sc" data-toast="${esc(t[1])}"><div style="font-size:24px">${t[0]}</div><h3 style="margin-top:8px">${esc(t[1])}</h3><p>${esc(t[2])}</p><span class="ar">›</span></button>`).join('');
 }
 function renderReels(){
   $('#reelTabs').innerHTML=['🔥 Dành cho bạn','Đang theo dõi','📈 Thịnh hành','🧭 Khám phá'].map((t,i)=>`<button class="pill ${i?'':'on'}" data-toast="${i?t:'Đang xem: Dành cho bạn'}">${t}</button>`).join('');
