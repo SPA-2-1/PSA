@@ -547,17 +547,28 @@ function renderTabs(){
 }
 
 /* navigation */
+function resetScreenScroll(){
+  const reset=()=>{
+    document.documentElement.scrollTop=0;
+    document.body.scrollTop=0;
+    window.scrollTo(0,0);
+  };
+  if(document.activeElement&&typeof document.activeElement.blur==='function')document.activeElement.blur();
+  reset();
+  requestAnimationFrame(()=>requestAnimationFrame(reset));
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+
 function go(id){
-  $$('.screen').forEach(x=>x.classList.remove('on'));
+  $('.screen').forEach(x=>x.classList.remove('on'));
   const sec=document.getElementById('s-'+id);
   if(FEATURES[id]){renderFeature(id);$('#s-feature').classList.add('on')}
   else if(sec){sec.classList.add('on')}
   else{$('#genTitle').textContent=(ROUTES.find(r=>r[0]===id)||[0,'PSA'])[1];document.getElementById('s-generic').classList.add('on')}
-  window.scrollTo(0,0);
   closeMenu();
   renderTabs();renderAccount();
-  document.documentElement.scrollTop=0;document.body.scrollTop=0;
   history.replaceState(null,'','#'+id);
+  resetScreenScroll();
 }
 function openMenu(){$('#drawer').classList.add('on')}
 function closeMenu(){$('#drawer').classList.remove('on')}
