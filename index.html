@@ -334,8 +334,9 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
     <button class="li" data-go="support"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></i><span class="t">Hỗ trợ &amp; khiếu nại</span><span class="chev">›</span></button>
     <button class="li" data-toast="PSA — nền tảng dịch vụ số"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i><span class="t">Về PSA</span><span class="chev">›</span></button>
   </div>
-  <button class="ghostb" data-go="login">Đăng nhập / Đăng ký</button>
-  <button class="logoutb" data-logout>Đăng xuất</button>
+  <button class="ghostb" id="accountLoginBtn" data-go="login">Đăng nhập / Đăng ký</button>
+  <button class="ghostb hidden" id="saveAccountBtn" data-save-account>Lưu tài khoản</button>
+  <button class="logoutb hidden" id="accountLogoutBtn" data-logout>Đăng xuất</button>
 </section>
 
 <section class="screen" id="s-support">
@@ -662,6 +663,14 @@ $$('[data-amt]').forEach(b=>b.addEventListener('click',()=>{$('#tpAmt').value=b.
 const _go=go;
 go=function(id){ if(id==='topup')tpHist(); _go(id); };
 if(REMOTE){sb.auth.getSession().then(({data})=>{if(data.session)loadRemoteAccount();});}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('[data-save-account]'))return;
+  const username=localStorage.getItem(SESS_KEY);
+  if(!username)return toast('Hãy đăng nhập trước khi lưu tài khoản.');
+  localStorage.setItem('psa_saved_account',username);
+  renderAccount();
+  toast('Đã lưu tên tài khoản trên thiết bị này. Mật khẩu không được lưu.');
+});
 document.addEventListener('click',async e=>{
   if(!e.target.closest('[data-logout]'))return;
   if(!REMOTE)return toast('Máy chủ xác thực chưa sẵn sàng.');
@@ -749,8 +758,13 @@ function renderAccount(){
   $$('[data-acc-xp]').forEach(e=>e.textContent=`EXP ${xp%50} / 50`);
   $$('[data-acc-bar]').forEach(e=>e.style.width=pct+'%');
   $$('[data-acc-id]').forEach(e=>e.textContent=acId());
-  $$('[data-acc-balance]').forEach(e=>e.textContent=vnd(localStorage.getItem('psa_balance')||0));
-  $$('[data-av]').forEach(w=>{const im=w.querySelector('.avimg'),ini=w.querySelector('.avinit');if(!im||!ini)return;if(av){im.src=av;im.hidden=false;ini.hidden=true}else{im.hidden=true;ini.hidden=false;ini.textContent=initialsOf(name)}});
+  $('[data-acc-balance]').forEach(e=>e.textContent=vnd(localStorage.getItem('psa_balance')||0));
+  const signedIn=!!(REMOTE && localStorage.getItem(SESS_KEY));
+  const loginBtn=$('#accountLoginBtn'),saveBtn=$('#saveAccountBtn'),logoutBtn=$('#accountLogoutBtn');
+  if(loginBtn)loginBtn.classList.toggle('hidden',signedIn);
+  if(saveBtn){saveBtn.classList.toggle('hidden',!signedIn);saveBtn.textContent=localStorage.getItem('psa_saved_account')===name?'Đã lưu tài khoản ✓':'Lưu tài khoản';}
+  if(logoutBtn)logoutBtn.classList.toggle('hidden',!signedIn);
+  $('[data-av]').forEach(w=>{const im=w.querySelector('.avimg'),ini=w.querySelector('.avinit');if(!im||!ini)return;if(av){im.src=av;im.hidden=false;ini.hidden=true}else{im.hidden=true;ini.hidden=false;ini.textContent=initialsOf(name)}});
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-av]'))$('#avFile').click()});
 $('#avFile').addEventListener('change',e=>{
