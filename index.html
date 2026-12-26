@@ -549,7 +549,7 @@ function renderTabs(){
 
 /* navigation */
 function go(id){
-  if(id==='game-lib'){const hub=new URL('game-hub.html',window.location.href);hub.searchParams.set('v','20261226-2');window.location.assign(hub.href);return;}
+  if(id==='game-lib'){window.location.replace(window.location.origin+'/game-hub.html?v=20261226-3');return;}
   $('.screen').forEach(x=>x.classList.remove('on'));
   const sec=document.getElementById('s-'+id);
   if(FEATURES[id]){renderFeature(id);$('#s-feature').classList.add('on')}
