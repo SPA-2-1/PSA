@@ -547,7 +547,6 @@ function renderTabs(){
 
 /* navigation */
 function go(id){
-  if(id==='game-lib'){window.location.href='./game-hub.html';return;}
   $$('.screen').forEach(x=>x.classList.remove('on'));
   const sec=document.getElementById('s-'+id);
   if(FEATURES[id]){renderFeature(id);$('#s-feature').classList.add('on')}
