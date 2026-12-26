@@ -491,8 +491,10 @@ const PLAYERS=[
  {n:'Lục Tử Kỳ',g:'Nam',y:2007,p:'Đà Nẵng',s:'fight',t:['Call of Duty','PUBG','Free Fire'],c:'#5b5b63'},
  {n:'Vương Ngữ Yên',g:'Nữ',y:2008,p:'Cần Thơ',s:'on',t:['Genshin','Liên Quân','TFT'],c:'#6a6a78'}
 ];
-const invited=JSON.parse(localStorage.getItem('psa_inv')||'{}');
-const chat=JSON.parse(localStorage.getItem('psa_chat')||'[]');
+function safeArray(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch(e){console.warn('PSA storage reset:',key,e);return[]}}
+function safeObject(key){try{const v=JSON.parse(localStorage.getItem(key)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){console.warn('PSA storage reset:',key,e);return{}}}
+const invited=safeObject('psa_inv');
+const chat=safeArray('psa_chat');
 let liked=false, likeN=12800;
 
 let tt; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
@@ -765,10 +767,21 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-notif]'))openNo
 $('#nRead').addEventListener('click',()=>{localStorage.setItem(NKEY,JSON.stringify(notifs().map(x=>({...x,r:true}))));updDot();openNotif()});
 $('#nClose').addEventListener('click',()=>$('#notifSheet').classList.remove('open'));
 $('#notifSheet').addEventListener('click',e=>{if(e.target.id==='notifSheet')e.target.classList.remove('open')});
-renderAccount(); updDot();
-
-renderShop(); renderChat(); renderTeam(); renderSupport(); renderReels();
-go((location.hash||'#shop').slice(1)||'shop');
+/* Khởi chạy an toàn: luôn hiện trang chủ trước, tránh màn hình đen nếu dữ liệu cũ trên iPhone bị lỗi. */
+document.getElementById('s-shop')?.classList.add('on');
+try{
+  renderAccount(); updDot();
+  renderShop(); renderChat(); renderTeam(); renderSupport(); renderReels();
+  go((location.hash||'#shop').slice(1)||'shop');
+}catch(err){
+  console.error('PSA startup error:',err);
+  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));
+  document.getElementById('s-shop')?.classList.add('on');
+  const tabs=document.getElementById('tabbar');
+  if(tabs)tabs.innerHTML='<button class="on" data-go="shop"><span class="i">⌂</span>Trang chủ</button><button data-go="account">Tài khoản</button>';
+  const toastEl=document.getElementById('toast');
+  if(toastEl){toastEl.textContent='PSA đã mở chế độ an toàn. Vui lòng tải lại trang.';toastEl.classList.add('on')}
+}
 </script>
 </body>
 </html>
