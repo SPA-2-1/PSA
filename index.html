@@ -306,9 +306,9 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
   <div class="pcard">
     <div class="avbig" data-av aria-label="Đổi ảnh đại diện"><img class="avimg" alt="" hidden><span class="avinit"></span><span class="avpen"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span></div>
     <div class="pinfo">
-      <div class="pname"><span data-acc-name>Khách PSA</span><span class="vtick" data-acc-tick hidden>✔</span></div>
-      <div class="pid">ID <span data-acc-id>PSA100001</span></div>
-      <span class="tier" data-acc-tier>Basic</span>
+      <div class="pname"><span data-acc-name data-acc-login>Đăng nhập</span><span class="vtick" data-acc-tick hidden>✔</span></div>
+      <div class="pid" data-acc-id-wrap hidden>ID <span data-acc-id></span></div>
+      <span class="tier" data-acc-tier hidden>Basic</span>
     </div>
   </div>
   <div class="lvcard">
@@ -633,7 +633,7 @@ async function loadRemoteAccount(userArg){
   if(!REMOTE)return null;
   const {data:{user},error:userError}=userArg?{data:{user:userArg},error:null}:await sb.auth.getUser();
   if(userError)throw userError;
-  if(!user){psaSetAuthUI(null);renderAccount();return null}
+  if(!user){window.PSA_AUTH_USER_ID=null;window.PSA_AUTH_USER_NAME=null;window.PSA_AUTH_AVATAR=null;psaSetAuthUI(null);renderAccount();return null}
   let profile=null;
   const {data,error}=await sb.from('profiles')
     .select('username,avatar_url,avatar,auth_user_id')
@@ -689,6 +689,7 @@ async function psaLogout(){
     if(im){im.removeAttribute('src');im.hidden=true}
     if(ini){ini.hidden=false;ini.textContent='K'}
   });
+  renderAccount();
   go('login');
   toast('Đã đăng xuất khỏi thiết bị này');
 }
@@ -832,20 +833,26 @@ function addXp(n){const old=lvOf(xpNow());localStorage.setItem('psa_xp',String(x
 function accCardHTML(){return `<div class="dracc"><div class="avbig" data-av><img class="avimg" alt="" hidden><span class="avinit"></span><span class="avpen"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON_PEN}</svg></span></div><div style="min-width:0"><div class="pname"><span data-acc-name></span><span class="vtick" data-acc-tick hidden>✔</span></div><div class="meta"><span data-acc-tier></span> · Cấp <span data-acc-lv></span></div></div></div>`}
 const ICON_PEN='<path d="M4 20h4L19 9l-4-4L4 16z"/>';
 function renderAccount(){
-  const xp=xpNow(), lv=lvOf(xp), pct=(xp%50)/50*100, name=(REMOTE&&window.PSA_AUTH_USER_NAME)||acName(), av=(REMOTE&&window.PSA_AUTH_AVATAR)||localStorage.getItem('psa_avatar');
+  const xp=xpNow(), lv=lvOf(xp), pct=(xp%50)/50*100;
+  const signedIn=REMOTE?!!window.PSA_AUTH_USER_ID:!!localStorage.getItem('psa_session');
+  const name=signedIn?((REMOTE&&window.PSA_AUTH_USER_NAME)||acName()):'Đăng nhập';
+  const av=signedIn?((REMOTE&&window.PSA_AUTH_AVATAR)||(!REMOTE?localStorage.getItem('psa_avatar'):'')):'';
   $$('[data-acc-name]').forEach(e=>e.textContent=name);
   $$('[data-acc-tick]').forEach(e=>e.hidden=lv<10);
   $$('[data-acc-lv]').forEach(e=>e.textContent=lv);
   $$('[data-acc-tier]').forEach(e=>e.textContent=tierOf(lv));
   $$('[data-acc-xp]').forEach(e=>e.textContent=`EXP ${xp%50} / 50`);
   $$('[data-acc-bar]').forEach(e=>e.style.width=pct+'%');
-  $$('[data-acc-id]').forEach(e=>e.textContent=acId());
+  $('[data-acc-id]').forEach(e=>e.textContent=signedIn?acId():'');
+  $('[data-acc-id-wrap]').forEach(e=>e.hidden=!signedIn);
+  $('[data-acc-tier]').forEach(e=>e.hidden=!signedIn);
   $$('[data-acc-balance]').forEach(e=>e.textContent=vnd(localStorage.getItem('psa_balance')||0));
   $$('[data-av]').forEach(w=>{const im=w.querySelector('.avimg'),ini=w.querySelector('.avinit');if(!im||!ini)return;if(av){im.src=av;im.hidden=false;ini.hidden=true}else{im.hidden=true;ini.hidden=false;ini.textContent=initialsOf(name)}});
 }
-document.addEventListener('click',e=>{if(e.target.closest('[data-av]'))$('#avFile').click()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-av]')){const signedIn=REMOTE?!!window.PSA_AUTH_USER_ID:!!localStorage.getItem('psa_session');if(!signedIn){go('login');return}$('#avFile').click()}if(e.target.closest('[data-acc-login]')&&!(REMOTE?!!window.PSA_AUTH_USER_ID:!!localStorage.getItem('psa_session')))go('login')});
 $('#avFile').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f)return;
+  if(REMOTE&&!window.PSA_AUTH_USER_ID){e.target.value='';go('login');return toast('Hãy đăng nhập để đổi ảnh đại diện')}
   const r=new FileReader();
   r.onload=async()=>{const im=new Image();im.onload=async()=>{const c=document.createElement('canvas');c.width=c.height=160;const k=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,160,160);try{const dataUrl=c.toDataURL('image/jpeg',.78);if(REMOTE){const {data:{user}}=await sb.auth.getUser();if(!user)return toast('Hãy đăng nhập để lưu ảnh đại diện');const {data:updated,error}=await sb.from('profiles').update({avatar:dataUrl,avatar_url:dataUrl}).eq('auth_user_id',user.id).select('id').maybeSingle();if(error)throw error;if(!updated){const {error:metaError}=await sb.auth.updateUser({data:{avatar_url:dataUrl}});if(metaError)throw metaError;}await loadRemoteAccount(user);toast('Đã đồng bộ ảnh đại diện với tài khoản')}else{localStorage.setItem('psa_avatar',dataUrl);toast('Đã cập nhật ảnh đại diện')}}catch(err){console.error(err);toast('Không lưu được ảnh đại diện: '+(err.message||''))}renderAccount()};im.src=r.result};
   r.readAsDataURL(f); e.target.value='';
