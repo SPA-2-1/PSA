@@ -599,7 +599,8 @@ function renderTabs(){
 
 /* navigation */
 function go(id){
-  $$('.screen').forEach(x=>x.classList.remove('on'));
+  if(id==='admin'){ loadAdminDashboard(); }
+  $('.screen').forEach(x=>x.classList.remove('on'));
   const sec=document.getElementById('s-'+id);
   if(id==='game-lib' && sec){sec.classList.add('on')}
   else if(FEATURES[id]){renderFeature(id);$('#s-feature').classList.add('on')}
@@ -652,6 +653,30 @@ async function remoteLogin(){
   if(error)return lgMsg('Sai tài khoản hoặc mật khẩu.');
   $('#lgPass').value='';toast('Xin chào '+u);go('account');loadRemoteAccount();
 }
+async function loadAdminDashboard(){
+  const notice=$('#adminNotice');
+  const setNotice=t=>{if(notice)notice.textContent=t};
+  if(!REMOTE||!sb){setNotice('Cần kết nối Supabase và đăng nhập bằng tài khoản admin.');toast('Vui lòng đăng nhập tài khoản quản trị');go('login');return}
+  const {data:{user},error:userError}=await sb.auth.getUser();
+  if(userError||!user){setNotice('Phiên đăng nhập không hợp lệ.');toast('Vui lòng đăng nhập');go('login');return}
+  const {data:profile,error:profileError}=await sb.from('profiles').select('role').eq('id',user.id).single();
+  if(profileError||profile?.role!=='admin'){setNotice('Tài khoản hiện tại chưa được cấp quyền admin.');toast('Bạn không có quyền truy cập trang quản trị');go('shop');return}
+  const {data:stats,error}=await sb.rpc('psa_admin_dashboard_stats');
+  if(error){setNotice('Không tải được thống kê: '+error.message);return}
+  const fmt=n=>Number(n||0).toLocaleString('vi-VN');
+  $('#admUsers').textContent=fmt(stats.registered_users);
+  $('#admOrders').textContent=fmt(stats.orders_total);
+  $('#admRevenue').textContent=fmt(stats.revenue_total)+' ₫';
+  $('#admOnline').textContent=fmt(stats.online_users);
+  setNotice('Đã tải số liệu từ Supabase. Số khách online được tính theo hoạt động trong 5 phút gần nhất.');
+}
+async function updatePsaPresence(){
+  if(!REMOTE||!sb||document.visibilityState==='hidden')return;
+  const {data:{user}}=await sb.auth.getUser();
+  if(user)await sb.from('user_presence').upsert({user_id:user.id,last_seen_at:new Date().toISOString()});
+}
+document.addEventListener('visibilitychange',updatePsaPresence);
+setInterval(updatePsaPresence,60000);
 async function loadRemoteAccount(){
   if(!REMOTE)return;
   const {data:{user}}=await sb.auth.getUser();
