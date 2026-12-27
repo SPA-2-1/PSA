@@ -1032,7 +1032,7 @@ if(REMOTE){
       // Defer async profile/database work outside the auth callback.
       setTimeout(()=>{loadRemoteAccount(session.user).then(()=>{startTeamRealtime();if($('#s-team').classList.contains('on'))loadTeamData().catch(console.warn)}).catch(err=>console.warn(err))},0);
     }else if(event==='SIGNED_OUT'){
-      teamCurrentUser=null;teamProfiles=[];teamInvites=[];teamPresence={};stopTeamRealtime();
+      teamCurrentUser=null;teamProfiles=[];teamInvites=[];teamPresence={};teamProfileMap={};teamRoomId=null;$('#teamChatPanel').hidden=true;$('#teamChatMessages').innerHTML='';stopTeamRealtime();
       psaSetAuthUI(null);
       stopWorldChat();chat.splice(0);renderChat();
       updateChatNote('Đăng nhập để xem và trò chuyện trực tiếp với cộng đồng PSA.');
