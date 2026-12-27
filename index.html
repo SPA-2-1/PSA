@@ -313,6 +313,30 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
 .team-chat-compose{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 .team-chat-compose input{min-width:0;flex:1;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:11px 13px;outline:none;font-size:12px}
 .team-chat-compose button{width:42px;height:42px;border-radius:50%;background:var(--gg);color:#17120a;font-weight:900}
+
+/* ===== PSA FINANCE: chi tiêu & mục tiêu (scoped) ===== */
+#s-spend .fin-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+#s-spend .fin-stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px;min-width:0}
+#s-spend .fin-stat small{display:block;color:var(--mut);font-size:11px}
+#s-spend .fin-stat b{display:block;margin-top:5px;font-size:15px;overflow-wrap:anywhere}
+#s-spend .fin-stat.in b{color:var(--ok)}#s-spend .fin-stat.out b{color:var(--bad)}
+#s-spend .fin-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+#s-spend .fin-actions button{min-height:42px}
+#s-spend .fin-form{display:grid;gap:9px}
+#s-spend .fin-field{display:grid;gap:5px;color:var(--mut);font-size:12px}
+#s-spend .fin-field input,#s-spend .fin-field select,#s-spend .fin-field textarea{width:100%;min-width:0;background:#101014;border:1px solid var(--line2);border-radius:11px;padding:11px;color:var(--ink);outline:none}
+#s-spend .fin-list{display:grid;gap:8px}
+#s-spend .fin-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-radius:12px;background:#101014;border:1px solid var(--line)}
+#s-spend .fin-row small{display:block;color:var(--mut);font-size:11px;margin-top:3px}
+#s-spend .fin-row b{font-size:13px}
+#s-spend .fin-progress{height:7px;background:#29282a;border-radius:9px;overflow:hidden;margin-top:8px}
+#s-spend .fin-progress span{display:block;height:100%;background:var(--gg);border-radius:9px}
+#s-spend .fin-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:15px 0 9px}
+#s-spend .fin-section-title b{font-size:14px}
+#s-spend .fin-empty{padding:16px;text-align:center;color:var(--mut);border:1px dashed var(--line2);border-radius:13px;font-size:12px}
+#s-spend .fin-note{font-size:11px;color:var(--mut);line-height:1.5;margin-top:8px}
+@media(max-width:350px){#s-spend .fin-stat b{font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -544,6 +568,54 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
     <button class="admtile" data-toast="Thống kê & báo cáo: cần máy chủ">Thống kê & báo cáo</button>
     <button class="admtile" data-toast="Cài đặt hệ thống: cần máy chủ">Cài đặt hệ thống</button>
   </div>
+</section>
+
+
+<!-- ===== QUẢN LÝ CHI TIÊU & MỤC TIÊU ===== -->
+<section class="screen" id="s-spend">
+  <header class="hdr"><button class="hbtn" data-menu aria-label="Mở menu">☰</button><div class="logo">PSA</div><div></div></header>
+  <h2 class="h1">Quản lý chi tiêu & mục tiêu</h2>
+  <p class="sub">Theo dõi thu chi, ngân sách và tiến độ tích lũy.</p>
+  <div class="card dark">
+    <div class="row" style="justify-content:space-between;gap:8px"><b>Tháng hiện tại</b><button class="pill" id="finBudgetEdit" type="button">Đặt ngân sách</button></div>
+    <div class="fin-grid">
+      <div class="fin-stat in"><small>Thu nhập</small><b id="finIncome">0 ₫</b></div>
+      <div class="fin-stat out"><small>Chi tiêu</small><b id="finExpense">0 ₫</b></div>
+      <div class="fin-stat"><small>Còn lại</small><b id="finRemain">0 ₫</b></div>
+      <div class="fin-stat"><small>Ngân sách tháng</small><b id="finBudget">Chưa đặt</b></div>
+    </div>
+    <div class="fin-progress"><span id="finBudgetBar" style="width:0%"></span></div>
+    <p class="fin-note" id="finBudgetHint">Đặt ngân sách để theo dõi mức chi tiêu trong tháng.</p>
+  </div>
+  <div class="fin-actions">
+    <button class="gold" type="button" data-fin-open="expense">＋ Thêm chi tiêu</button>
+    <button class="pill" type="button" data-fin-open="income">＋ Thêm thu nhập</button>
+  </div>
+  <div class="card">
+    <div class="fin-section-title"><b>Ghi nhận giao dịch</b><span class="muted" style="font-size:11px">Dữ liệu cá nhân</span></div>
+    <form class="fin-form" id="finTxForm">
+      <label class="fin-field">Loại giao dịch<select id="finType"><option value="out">Chi tiêu</option><option value="in">Thu nhập</option></select></label>
+      <label class="fin-field">Danh mục / Nguồn thu<select id="finCategory"><option>Ăn uống</option><option>Di chuyển</option><option>Mua sắm</option><option>Hóa đơn</option><option>Game & giải trí</option><option>Lương</option><option>Kinh doanh</option><option>Khác</option></select></label>
+      <label class="fin-field">Số tiền (VNĐ)<input id="finAmount" type="number" min="1" step="1000" inputmode="numeric" placeholder="Ví dụ: 150000" required></label>
+      <label class="fin-field">Ghi chú (không bắt buộc)<input id="finMemo" maxlength="100" placeholder="Nội dung giao dịch"></label>
+      <button class="gold" type="submit">Lưu giao dịch</button>
+    </form>
+  </div>
+  <div class="card">
+    <div class="fin-section-title"><b>Giao dịch gần đây</b><button class="pill" id="finClearTx" type="button">Xóa lịch sử</button></div>
+    <div class="fin-list" id="finTransactions"><div class="fin-empty">Chưa có giao dịch nào.</div></div>
+  </div>
+  <div class="card">
+    <div class="fin-section-title"><b>Mục tiêu tài chính</b><button class="gold sm" type="button" data-fin-goal>＋ Tạo mục tiêu</button></div>
+    <form class="fin-form" id="finGoalForm">
+      <label class="fin-field">Tên mục tiêu<input id="finGoalName" maxlength="60" placeholder="Ví dụ: Quỹ dự phòng, du lịch..." required></label>
+      <label class="fin-field">Số tiền cần đạt (VNĐ)<input id="finGoalTarget" type="number" min="1" step="1000" inputmode="numeric" required></label>
+      <label class="fin-field">Đã tích lũy (VNĐ)<input id="finGoalSaved" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
+      <button class="gold" type="submit">Lưu mục tiêu</button>
+    </form>
+    <div class="fin-list" id="finGoals" style="margin-top:10px"><div class="fin-empty">Bạn chưa tạo mục tiêu.</div></div>
+  </div>
+  <p class="fin-note">Lưu ý: dữ liệu hiện được lưu trên trình duyệt của thiết bị và tách theo tài khoản PSA đang đăng nhập. Chưa đồng bộ giữa các thiết bị.</p>
 </section>
 
 <!-- ===== TÀI LIỆU (ADMIN) ===== -->
@@ -808,6 +880,7 @@ function go(id){
   window.scrollTo(0,0);
   closeMenu();
   renderTabs();renderAccount();
+  if(id==='spend')financeRender();
   if(id==='chat'&&REMOTE)startWorldChat();
   if(id==='team'&&REMOTE){startTeamRealtime();loadTeamData().catch(e=>{console.warn(e);toast('Chưa tải được danh sách đồng đội.')})}
   document.documentElement.scrollTop=0;document.body.scrollTop=0;
@@ -1237,6 +1310,45 @@ $('#nRead').addEventListener('click',()=>{localStorage.setItem(NKEY,JSON.stringi
 $('#nClose').addEventListener('click',()=>$('#notifSheet').classList.remove('open'));
 $('#notifSheet').addEventListener('click',e=>{if(e.target.id==='notifSheet')e.target.classList.remove('open')});
 renderAccount(); updDot();
+
+
+/* ===== PSA FINANCE: dữ liệu tách theo tài khoản, lưu cục bộ ===== */
+let psaFinanceState={budget:0,transactions:[],goals:[]};
+let psaFinanceLoadedKey='';
+function financeKey(){
+  const uid=REMOTE?window.PSA_AUTH_USER_ID:(localStorage.getItem(SESS_KEY)||'guest');
+  return 'psa_finance_v1_'+String(uid||'guest').replace(/[^a-zA-Z0-9_-]/g,'_');
+}
+function financeLoad(){
+  const key=financeKey();if(key===psaFinanceLoadedKey)return;
+  psaFinanceLoadedKey=key;
+  try{const saved=JSON.parse(localStorage.getItem(key)||'{}');psaFinanceState={budget:Number(saved.budget)||0,transactions:Array.isArray(saved.transactions)?saved.transactions:[],goals:Array.isArray(saved.goals)?saved.goals:[]}}catch(e){psaFinanceState={budget:0,transactions:[],goals:[]}}
+}
+function financeSave(){try{localStorage.setItem(psaFinanceLoadedKey||financeKey(),JSON.stringify(psaFinanceState));return true}catch(e){toast('Không thể lưu dữ liệu trên thiết bị.');return false}}
+const financeVnd=n=>Number(n||0).toLocaleString('vi-VN')+' ₫';
+function financeRender(){
+  financeLoad();
+  const month=new Date().toISOString().slice(0,7);
+  const rows=psaFinanceState.transactions.filter(x=>String(x.date||'').slice(0,7)===month);
+  const income=rows.filter(x=>x.type==='in').reduce((a,x)=>a+Number(x.amount||0),0);
+  const expense=rows.filter(x=>x.type==='out').reduce((a,x)=>a+Number(x.amount||0),0);
+  const remain=income-expense,budget=psaFinanceState.budget,pct=budget>0?Math.min(100,Math.round(expense/budget*100)):0;
+  $('#finIncome').textContent=financeVnd(income);$('#finExpense').textContent=financeVnd(expense);$('#finRemain').textContent=financeVnd(remain);$('#finBudget').textContent=budget?financeVnd(budget):'Chưa đặt';
+  $('#finBudgetBar').style.width=pct+'%';$('#finBudgetHint').textContent=budget?(expense>budget?'Bạn đã vượt ngân sách '+financeVnd(expense-budget):'Đã sử dụng '+pct+'% ngân sách tháng.'):'Đặt ngân sách để theo dõi mức chi tiêu trong tháng.';
+  const tx=$('#finTransactions');
+  tx.innerHTML=psaFinanceState.transactions.slice(0,30).map(x=>'<div class="fin-row"><div><b>'+esc(x.category||'Giao dịch')+'</b><small>'+esc(x.memo||'')+' · '+new Date(x.date).toLocaleDateString('vi-VN')+'</small></div><b style="color:'+(x.type==='in'?'var(--ok)':'var(--bad)')+'">'+(x.type==='in'?'+':'−')+financeVnd(x.amount)+'</b></div>').join('')||'<div class="fin-empty">Chưa có giao dịch nào.</div>';
+  $('#finGoals').innerHTML=psaFinanceState.goals.map((g,i)=>{const p=Math.min(100,Math.round(g.saved/g.target*100));return '<div class="fin-row"><div style="flex:1;min-width:0"><b>'+esc(g.name)+'</b><small>'+financeVnd(g.saved)+' / '+financeVnd(g.target)+' · '+p+'%</small><div class="fin-progress"><span style="width:'+p+'%"></span></div></div><button class="pill" type="button" data-fin-add="'+i+'">＋ Nạp</button></div>'}).join('')||'<div class="fin-empty">Bạn chưa tạo mục tiêu.</div>';
+}
+function financeRequireLogin(){const signed=REMOTE?!!window.PSA_AUTH_USER_ID:!!localStorage.getItem(SESS_KEY);if(!signed){toast('Đăng nhập PSA để lưu dữ liệu riêng của bạn.');go('login');return false}financeLoad();return true}
+document.addEventListener('click',e=>{
+  const open=e.target.closest('[data-fin-open]');if(open){if(!financeRequireLogin())return;$('#finType').value=open.dataset.finOpen==='income'?'in':'out';$('#finCategory').focus();$('#finTxForm').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(e.target.closest('[data-fin-goal]')){if(!financeRequireLogin())return;$('#finGoalName').focus();$('#finGoalForm').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const add=e.target.closest('[data-fin-add]');if(add){if(!financeRequireLogin())return;const i=Number(add.dataset.finAdd),g=psaFinanceState.goals[i];if(!g)return;const raw=prompt('Nhập số tiền muốn thêm vào mục tiêu (VNĐ):');if(raw===null)return;const n=Number(raw.replace(/[^0-9]/g,''));if(!Number.isFinite(n)||n<=0){toast('Số tiền không hợp lệ.');return}g.saved=Math.min(g.target,g.saved+n);financeSave();financeRender();toast('Đã cập nhật mục tiêu.');return}
+});
+$('#finTxForm').addEventListener('submit',e=>{e.preventDefault();if(!financeRequireLogin())return;const amount=Number($('#finAmount').value);if(!Number.isFinite(amount)||amount<=0){toast('Vui lòng nhập số tiền hợp lệ.');return}psaFinanceState.transactions.unshift({id:Date.now(),type:$('#finType').value,category:$('#finCategory').value,amount,date:new Date().toISOString(),memo:$('#finMemo').value.trim()});financeSave();e.target.reset();financeRender();toast('Đã lưu giao dịch.');});
+$('#finGoalForm').addEventListener('submit',e=>{e.preventDefault();if(!financeRequireLogin())return;const name=$('#finGoalName').value.trim(),target=Number($('#finGoalTarget').value),saved=Number($('#finGoalSaved').value)||0;if(!name||!Number.isFinite(target)||target<=0||saved<0){toast('Vui lòng kiểm tra thông tin mục tiêu.');return}psaFinanceState.goals.push({name,target,saved:Math.min(saved,target)});financeSave();e.target.reset();$('#finGoalSaved').value='0';financeRender();toast('Đã tạo mục tiêu.');});
+$('#finBudgetEdit').addEventListener('click',()=>{if(!financeRequireLogin())return;const raw=prompt('Ngân sách chi tiêu tháng (VNĐ):',psaFinanceState.budget||'');if(raw===null)return;const n=Number(raw.replace(/[^0-9]/g,''));if(!Number.isFinite(n)||n<0){toast('Ngân sách không hợp lệ.');return}psaFinanceState.budget=n;financeSave();financeRender();toast('Đã cập nhật ngân sách.');});
+$('#finClearTx').addEventListener('click',()=>{if(!financeRequireLogin())return;if(!confirm('Xóa toàn bộ lịch sử giao dịch? Mục tiêu và ngân sách sẽ được giữ nguyên.'))return;psaFinanceState.transactions=[];financeSave();financeRender();toast('Đã xóa lịch sử giao dịch.');});
 
 renderShop(); renderChat(); renderTeam(); renderSupport(); renderReels();
 go((location.hash||'#shop').slice(1)||'shop');
