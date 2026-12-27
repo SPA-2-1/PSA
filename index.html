@@ -339,7 +339,7 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
     </div>
   </div>
   <div class="comp">
-    <input id="chatIn" placeholder="Nhập tin nhắn..." aria-label="Nhập tin nhắn">
+    <input id="chatIn" maxlength="1000" placeholder="Nhập tin nhắn..." aria-label="Nhập tin nhắn">
     <input type="file" id="chatImageInput" accept="image/*" hidden>
     <button class="sq image-send" id="chatImageBtn" type="button" aria-label="Chọn ảnh" title="Chọn ảnh">
       <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -717,7 +717,7 @@ function stopWorldChat(){
   psaWorldChannel=null;psaWorldUserId=null;
 }
 async function send(){
-  const input=$('#chatIn'),v=input.value.trim();if(!v)return;
+  const input=$('#chatIn'),v=input.value.trim();if(!v)return;if(v.length>1000){toast('Tin nhắn tối đa 1.000 ký tự.');return}
   if(!REMOTE){toast('Chat trực tuyến cần kết nối Supabase.');return}
   if(psaWorldBusy)return;
   psaWorldBusy=true;
