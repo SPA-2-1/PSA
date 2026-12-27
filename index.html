@@ -852,11 +852,11 @@ function renderAccount(){
   $$('[data-acc-name]').forEach(e=>e.textContent=name);
   $$('[data-acc-tick]').forEach(e=>e.hidden=lv<10);
   $$('[data-acc-lv]').forEach(e=>e.textContent=lv);
-  $('[data-acc-tier]').forEach(e=>{e.textContent=tierOf(lv);e.hidden=!signedIn});
-  $('[data-acc-id-wrap]').forEach(e=>e.hidden=!signedIn);
+  $$('[data-acc-tier]').forEach(e=>{e.textContent=tierOf(lv);e.hidden=!signedIn});
+  $$('[data-acc-id-wrap]').forEach(e=>e.hidden=!signedIn);
   $$('[data-acc-xp]').forEach(e=>e.textContent=`EXP ${xp%50} / 50`);
   $$('[data-acc-bar]').forEach(e=>e.style.width=pct+'%');
-  $('[data-acc-id]').forEach(e=>e.textContent=signedIn?acId():'');
+  $$('[data-acc-id]').forEach(e=>e.textContent=signedIn?acId():'');
   $$('[data-acc-balance]').forEach(e=>e.textContent=vnd(localStorage.getItem('psa_balance')||0));
   $$('[data-av]').forEach(w=>{const im=w.querySelector('.avimg'),ini=w.querySelector('.avinit');if(!im||!ini)return;if(av){im.src=av;im.hidden=false;ini.hidden=true}else{im.removeAttribute('src');im.hidden=true;ini.hidden=false;ini.textContent=signedIn?initialsOf(name):'P'}});
 }
