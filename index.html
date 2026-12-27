@@ -1179,7 +1179,7 @@ if(REMOTE){
 async function remoteTopup(){
   if(!REMOTE)return toast('Máy chủ ví chưa được cấu hình.');
   const amount=Number($('#tpAmt').value);
-  if(!Number.isSafeInteger(amount)||amount<10000||amount>50000000)return toast('Số tiền nạp từ 10.000 ₫ đến 50.000.000 ₫.');
+  if(!Number.isSafeInteger(amount)||amount<10000||amount>50000000||amount%10000!==0)return toast('Số tiền nạp phải từ 10.000 ₫ đến 50.000.000 ₫ và là bội số của 10.000 ₫.');
   const {data:{user},error:userError}=await sb.auth.getUser();
   if(userError||!user){toast('Hãy đăng nhập trước khi nạp.');go('login');return;}
   const {data:topup,error}=await sb.rpc('create_topup',{p_amount:amount});
