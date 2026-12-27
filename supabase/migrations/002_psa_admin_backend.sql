@@ -226,4 +226,4 @@ grant execute on function public.psa_admin_dashboard_stats() to authenticated;
 
 -- Mark a user as admin manually from SQL Editor after verifying their auth user ID.
 -- Example:
--- update public.profiles set role='admin' where id='AUTH-USER-UUID';
+-- update public.profiles set role='admin' where auth_user_id='AUTH-USER-UUID';
