@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0A0A0C">
+<meta name="theme-color" content="#F5F2EA">
 <title>PSA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -276,13 +276,26 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
 .admin-quick button{border:1px solid var(--line2);border-radius:14px;padding:13px 9px;background:var(--card);color:var(--gold2);font-size:12px;font-weight:700}
 .admin-notice{margin:16px 0;padding:12px 13px;border-radius:13px;background:rgba(217,182,92,.07);border:1px solid var(--line);font-size:11px;line-height:1.6;color:var(--mut)}
 @media(min-width:500px){.admin-modules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* PSA LIGHT UI */
+:root{--bg:#F5F2EA;--card:#FFFFFF;--card2:#F0ECE2;--line:rgba(126,99,45,.16);--line2:rgba(126,99,45,.30);--ink:#24221D;--ink2:#514B40;--mut:#81796B;--gold:#A77D2E;--gold2:#8C6826;--gold3:#B58B3C;--gold4:#75551E;--gg:linear-gradient(135deg,#F4E5B9,#D5B36C 60%,#B58B3C)}
+html,body{background:#F5F2EA!important;color:#24221D!important}#app{background:#F5F2EA}
+.card,.sc,.qtile,.player,.admin-stat,.admin-module,.search,.pill,.hbtn,.sq,.sqb,.chatbox,.comp input,.fld input,.fld select,.fld textarea,.lvcard,.lst,.qgrid4 button,.contacts button{background-color:#fff;color:#24221D}
+.card.dark,.dark,.hero2,.sc.dk,.pcard,.walletcard,.strip,.admin-hero{background:linear-gradient(135deg,#FFFDF8,#F0E7D4)!important;border-color:rgba(167,125,46,.3)!important;color:#24221D!important}
+.h1,.sc h3,.menurow,.li,.player .nm,.pname,.admin-module,.admin-section-head h2{color:#24221D}.sub,.muted,.note,.sc p,.admin-module small,.admin-stat span,.admin-stat small{color:#766F62}
+.logo{background:linear-gradient(90deg,#A77D2E,#74551F);-webkit-background-clip:text;background-clip:text}.hbtn{border:1px solid var(--line2);color:#8C6826}
+.tabbar,#tabs{background:rgba(255,255,255,.97)!important;border:1px solid var(--line2);box-shadow:0 8px 26px rgba(63,49,24,.12)}.tabbar button{color:#766F62}.tabbar button.on,.pill.dk,.pill.on{background:var(--gg)!important;color:#241D10!important}
+.drawer{background:#FFFDF8!important;color:#24221D;border-right:1px solid var(--line2)}.drawer button{color:#24221D}.drawer .msec{color:#8C6826}.mico,.ico{color:#8C6826}
+.chatbox{background:#fff;border-color:var(--line)}.bot{background:#F7F0DF;color:#24221D}.msg{background:#F0ECE2;color:#24221D}.msg.me{background:var(--gg);color:#241D10}
+.fld input,.fld select,.fld textarea,.comp input{background:#fff!important;color:#24221D!important}.reels{background:#F5F2EA!important;color:#24221D!important}.vid{background:#E8E2D6;border-color:var(--line)}
+.rail,.rail button,.vinfo{color:#fff}.admin-hero h1,.admin-stat b{color:#8C6826}.admin-notice{background:#F8F2E5;color:#655A47}.walletcard .wbal{color:#8C6826}.av{color:#8C6826;background:#F0ECE2;border-color:#B58B3C}
+#toast{background:#FFFDF8;color:#6F511D;border-color:var(--line2);box-shadow:0 8px 24px rgba(63,49,24,.15)}
 </style>
 </head>
 <body>
 <div id="app">
 
 <!-- ===== SHOP (TRANG CHỦ) ===== -->
-<section class="screen" id="s-shop">
+<section class="screen on" id="s-shop">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeab0"/><stop offset=".45" stop-color="#c9a24a"/><stop offset=".7" stop-color="#8c6a2b"/><stop offset="1" stop-color="#f3dc92"/></linearGradient>
  <linearGradient id="gK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3d43"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient>
@@ -512,7 +525,8 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
 <script src="assets/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s), $=s=>[...document.querySelectorAll(s)];
+window.addEventListener('error',function(ev){console.error('PSA runtime error:',ev.message);var home=document.getElementById('s-shop');if(home&&!home.classList.contains('on')){document.querySelectorAll('.screen').forEach(function(x){x.classList.remove('on')});home.classList.add('on')}});
 const MENU=[
  {sec:'PSA',items:[['shop','Trang chủ'],['chat','Chat thế giới'],['team','Đồng đội'],['account','Tài khoản'],['support','Hỗ trợ'],['ai-video','PHATS AI VIDEO']]},
  {sec:'CỘNG ĐỒNG PDM',items:[['community','Cộng đồng'],['friends','Bạn bè của tôi'],['friend-req','Lời mời kết bạn'],['chat-tps','Chat TPS']]},
@@ -540,8 +554,9 @@ const PLAYERS=[
  {n:'Lục Tử Kỳ',g:'Nam',y:2007,p:'Đà Nẵng',s:'fight',t:['Call of Duty','PUBG','Free Fire'],c:'#5b5b63'},
  {n:'Vương Ngữ Yên',g:'Nữ',y:2008,p:'Cần Thơ',s:'on',t:['Genshin','Liên Quân','TFT'],c:'#6a6a78'}
 ];
-const invited=JSON.parse(localStorage.getItem('psa_inv')||'{}');
-const chat=JSON.parse(localStorage.getItem('psa_chat')||'[]');
+const safeJSON=(key,fallback)=>{try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(err){console.warn('PSA storage recovery:',key,err);return fallback}};
+const invited=safeJSON('psa_inv',{});
+const chat=safeJSON('psa_chat',[]);
 let liked=false, likeN=12800;
 
 let tt; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
@@ -790,7 +805,7 @@ function renderFeature(id){
   sec.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=()=>{const l=featList(id);l.splice(+b.dataset.fdel,1);featSave(id,l);renderFeature(id)});
 }
 function renderFish(sec){
-  const f=JSON.parse(localStorage.getItem('psa_fish')||'{"pts":0,"n":0,"log":[]}');
+  const f=safeJSON('psa_fish',{pts:0,n:0,log:[]});
   sec.innerHTML=`<header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header>
   <h2 class="h1">Game câu cá</h2><p class="sub">Thả cần để bắt cá. Mỗi con cá cho điểm.</p>
   <div class="card rowi"><div><b>${f.pts}</b> <span class="muted">điểm</span></div><div><b>${f.n}</b> <span class="muted">con đã câu</span></div></div>
