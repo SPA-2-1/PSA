@@ -525,7 +525,7 @@ html,body{background:#F5F2EA!important;color:#24221D!important}#app{background:#
 <script src="assets/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const $=s=>document.querySelector(s), $=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 window.addEventListener('error',function(ev){console.error('PSA runtime error:',ev.message);var home=document.getElementById('s-shop');if(home&&!home.classList.contains('on')){document.querySelectorAll('.screen').forEach(function(x){x.classList.remove('on')});home.classList.add('on')}});
 const MENU=[
  {sec:'PSA',items:[['shop','Trang chủ'],['chat','Chat thế giới'],['team','Đồng đội'],['account','Tài khoản'],['support','Hỗ trợ'],['ai-video','PHATS AI VIDEO']]},
