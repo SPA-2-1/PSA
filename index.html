@@ -754,7 +754,7 @@ async function loadRemoteAccount(userArg){
 async function remoteLogin(){
   if(!REMOTE)return lgMsg('Chưa kết nối Supabase.');
   const input=$('#lgUser').value.trim().toLowerCase(), p=$('#lgPass').value;
-  const isEmail=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(input);
+  const isEmail=/^[^\s@]+@gmail\.com$/i.test(input);
   if(lgMode==='reg'&&!isEmail)return lgMsg('Vui lòng nhập địa chỉ Gmail hợp lệ.');
   if(lgMode==='login'&&!isEmail&&input.length<3)return lgMsg('Vui lòng nhập Gmail hoặc tên tài khoản cũ.');
   if(p.length<6)return lgMsg('Mật khẩu tối thiểu 6 ký tự.');
