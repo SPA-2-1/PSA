@@ -647,9 +647,9 @@ function renderChat(){
   box.scrollTop=box.scrollHeight;
 }
 function teamBotActive(botName){
-  const d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  const d=new Date(),day=d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate();
   let h=2166136261;for(const ch of day+'|'+botName){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}
-  const start=((h>>>0)%21),hour=d.getHours()+d.getMinutes()/60;
+  const start=((h>>>0)%21),hour=d.getUTCHours()+d.getUTCMinutes()/60;
   return hour>=start&&hour<start+4;
 }
 let teamProfiles=[],teamPresence={},teamInvites=[],teamChannel=null,teamMessageChannel=null,teamRoomId=null,teamCurrentUser=null,teamProfileMap={},teamPresenceTimer=null;
