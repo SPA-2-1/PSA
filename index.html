@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#0A0A0C">
 <title>PSA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
 :root{
-  --bg:#090909; --card:#171717; --card2:#202020; --line:rgba(198,161,91,.20); --line2:rgba(198,161,91,.38);
-  --ink:#F5F1E8; --ink2:#E8E2D6; --mut:#A8A49B; --gold:#C6A15B; --gold2:#E2C982; --gold3:#B58B45; --gold4:#80612D;
-  --gg:linear-gradient(135deg,#F0D98E,#C6A15B 60%,#8A672E);
+  --bg:#0A0A0C; --card:#151518; --card2:#1F1F24; --line:rgba(217,182,92,.18); --line2:rgba(217,182,92,.32);
+  --ink:#F5F1E6; --ink2:#E8E4D8; --mut:#A39F93; --gold:#D9B65C; --gold2:#F1DC9B; --gold3:#C9A24B; --gold4:#8C6B2C;
+  --gg:linear-gradient(135deg,#F1DC9B,#C9A24B 60%,#8C6B2C);
   --ok:#6BCB8B; --bad:#E4574F;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -19,9 +19,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 'Be Viet
 button,input,select,textarea{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
 input::placeholder,textarea::placeholder{color:var(--mut)}
-#app{max-width:430px;margin:0 auto;padding:0 16px 104px;min-height:0;position:relative;overflow:visible}
-body.psa-shop-active #app{min-height:100vh;overflow:hidden}
-body:not(.psa-shop-active) #app{padding-bottom:0}
+#app{max-width:430px;margin:0 auto;padding:0 16px 104px;min-height:100vh;position:relative;overflow:hidden}
 .screen{display:none;padding:0 0 12px}
 .screen.on{display:block}
 
@@ -42,7 +40,7 @@ body:not(.psa-shop-active) #app{padding-bottom:0}
 
 /* thẻ & nút */
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
-.card.dark,.dark{background:radial-gradient(120% 90% at 100% 0%,#302512,#171717 58%);border-color:rgba(198,161,91,.45)}
+.card.dark,.dark{background:radial-gradient(120% 90% at 100% 0%,#3A2E12,#151518 58%);border-color:rgba(217,182,92,.45)}
 .gold{height:42px;padding:0 18px;border-radius:21px;background:var(--gg);color:#17120A;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;box-shadow:0 6px 18px rgba(201,162,75,.22)}
 .gold.sm{height:34px;padding:0 14px;font-size:12px}
 .gold:disabled{opacity:.5}
@@ -80,25 +78,13 @@ body:not(.psa-shop-active) #app{padding-bottom:0}
 .qtile small{color:var(--mut);font-size:11px;font-weight:400}
 
 /* chat */
-.chatbox{background:#0F0F12;border:1px solid var(--line);border-radius:20px;padding:11px;min-height:340px;display:flex;flex-direction:column;gap:8px}
-.bot{display:flex;gap:9px;align-items:center;padding:10px;border-radius:14px;background:rgba(217,182,92,.08);border:1px solid rgba(217,182,92,.35);max-width:92%;color:var(--ink);font-size:13px;line-height:1.4}
-.bot-avatar{width:34px;height:34px;display:grid;place-items:center;flex:none;font-size:23px}
-.bot b{display:block;color:var(--gold2);font-size:12px;margin-bottom:2px}
-.msg-row{display:flex;align-items:flex-end;gap:7px;max-width:90%}
-.msg-row.me{align-self:flex-end;flex-direction:row-reverse}
-.chat-avatar{width:27px;height:27px;flex:none;border-radius:50%;object-fit:cover;border:1px solid var(--gold);background:#242424}
-.chat-avatar-fallback{display:grid;place-items:center;color:var(--gold2);font-size:11px;font-weight:700}
-.msg{max-width:100%;padding:8px 11px;border-radius:14px;background:var(--card2);color:var(--ink);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
-.msg small{display:block;font-size:10px;font-weight:700;color:var(--mut);margin-bottom:2px}
-.msg.me{background:var(--gg);color:#17120A}
-.msg.me small{color:rgba(23,18,10,.65)}
-.chat-image-btn svg{display:block}
-.chat-image-btn{width:42px;height:42px;border-radius:14px}
-.chat-image-btn:disabled,#sendBtn:disabled{opacity:.55;cursor:wait}
-.chat-image-preview{display:block;max-width:min(220px,100%);max-height:220px;margin-top:7px;border-radius:10px;border:1px solid rgba(198,161,91,.25);object-fit:cover}
-.chat-file-note{font-size:11px;color:var(--mut);padding:0 8px}
-.msg-image{display:block;max-width:min(220px,100%);max-height:240px;border-radius:10px;margin-top:6px;object-fit:contain;background:#090909}
-
+.chatbox{background:#0F0F12;border:1px solid var(--line);border-radius:20px;padding:14px;min-height:380px;display:flex;flex-direction:column;gap:10px}
+.bot{display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:rgba(217,182,92,.08);border:1px solid rgba(217,182,92,.35);max-width:92%;color:var(--ink)}
+.bot b{display:block;color:var(--gold2);font-size:13px}
+.msg{max-width:78%;padding:10px 14px;border-radius:16px;background:var(--card2);color:var(--ink);font-size:14px}
+.msg small{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:2px}
+.msg.me{align-self:flex-end;background:var(--gg);color:#17120A}
+.msg.me small{color:rgba(23,18,10,.6)}
 .comp{display:flex;gap:8px;align-items:center;margin-top:12px}
 .comp input{flex:1;min-width:0;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);padding:0 16px;outline:0;color:var(--ink)}
 .comp input:focus,.search:focus-within,.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,182,92,.15)}
@@ -244,8 +230,7 @@ body:not(.psa-shop-active) #app{padding-bottom:0}
 .li .s{font-size:12px;color:var(--mut)}
 .li .chev{color:var(--mut);font-size:18px}
 .ghostb{width:100%;height:40px;border-radius:20px;border:1px solid var(--line2);color:var(--gold2);font-weight:600;font-size:13px;margin-bottom:10px}
- .logoutb{width:100%;height:42px;border-radius:21px;border:1px solid var(--line2);color:var(--ink);font-weight:600;margin-bottom:12px}
-body.psa-authenticated .ghostb{display:none!important}body:not(.psa-authenticated) .logoutb{display:none!important}
+.logoutb{width:100%;height:42px;border-radius:21px;border:1px solid var(--line2);color:var(--ink);font-weight:600;margin-bottom:12px}
 .strip{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:radial-gradient(120% 90% at 100% 0%,#3A2E12,#151518 60%);border:1px solid rgba(217,182,92,.4);margin-bottom:12px;font-size:13px;color:var(--ink)}
 .strip b{color:var(--gold2)}
 .dotg{width:8px;height:8px;border-radius:4px;background:var(--ok);flex:none}
@@ -265,39 +250,13 @@ body.psa-authenticated .ghostb{display:none!important}body:not(.psa-authenticate
 .nitem b{display:block;font-size:13px;color:var(--ink);font-weight:600}
 .nitem small{color:var(--mut);font-size:11px}
 .nitem.unread b{color:var(--gold2)}
-
-/* PSA Admin dashboard */
-.admin-live{font-size:10px;letter-spacing:2px;color:var(--gold2);border:1px solid var(--line2);border-radius:30px;padding:7px 11px}
-.admin-hero{padding:20px 18px;margin:10px 0 20px;border:1px solid var(--line2);border-radius:22px;background:radial-gradient(ellipse at 90% 0%,rgba(217,182,92,.18),transparent 55%),var(--card)}
-.admin-kicker{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:800}
-.admin-hero h1{font:italic 700 29px Georgia,serif;color:var(--gold2);margin:9px 0 5px}
-.admin-hero p{color:var(--mut);margin:0;font-size:13px}
-.admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 11px}
-.admin-section-head h2{font-size:17px;margin:0 0 3px}
-.admin-section-head small{font-size:10px;color:var(--mut)}
-.admin-refresh{width:36px;height:36px;border:1px solid var(--line2);border-radius:50%;color:var(--gold2);font-size:20px}
-.admin-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.admin-stat{padding:14px 12px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(217,182,92,.07),transparent 60%),var(--card);min-width:0}
-.admin-stat span,.admin-stat small{display:block;color:var(--mut);font-size:10px}
-.admin-stat b{display:block;font-size:23px;color:var(--gold2);margin:5px 0;overflow-wrap:anywhere}
-.admin-modules{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.admin-module{position:relative;min-height:124px;text-align:left;padding:13px 12px;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.admin-module:active,.admin-quick button:active{border-color:var(--gold)}
-.admin-symbol{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:rgba(217,182,92,.12);color:var(--gold2);font-size:19px}
-.admin-module b{font-size:12px;line-height:1.3}
-.admin-module small{font-size:10px;color:var(--mut);line-height:1.4;padding-right:7px}
-.admin-module i{position:absolute;right:11px;top:13px;color:var(--gold);font-style:normal;font-size:20px}
-.admin-quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.admin-quick button{border:1px solid var(--line2);border-radius:14px;padding:13px 9px;background:var(--card);color:var(--gold2);font-size:12px;font-weight:700}
-.admin-notice{margin:16px 0;padding:12px 13px;border-radius:13px;background:rgba(217,182,92,.07);border:1px solid var(--line);font-size:11px;line-height:1.6;color:var(--mut)}
-@media(min-width:500px){.admin-modules{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <div id="app">
 
 <!-- ===== SHOP (TRANG CHỦ) ===== -->
-<section class="screen on" id="s-shop">
+<section class="screen" id="s-shop">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeab0"/><stop offset=".45" stop-color="#c9a24a"/><stop offset=".7" stop-color="#8c6a2b"/><stop offset="1" stop-color="#f3dc92"/></linearGradient>
  <linearGradient id="gK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3d43"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient>
@@ -314,7 +273,7 @@ body.psa-authenticated .ghostb{display:none!important}body:not(.psa-authenticate
   <div class="row" style="margin:12px 0"><label class="search"><span style="color:var(--mut);display:grid"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="shopQ" placeholder="Tìm dịch vụ, sản phẩm..."></label><button class="sqb" data-toast="Chế độ xem lưới" aria-label="Xem lưới">▦</button></div>
   <div class="scroll" id="chips"></div>
   <h2 class="h1" style="font-size:24px">Danh mục nổi bật</h2>
-  <div class="svc" id="svc"><button class="sc dk" data-toast="Mở Dịch vụ Tài chính"><h3>Dịch vụ Tài chính</h3><p>Hỗ trợ quản lý tài chính, thanh toán và giải pháp phát triển tài sản.</p><span class="ar">→</span></button><button class="sc" data-toast="Mở Kiếm tiền online"><h3>Kiếm tiền online (MMO)</h3><p>Công cụ và giải pháp xây dựng nguồn thu nhập online.</p><span class="ar">→</span></button><button class="sc dk" data-toast="Mở Booking"><h3>Booking &amp; Đặt dịch vụ</h3><p>Đặt vé máy bay, khách sạn và dịch vụ du lịch.</p><span class="ar">→</span></button><button class="sc" data-toast="Mở Thiết kế Website"><h3>Thiết kế Website</h3><p>Thiết kế website chuyên nghiệp, tối ưu trải nghiệm.</p><span class="ar">→</span></button></div>
+  <div class="svc" id="svc"></div>
 </section>
 
 <!-- ===== CHAT ===== -->
@@ -323,10 +282,10 @@ body.psa-authenticated .ghostb{display:none!important}body:not(.psa-authenticate
   <h2 class="h1">Chat thế giới</h2>
   <p class="sub">Trò chuyện nhanh cùng cộng đồng PSA.</p>
   <div class="chatbox" id="chatBox">
-    <div class="bot"><span class="bot-avatar">🤖</span><div><b>PDM BOT ✔</b>Chào mừng bạn đến với cộng đồng PSA!</div></div>
+    <div class="bot"><span style="font-size:30px">🤖</span><div><b>PDM BOT ✔</b>Chào mừng bạn đến với cộng đồng PSA!</div></div>
   </div>
-  <div class="comp"><input id="chatIn" placeholder="Nhập tin nhắn..."><input id="chatFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden><button class="sq chat-image-btn" id="chatImageBtn" type="button" aria-label="Chọn ảnh" title="Gửi ảnh"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg></button><button class="sq gold" id="sendBtn" aria-label="Gửi">➤</button></div><p class="note" id="chatFileNote" aria-live="polite"></p>
-  <p class="note" id="chatNote">Đăng nhập để trò chuyện trực tiếp cùng cộng đồng PSA.</p>
+  <div class="comp"><input id="chatIn" placeholder="Nhập tin nhắn..."><button class="sq" data-toast="Gửi ảnh cần máy chủ">🖼</button><button class="sq gold" id="sendBtn" aria-label="Gửi">➤</button></div>
+  <p class="note">ⓘ Bạn hiện tại lưu tin nhắn trên thiết bị của bạn. Muốn chat trực tiếp với người khác qua Internet cần kết nối máy chủ và tài khoản đăng nhập.</p>
 </section>
 
 <!-- ===== ĐỒNG ĐỘI ===== -->
@@ -338,13 +297,7 @@ body.psa-authenticated .ghostb{display:none!important}body:not(.psa-authenticate
   <div class="row" style="margin-bottom:12px"><label class="search">🔍<input id="teamQ" placeholder="Tìm theo tên, game, vị trí..."></label><button class="sq gold" data-toast="Bộ lọc nâng cao đang được hoàn thiện">⏷</button></div>
   <div class="seg" id="teamFilters"></div>
   <div class="seg" id="teamSeg" style="margin-bottom:14px"></div>
-  <div id="teamInbox" class="plist" style="margin:14px 0"></div><div class="plist" id="players"></div>
-</section>
-<section class="screen" id="s-chat-tps">
-<header class="hdr"><button class="hbtn" data-go="team">‹</button><div class="logo">Chat TPS</div><div class="r"></div></header>
-<p class="sub">Trò chuyện riêng với đồng đội đã chấp nhận lời mời.</p>
-<div id="tpsMessages" class="plist" style="min-height:48vh"></div>
-<div class="comp"><input id="tpsInput" placeholder="Nhắn tin cho đồng đội..."><button class="sq gold" id="tpsSend">➤</button></div>
+  <div class="plist" id="players"></div>
 </section>
 
 <!-- ===== TÀI KHOẢN ===== -->
@@ -382,7 +335,7 @@ body.psa-authenticated .ghostb{display:none!important}body:not(.psa-authenticate
     <button class="li" data-toast="PSA — nền tảng dịch vụ số"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i><span class="t">Về PSA</span><span class="chev">›</span></button>
   </div>
   <button class="ghostb" data-go="login">Đăng nhập / Đăng ký</button>
-  <button class="logoutb" id="logoutBtn">Đăng xuất</button>
+  <button class="logoutb" data-toast="Đăng xuất cần máy chủ xác thực">Đăng xuất</button>
 </section>
 
 <section class="screen" id="s-support">
@@ -457,49 +410,36 @@ body.psa-authenticated .ghostb{display:none!important}body:not(.psa-authenticate
   <p class="sub">Đăng nhập để nạp tiền, theo dõi đơn hàng và đồng đội.</p>
   <div class="card">
     <div class="row" style="margin-bottom:10px"><button class="pill dk" id="tabLogin">Đăng nhập</button><button class="pill" id="tabReg">Đăng ký</button></div>
-    <label class="fld">Email<input id="lgUser" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
+    <label class="fld">Tên tài khoản<input id="lgUser" autocomplete="username" maxlength="20"></label>
     <label class="fld">Mật khẩu<input id="lgPass" type="password" autocomplete="current-password"></label>
     <label class="fld" id="lgPass2Wrap" style="display:none">Nhập lại mật khẩu<input id="lgPass2" type="password" autocomplete="new-password"></label>
     <p id="lgMsg" class="muted" style="min-height:18px;font-size:12px;margin:6px 0"></p>
     <button class="gold" id="lgBtn" style="width:100%">Đăng nhập</button>
-    <p class="muted" style="font-size:11px;margin:10px 0 0">Tài khoản được xác thực và lưu trên Supabase. Bạn có thể đăng nhập trên nhiều thiết bị bằng email này.</p>
+    <p class="muted" style="font-size:11px;margin:10px 0 0">Tài khoản lưu trên thiết bị này. Đăng nhập trên nhiều máy cần máy chủ.</p>
   </div>
 </section>
 
-<!-- ===== QUẢN TRỊ PSA ===== -->
+<!-- ===== QUẢN TRỊ ===== -->
 <section class="screen" id="s-admin">
-  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div class="admin-live">ADMIN</div></header>
-  <div class="admin-hero">
-    <span class="admin-kicker">PSA CONTROL CENTER</span>
-    <h1>Trung tâm quản trị</h1>
-    <p>Quản lý toàn bộ hoạt động của PSA trên một màn hình.</p>
+  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header>
+  <h2 class="h1">Trung tâm quản trị</h2>
+  <p class="sub">Quản lý sản phẩm, đơn hàng, người dùng và nạp rút.</p>
+  <div class="stat2">
+    <div class="card"><b>12.680</b><span class="muted">Người dùng</span></div>
+    <div class="card"><b>3.420</b><span class="muted">Đơn hàng</span></div>
+    <div class="card"><b>156,8M ₫</b><span class="muted">Doanh thu</span></div>
+    <div class="card"><b>3.275</b><span class="muted">Đang online</span></div>
   </div>
-  <div class="admin-section-head"><div><h2>Tổng quan hệ thống</h2><small>Dữ liệu thật sẽ hiển thị sau khi kết nối cơ sở dữ liệu quản trị.</small></div><button class="admin-refresh" data-admin-action="refresh">↻</button></div>
-  <div class="admin-stats">
-    <article class="admin-stat"><span>Người đăng ký</span><b id="admUsers">—</b><small>Tổng tài khoản trên web</small></article>
-    <article class="admin-stat"><span>Đơn khách đã đặt</span><b id="admOrders">—</b><small>Tổng số đơn hàng</small></article>
-    <article class="admin-stat"><span>Tổng doanh thu</span><b id="admRevenue">—</b><small>Đơn đã thanh toán</small></article>
-    <article class="admin-stat"><span>Đang online</span><b id="admOnline">—</b><small>Phiên hoạt động hiện tại</small></article>
+  <div class="admgrid">
+    <button class="admtile" data-toast="Quản lý sản phẩm: cần máy chủ để lưu dữ liệu">Quản lý sản phẩm</button>
+    <button class="admtile" data-toast="Quản lý đơn hàng: cần máy chủ">Quản lý đơn hàng</button>
+    <button class="admtile" data-toast="Quản lý người dùng: cần máy chủ">Quản lý người dùng</button>
+    <button class="admtile" data-go="topup">Quản lý nạp / rút</button>
+    <button class="admtile" data-toast="Quản lý game & dịch vụ: cần máy chủ">Game & dịch vụ</button>
+    <button class="admtile" data-toast="Sự kiện & khuyến mãi: cần máy chủ">Sự kiện & khuyến mãi</button>
+    <button class="admtile" data-toast="Thống kê & báo cáo: cần máy chủ">Thống kê & báo cáo</button>
+    <button class="admtile" data-toast="Cài đặt hệ thống: cần máy chủ">Cài đặt hệ thống</button>
   </div>
-  <div class="admin-section-head"><div><h2>Quản lý</h2><small>Chọn nhóm chức năng cần thao tác.</small></div></div>
-  <div class="admin-modules">
-    <button class="admin-module" data-admin-action="products"><span class="admin-symbol">▦</span><b>Quản lý sản phẩm</b><small>Thêm, sửa, ẩn và xóa sản phẩm</small><i>›</i></button>
-    <button class="admin-module" data-admin-action="orders"><span class="admin-symbol">▤</span><b>Quản lý đơn hàng</b><small>Xem đơn, cập nhật trạng thái</small><i>›</i></button>
-    <button class="admin-module" data-admin-action="wallet"><span class="admin-symbol">₫</span><b>Quản lý nạp / rút</b><small>Kiểm tra giao dịch và số dư</small><i>›</i></button>
-    <button class="admin-module" data-admin-action="events"><span class="admin-symbol">✧</span><b>Sự kiện & khuyến mãi</b><small>Tạo mã giảm giá, chương trình</small><i>›</i></button>
-    <button class="admin-module" data-admin-action="settings"><span class="admin-symbol">⚙</span><b>Cài đặt hệ thống</b><small>Cấu hình website và quyền hạn</small><i>›</i></button>
-    <button class="admin-module" data-admin-action="reports"><span class="admin-symbol">▥</span><b>Thống kê & báo cáo</b><small>Doanh thu, đơn hàng, tăng trưởng</small><i>›</i></button>
-    <button class="admin-module" data-admin-action="games"><span class="admin-symbol">⌘</span><b>Quản lý game & dịch vụ</b><small>Danh mục, giá và trạng thái</small><i>›</i></button>
-    <button class="admin-module" data-admin-action="users"><span class="admin-symbol">♙</span><b>Quản lý người dùng</b><small>Tài khoản, trạng thái, phân quyền</small><i>›</i></button>
-  </div>
-  <div class="admin-section-head"><div><h2>Thao tác nhanh</h2><small>Các tác vụ quản trị thường dùng.</small></div></div>
-  <div class="admin-quick">
-    <button data-admin-action="add-product">＋ Thêm sản phẩm</button>
-    <button data-admin-action="approve-order">✓ Duyệt đơn</button>
-    <button data-admin-action="create-event">✧ Tạo sự kiện</button>
-    <button data-admin-action="send-notice">♧ Gửi thông báo</button>
-  </div>
-  <div class="admin-notice" id="adminNotice">Bảng điều khiển đang ở chế độ giao diện. Chưa hiển thị số liệu giả và chưa cho phép thao tác ghi dữ liệu khi chưa xác thực quyền admin ở máy chủ.</div>
 </section>
 
 <!-- ===== NẠP TIỀN ===== -->
@@ -521,7 +461,7 @@ body.psa-authenticated .ghostb{display:none!important}body:not(.psa-authenticate
 
 <section class="screen" id="s-feature"></section>
 <section class="screen" id="s-generic"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1" id="genTitle"></h2><p class="sub">Mục này đang được dựng theo thiết kế Obsidian Gold. Nội dung sẽ có ở bản tiếp theo.</p></section>
-<nav class="tabbar" id="tabbar"><button class="on" data-go="shop"><span class="i">⌂</span>Trang chủ</button><button data-go="chat"><span class="i">▢</span>Chat thế giới</button><button data-go="team"><span class="i">♧</span>Đồng đội</button><button data-go="account"><span class="i">♙</span>Tài khoản</button><button data-go="support"><span class="i">♧</span>Hỗ trợ</button></nav>
+<nav class="tabbar" id="tabbar"></nav>
 
 <div class="ov" id="drawer" onclick="if(event.target===this)closeMenu()">
   <div class="drawer" id="drawerPanel"></div>
@@ -533,10 +473,9 @@ body.psa-authenticated .ghostb{display:none!important}body:not(.psa-authenticate
 <script src="assets/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-window.addEventListener('error',function(ev){console.error('PSA runtime error:',ev.message);var home=document.getElementById('s-shop');if(home&&!home.classList.contains('on')){document.querySelectorAll('.screen').forEach(function(x){x.classList.remove('on')});home.classList.add('on')}});
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const MENU=[
- {sec:'PSA',items:[['shop','Trang chủ'],['chat','Chat thế giới'],['team','Đồng đội'],['account','Tài khoản'],['support','Hỗ trợ'],['ai-video','PHATS AI VIDEO'],['admin','Quản trị PSA']]},
+ {sec:'PSA',items:[['shop','Trang chủ'],['chat','Chat thế giới'],['team','Đồng đội'],['account','Tài khoản'],['support','Hỗ trợ'],['ai-video','PHATS AI VIDEO']]},
  {sec:'CỘNG ĐỒNG PDM',items:[['community','Cộng đồng'],['friends','Bạn bè của tôi'],['friend-req','Lời mời kết bạn'],['chat-tps','Chat TPS']]},
  {sec:'TRUNG TÂM PDM',items:[['spend','Quản lý chi tiêu & mục tiêu'],['reels','PHATS REELS'],['fish','Game câu cá'],['survival','PHATS SURVIVAL'],['admin','Quản trị']]},
  {sec:'GAME CỦA TÔI',items:[['game-lib','Kho game của tôi']]},
@@ -562,9 +501,8 @@ const PLAYERS=[
  {n:'Lục Tử Kỳ',g:'Nam',y:2007,p:'Đà Nẵng',s:'fight',t:['Call of Duty','PUBG','Free Fire'],c:'#5b5b63'},
  {n:'Vương Ngữ Yên',g:'Nữ',y:2008,p:'Cần Thơ',s:'on',t:['Genshin','Liên Quân','TFT'],c:'#6a6a78'}
 ];
-const safeJSON=(key,fallback)=>{try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(err){console.warn('PSA storage recovery:',key,err);return fallback}};
-const invited=safeJSON('psa_inv',{});
-const chat=safeJSON('psa_chat',[]);
+const invited=JSON.parse(localStorage.getItem('psa_inv')||'{}');
+const chat=JSON.parse(localStorage.getItem('psa_chat')||'[]');
 let liked=false, likeN=12800;
 
 let tt; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
@@ -583,108 +521,26 @@ const ART={
 };
 const ARTKEYS=['tai','mmo','book','web'];
 function drawSvc(q){
-  const items=SVC.filter(x=>x.t.toLowerCase().includes(String(q||'').toLowerCase()));
-  const html=items.map(x=>`<button class="sc ${x.dk?'dk':''}" data-toast="Mở ${esc(x.t)}"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="ar">→</span></button>`).join('');
-  if(html)$('#svc').innerHTML=html;
+  $('#svc').innerHTML=SVC.map((x,i)=>({x,i})).filter(o=>o.x.t.toLowerCase().includes(q.toLowerCase())).map(o=>`<button class="sc ${o.x.dk?'dk':''}" data-toast="Mở ${esc(o.x.t)}"><h3>${esc(o.x.t)}</h3><p>${esc(o.x.d)}</p><span class="ar">→</span></button>`).join('');
 }
-function renderChat(messages){
+function renderChat(){
   const box=$('#chatBox');
-  box.querySelectorAll('.msg-row').forEach(m=>m.remove());
-  (messages||chat).forEach(m=>{
-    const mine=!!m.me||(window.PSA_CHAT_UID&&m.user_id===window.PSA_CHAT_UID);
-    const name=m.username||m.who||'Thành viên PSA';
-    const avatar=m.avatar_url||'';
-    const row=document.createElement('div');row.className='msg-row'+(mine?' me':'');
-    const av=avatar?'<img class="chat-avatar" src="'+esc(avatar)+'" alt="">':'<span class="chat-avatar chat-avatar-fallback">'+esc(name.trim().slice(0,1).toUpperCase()||'P')+'</span>';
-    const bubble=document.createElement('div');bubble.className='msg'+(mine?' me':'');
-    const small=document.createElement('small');small.textContent=mine?'Bạn':name;
-    const body=document.createElement('span');body.textContent=m.content||m.text||'';
-    bubble.append(small,body);
-    if(m.image_url){const image=document.createElement('img');image.className='msg-image';image.src=m.image_url;image.alt='Ảnh được gửi trong chat';image.loading='lazy';image.addEventListener('click',()=>window.open(m.image_url,'_blank','noopener'));bubble.appendChild(image)}
-    row.innerHTML=av;row.appendChild(bubble);box.appendChild(row);
-  });
+  box.querySelectorAll('.msg').forEach(m=>m.remove());
+  chat.forEach(m=>{const d=document.createElement('div');d.className='msg'+(m.me?' me':'');d.innerHTML=`<small>${esc(m.who)}</small>${esc(m.text)}`;box.appendChild(d)});
   box.scrollTop=box.scrollHeight;
 }
-let teamUsers=[],teamInvites=[],teamPresence={},teamChannel=null,tpsChannel=null,currentTpsConversation=null,teamHeartbeatTimer=null;
-const BOT_NAMES=['Ngô Tấn Phát','Phương Thùy'];
-function botIsOnline(name,now=new Date()){
-  const local=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Ho_Chi_Minh'}));
-  const mins=local.getHours()*60+local.getMinutes();
-  const day=Math.floor(Date.UTC(local.getFullYear(),local.getMonth(),local.getDate())/86400000);
-  const offset=(day+(name==='Phương Thùy'?1:0))%4;
-  const slots=[7,11,15,20].map((h,i)=>((h+((i+offset)%2))%24)*60);
-  return slots.some(st=>mins>=st&&mins<st+60);
-}
-function botProfiles(){return PLAYERS.slice(0,2).filter(p=>botIsOnline(p.n)).map(p=>({...p,id:'bot-'+p.n,avatar_url:'',bot:true,online:true}));}
-function profileAvatar(p){return p.avatar_url||p.avatar||''}
 function renderTeam(){
-  $('#teamTabs').innerHTML=TEAM_TABS.map((t,i)=>`<button class="pill ${i?'':'dk'}" data-team-tab="${i}">${t}${i===3&&teamInvites.filter(x=>x.receiver_id===window.PSA_CHAT_UID&&x.status==='pending').length?' · '+teamInvites.filter(x=>x.receiver_id===window.PSA_CHAT_UID&&x.status==='pending').length:''}</button>`).join('');
+  $('#teamTabs').innerHTML=TEAM_TABS.map((t,i)=>`<button class="pill ${i?'':'dk'}" data-toast="${i?t+' - đang hoàn thiện':''}">${t}</button>`).join('');
   $('#teamFilters').innerHTML=FILTERS.map(f=>`<button class="pill" data-toast="Bộ lọc: ${esc(f)}">${esc(f)}</button>`).join('');
-  $('#teamSeg').innerHTML=SEG.map((x,i)=>`<button class="pill ${i?'':'dk'}" data-seg="${i}">${x}</button>`).join('');
-  drawPlayers($('#teamQ')?.value||'');
+  $('#teamSeg').innerHTML=SEG.map((s,i)=>`<button class="pill ${i?'':'dk'}" data-seg="${i}">${s}</button>`).join('');
+  drawPlayers('');
 }
-function drawPlayers(q=''){
-  const bots=botProfiles();
-  const users=teamUsers.filter(p=>p.auth_user_id!==window.PSA_CHAT_UID).map(p=>({...p,id:p.auth_user_id,bot:false,online:!!teamPresence[p.auth_user_id]&&Date.now()-new Date(teamPresence[p.auth_user_id]).getTime()<120000}));
-  const all=[...bots,...users].filter(p=>([p.username||p.n,p.location||p.p,p.favorite_game||'',p.gender||p.g,...(p.t||[])].join(' ')).toLowerCase().includes(q.toLowerCase()));
-  $('#players').innerHTML=all.map(p=>{
-    const name=p.username||p.n||'Thành viên PSA',avatar=profileAvatar(p),init=name.trim().split(/\s+/).map(w=>w[0]).slice(-2).join('').toUpperCase();
-    const games=p.t||String(p.favorite_game||'').split(',').filter(Boolean);
-    const online=p.bot?p.online:p.online;
-    const status=online?'<span class="badge" style="background:#1fa04a">● Online</span>':'<span class="badge" style="background:#666">Ngoại tuyến</span>';
-    const already=teamInvites.some(x=>x.sender_id===window.PSA_CHAT_UID&&x.receiver_id===p.id&&x.status==='pending');
-    return `<div class="player"><div class="av" style="overflow:hidden;background:linear-gradient(160deg,#b9964b,#171717)">${avatar?`<img src="${esc(avatar)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(init)}</div><div style="min-width:0"><div class="st">${status}</div><div class="nm">${esc(name)} ${p.bot?'<small style="color:#c9a44f">BOT PSA</small>':''}</div><div class="meta">${esc(p.gender||p.g||'')} · ${esc(p.birth_year||p.y||'')} · 📍 ${esc(p.location||p.p||'')}</div><div>${games.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${p.bot?'<button class="invite done" disabled>Bot cộng đồng</button>':`<button class="invite ${already?'done':''}" data-inv="${esc(p.id)}" ${already?'disabled':''}>${already?'Đã gửi lời mời':'Mời lập đội'}</button>`}</div></div>`
-  }).join('')||'<p class="muted">Chưa có thành viên phù hợp. Đăng nhập và hoàn thiện hồ sơ để xuất hiện tại đây.</p>';
-}
-async function loadTeamData(){
- if(!REMOTE||!sb)return;
- const {data:{user}}=await sb.auth.getUser();if(!user)return;
- const [pr,ps,iv]=await Promise.all([
-  sb.from('profiles').select('auth_user_id,username,gender,birth_year,location,favorite_game,avatar_url,avatar').not('auth_user_id','is',null).limit(200),
-  sb.from('team_presence').select('user_id,last_seen_at'),
-  sb.from('team_invites').select('*').order('created_at',{ascending:false}).limit(100)
- ]);
- if(pr.error)toast('Không tải được thành viên: '+pr.error.message);
- teamUsers=pr.data||[];teamPresence=Object.fromEntries((ps.data||[]).map(x=>[x.user_id,x.last_seen_at]));teamInvites=iv.data||[];
- drawPlayers($('#teamQ')?.value||'');renderTeamInbox();
- await sb.from('team_presence').upsert({user_id:user.id,last_seen_at:new Date().toISOString()},{onConflict:'user_id'});
- if(teamHeartbeatTimer)clearInterval(teamHeartbeatTimer);
- teamHeartbeatTimer=setInterval(async()=>{if(document.visibilityState==='visible'){await sb.from('team_presence').upsert({user_id:user.id,last_seen_at:new Date().toISOString()},{onConflict:'user_id'});}},45000);
- if(teamChannel)await sb.removeChannel(teamChannel);
- teamChannel=sb.channel('psa-team-live').on('postgres_changes',{event:'*',schema:'public',table:'team_presence'},()=>loadTeamData()).on('postgres_changes',{event:'*',schema:'public',table:'team_invites'},()=>loadTeamData()).subscribe();
-}
-function renderTeamInbox(){
- const box=$('#teamInbox');if(!box)return;
- const mine=teamInvites.filter(x=>x.receiver_id===window.PSA_CHAT_UID&&x.status==='pending');
- const sent=teamInvites.filter(x=>x.sender_id===window.PSA_CHAT_UID);
- box.innerHTML='<h3>Lời mời nhận được</h3>'+(mine.map(x=>{const p=teamUsers.find(u=>u.auth_user_id===x.sender_id)||{};return `<div class="player"><div><b>${esc(p.username||'Thành viên PSA')}</b><p class="muted">Muốn lập đội với bạn</p><button class="invite" data-accept="${x.id}">Chấp nhận</button> <button class="invite done" data-decline="${x.id}">Từ chối</button></div></div>`}).join('')||'<p class="muted">Không có lời mời mới.</p>')+'<h3>Lời mời đã gửi</h3>'+sent.map(x=>{const p=teamUsers.find(u=>u.auth_user_id===x.receiver_id)||{};return `<p class="muted">${esc(p.username||'Thành viên PSA')} · ${x.status==='pending'?'Đang chờ':x.status==='accepted'?'Đã chấp nhận':x.status==='declined'?'Đã từ chối':'Đã hủy'}</p>`}).join('');
-}
-async function sendTeamInvite(id){
- if(!REMOTE||!sb||!window.PSA_CHAT_UID){toast('Đăng nhập để mời đồng đội.');go('login');return}
- const {error}=await sb.from('team_invites').insert({sender_id:window.PSA_CHAT_UID,receiver_id:id});
- if(error){toast(error.code==='23505'?'Bạn đã gửi lời mời này.':'Không gửi được lời mời: '+error.message);return}
- toast('Đã gửi lời mời lập đội');await loadTeamData();
-}
-async function answerTeamInvite(id,accept){
- if(!accept){const {error}=await sb.from('team_invites').update({status:'declined',responded_at:new Date().toISOString()}).eq('id',id).eq('receiver_id',window.PSA_CHAT_UID);if(error)return toast('Không cập nhật được lời mời: '+error.message);toast('Đã từ chối lời mời');await loadTeamData();return}
- const {data,error}=await sb.rpc('psa_accept_team_invite',{p_invite_id:id});if(error)return toast('Không thể chấp nhận: '+error.message);
- toast('Đã chấp nhận. Đang mở Chat TPS');await openTpsConversation(data);
-}
-async function openTpsConversation(id){
- currentTpsConversation=id;go('chat-tps');
- const box=$('#tpsMessages');if(!box)return;
- const {data,error}=await sb.from('team_messages').select('id,sender_id,content,created_at').eq('conversation_id',id).order('created_at').limit(100);
- if(error){box.textContent='Không tải được tin nhắn: '+error.message;return}
- renderTpsMessages(data||[]);
- if(tpsChannel)await sb.removeChannel(tpsChannel);
- tpsChannel=sb.channel('tps-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'team_messages',filter:'conversation_id=eq.'+id},payload=>{renderTpsMessages([...(window._tpsMessages||[]),payload.new])}).subscribe();
-}
-function renderTpsMessages(rows){window._tpsMessages=rows;$('#tpsMessages').innerHTML=rows.map(m=>`<div class="msg-row ${m.sender_id===window.PSA_CHAT_UID?'me':''}"><div class="msg ${m.sender_id===window.PSA_CHAT_UID?'me':''}"><small>${m.sender_id===window.PSA_CHAT_UID?'Bạn':'Đồng đội'}</small><span>${esc(m.content)}</span></div></div>`).join('')||'<p class="muted">Bắt đầu cuộc trò chuyện.</p>'}
-async function sendTpsMessage(){
- const input=$('#tpsInput'),v=input.value.trim();if(!v||!currentTpsConversation)return;
- const {error}=await sb.from('team_messages').insert({conversation_id:currentTpsConversation,sender_id:window.PSA_CHAT_UID,content:v});
- if(error)return toast('Không gửi được tin nhắn: '+error.message);
- input.value='';
+function drawPlayers(q){
+  $('#players').innerHTML=PLAYERS.filter(p=>(p.n+' '+p.t.join(' ')+' '+p.p).toLowerCase().includes(q.toLowerCase())).map((p,i)=>{
+    const id=PLAYERS.indexOf(p),done=!!invited[id];
+    const st=p.s==='on'?'<span class="badge" style="background:#1fa04a">+ Online</span>':'<span class="badge" style="background:#e8860b">Trong trận</span>';
+    const init=p.n.split(' ').map(w=>w[0]).slice(-2).join('');
+    return `<div class="player"><div class="av" style="background:linear-gradient(160deg,${p.c},#111)">${esc(init)}</div><div><div class="st">${st}</div><div class="nm">${esc(p.n)} <span style="color:#2a7de1">✔</span></div><div class="meta">${p.g==='Nam'?'♂':'♀'} ${p.g} · ${p.y} · 📍 ${esc(p.p)}</div><div>${p.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><button class="invite ${done?'done':''}" data-inv="${id}">${done?'✔ Đã mời':'👥 Mời lập đội'}</button></div></div>`}).join('');
 }
 function renderSupport(){
   const topics=$('#topics');
@@ -704,7 +560,6 @@ function renderTabs(){
 
 /* navigation */
 function go(id){
-  document.body.classList.toggle('psa-shop-active',id==='shop');
   $$('.screen').forEach(x=>x.classList.remove('on'));
   const sec=document.getElementById('s-'+id);
   if(id==='game-lib' && sec){sec.classList.add('on')}
@@ -717,33 +572,7 @@ function go(id){
   document.documentElement.scrollTop=0;document.body.scrollTop=0;
   history.replaceState(null,'','#'+id);
 }
-function openMenu(){
-  const panel=document.getElementById('drawerPanel');
-  const overlay=document.getElementById('drawer');
-  if(!panel||!overlay)return;
-  const active=document.querySelector('.screen.on');
-  const current=active&&active.id?active.id.slice(2):'shop';
-  let html='';
-  try{
-    const groups=Array.isArray(MENU)?MENU:[];
-    groups.forEach(function(group){
-      if(!group||!Array.isArray(group.items))return;
-      if(group.sec)html+='<div class="msec">'+String(group.sec)+'</div>';
-      group.items.forEach(function(item){
-        if(!Array.isArray(item)||item.length<2)return;
-        const id=String(item[0]),label=String(item[1]);
-        html+='<button type="button" class="'+(current===id?'cur':'')+'" data-go="'+id+'"><span class="mico">'+label.slice(0,1)+'</span><span>'+label+'</span></button>';
-      });
-    });
-    if(!html)throw new Error('Danh sách MENU rỗng hoặc sai cấu trúc');
-    panel.innerHTML=html;
-  }catch(err){
-    console.error('PSA menu error:',err);
-    panel.innerHTML='<div style="padding:24px;color:#F5F1E8"><b>Menu PSA</b><p>Không thể dựng danh sách menu: '+String(err&&err.message||err)+'</p></div>';
-  }
-  panel.scrollTop=0;
-  overlay.classList.add('on');
-}
+function openMenu(){$('#drawer').classList.add('on')}
 function closeMenu(){$('#drawer').classList.remove('on')}
 
 document.addEventListener('click',e=>{
@@ -753,53 +582,14 @@ document.addEventListener('click',e=>{
   if(t.dataset.go){go(t.dataset.go);return}
   if(t.dataset.chip!==undefined){$$('[data-chip]').forEach(b=>b.classList.toggle('dk',b===t));return}
   if(t.dataset.seg!==undefined){$$('[data-seg]').forEach(b=>b.classList.toggle('dk',b===t));return}
-  if(t.dataset.inv!==undefined){sendTeamInvite(t.dataset.inv);return}
-  if(t.dataset.accept){answerTeamInvite(t.dataset.accept,true);return}
-  if(t.dataset.decline){answerTeamInvite(t.dataset.decline,false);return}
-  if(t.dataset.teamTab==='3'){renderTeamInbox();$('#teamInbox').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(t.dataset.inv!==undefined){const id=t.dataset.inv;invited[id]=!invited[id];if(invited[id])addXp(10);localStorage.setItem('psa_inv',JSON.stringify(invited));drawPlayers($('#teamQ').value);toast(invited[id]?'Đã gửi lời mời (lưu trên thiết bị)':'Đã hủy lời mời');return}
   if(t.hasAttribute('data-like')){liked=!liked;likeN+=liked?100:-100;renderReels();toast(liked?'Đã thích video':'Đã bỏ thích');return}
   if(t.hasAttribute('data-share')){if(navigator.share)navigator.share({title:'PSA Reels',text:'PHATS REELS'}).catch(()=>{});else toast('Đã sao chép liên kết');return}
   if(t.dataset.toast){toast(t.dataset.toast);return}
 });
 $('#shopQ').addEventListener('input',e=>drawSvc(e.target.value));
 $('#teamQ').addEventListener('input',e=>drawPlayers(e.target.value));
-$('#tpsSend').addEventListener('click',sendTpsMessage);$('#tpsInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendTpsMessage()});
-let selectedChatImage=null;
-$('#chatImageBtn').addEventListener('click',()=>{
-  if(!REMOTE||!sb){toast('Chat ảnh cần kết nối máy chủ.');return}
-  $('#chatFile').click();
-});
-$('#chatFile').addEventListener('change',e=>{
-  const f=e.target.files?.[0];selectedChatImage=f||null;
-  const note=$('#chatFileNote');
-  if(!f){note.textContent='';return}
-  if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)||f.size>5*1024*1024){
-    selectedChatImage=null;e.target.value='';note.textContent='Chỉ nhận JPG, PNG, WEBP, GIF tối đa 5 MB.';return;
-  }
-  note.textContent='Ảnh đã chọn: '+f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB';
-});
-async function send(){
-  const v=$('#chatIn').value.trim(),file=selectedChatImage;
-  if(!v&&!file)return;
-  if(!REMOTE||!sb){toast('Chat cộng đồng cần kết nối máy chủ.');return}
-  const {data:{user}}=await sb.auth.getUser();
-  if(!user){toast('Đăng nhập để gửi tin nhắn.');go('login');return}
-  $('#sendBtn').disabled=true;$('#chatImageBtn').disabled=true;
-  try{
-    let imageUrl=null;
-    if(file){
-      const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif' })[file.type];
-      const path=user.id+'/'+Date.now()+'-'+crypto.randomUUID()+'.'+ext;
-      const {error:uploadError}=await sb.storage.from('community-media').upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});
-      if(uploadError)throw uploadError;
-      imageUrl=sb.storage.from('community-media').getPublicUrl(path).data.publicUrl;
-    }
-    const {error}=await sb.from('world_messages').insert({user_id:user.id,content:v,image_url:imageUrl});
-    if(error)throw error;
-    $('#chatIn').value='';$('#chatFile').value='';selectedChatImage=null;$('#chatFileNote').textContent='';addXp(5);
-  }catch(error){toast('Không gửi được: '+(error.message||'Lỗi tải ảnh'))}
-  finally{$('#sendBtn').disabled=false;$('#chatImageBtn').disabled=false}
-}
+function send(){const v=$('#chatIn').value.trim();if(!v)return;chat.push({who:'Bạn',text:v,me:1});chat.push({who:'PDM BOT',text:'Cảm ơn bạn đã tham gia cộng đồng PSA!'});localStorage.setItem('psa_chat',JSON.stringify(chat));$('#chatIn').value='';addXp(5);renderChat()}
 $('#sendBtn').addEventListener('click',send);
 $('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
@@ -808,88 +598,27 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 /* ===== Chế độ máy chủ (khi đã điền assets/config.js) ===== */
 const REMOTE = !!(window.PSA_CONFIG && window.PSA_CONFIG.SUPABASE_URL && window.PSA_CONFIG.SUPABASE_ANON_KEY && window.supabase);
 const sb = REMOTE ? window.supabase.createClient(window.PSA_CONFIG.SUPABASE_URL, window.PSA_CONFIG.SUPABASE_ANON_KEY) : null;
-let worldChatChannel=null;
-async function startWorldChat(user){
-  if(!REMOTE||!sb||!user)return;
-  window.PSA_CHAT_UID=user.id;
-  $('#chatNote').textContent='Tin nhắn cộng đồng được đồng bộ trực tiếp. Bạn cần đăng nhập để gửi tin.';
-  const {data,error}=await sb.from('world_messages').select('id,user_id,username,avatar_url,content,image_url,created_at').order('created_at',{ascending:true}).limit(100);
-  if(error){$('#chatNote').textContent='Không tải được tin nhắn: '+error.message;return}
-  renderChat(data||[]);
-  if(worldChatChannel)await sb.removeChannel(worldChatChannel);
-  worldChatChannel=sb.channel('psa-world-chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'world_messages'},payload=>{
-    const msg=payload.new;
-    const row=document.createElement('div');row.className='msg-row'+(msg.user_id===window.PSA_CHAT_UID?' me':'');
-    const name=msg.username||'Thành viên PSA';
-    const avatar=msg.avatar_url?'<img class="chat-avatar" src="'+esc(msg.avatar_url)+'" alt="">':'<span class="chat-avatar chat-avatar-fallback">'+esc(name.slice(0,1).toUpperCase())+'</span>';
-    const bubble=document.createElement('div');bubble.className='msg'+(msg.user_id===window.PSA_CHAT_UID?' me':'');
-    const small=document.createElement('small');small.textContent=msg.user_id===window.PSA_CHAT_UID?'Bạn':name;
-    const body=document.createElement('span');body.textContent=msg.content||'';
-    bubble.append(small,body);
-    if(msg.image_url){const image=document.createElement('img');image.className='msg-image';image.src=msg.image_url;image.alt='Ảnh được gửi trong chat';image.loading='lazy';image.addEventListener('click',()=>window.open(msg.image_url,'_blank','noopener'));bubble.appendChild(image)}
-    row.innerHTML=avatar;row.appendChild(bubble);$('#chatBox').appendChild(row);$('#chatBox').scrollTop=$('#chatBox').scrollHeight;
-  }).subscribe();
-}
-function stopWorldChat(){if(worldChatChannel&&sb){sb.removeChannel(worldChatChannel);worldChatChannel=null}}
-
-const mailOf = email => email.trim().toLowerCase();
+const mailOf = u => u.toLowerCase() + '@users.psa.app';
 async function remoteLogin(){
-  if(!REMOTE||!sb)return lgMsg('Chưa kết nối Supabase. Hãy cấu hình assets/config.js.');
-  const email=mailOf($('#lgUser').value), p=$('#lgPass').value;
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return lgMsg('Vui lòng nhập email hợp lệ.');
+  const u=$('#lgUser').value.trim(), p=$('#lgPass').value;
+  if(u.length<3)return lgMsg('Tên tài khoản tối thiểu 3 ký tự.');
   if(p.length<6)return lgMsg('Mật khẩu tối thiểu 6 ký tự.');
   if(lgMode==='reg'){
     if($('#lgPass2').value!==p)return lgMsg('Mật khẩu nhập lại không khớp.');
-    const {data,error}=await sb.auth.signUp({email,password:p,options:{emailRedirectTo:location.origin+location.pathname}});
+    const {error}=await sb.auth.signUp({email:mailOf(u),password:p,options:{data:{username:u}}});
     if(error)return lgMsg(error.message);
-    if(data.session){lgSet('login');lgMsg('Đăng ký thành công. Bạn đã đăng nhập.',true);go('account');await loadRemoteAccount();}
-    else{lgSet('login');lgMsg('Đã gửi email xác nhận. Mở hộp thư và xác minh trước khi đăng nhập.',true);}
-    return;
+    lgSet('login');return lgMsg('Đăng ký xong. Hãy đăng nhập.',true);
   }
-  const {data,error}=await sb.auth.signInWithPassword({email,password:p});
-  if(error)return lgMsg(error.message.includes('Email not confirmed')?'Bạn cần xác nhận email trước khi đăng nhập.': 'Email hoặc mật khẩu không chính xác.');
-  $('#lgPass').value='';toast('Đăng nhập thành công');go('account');await loadRemoteAccount();
+  const {error}=await sb.auth.signInWithPassword({email:mailOf(u),password:p});
+  if(error)return lgMsg('Sai tài khoản hoặc mật khẩu.');
+  $('#lgPass').value='';toast('Xin chào '+u);go('account');loadRemoteAccount();
 }
-async function loadAdminDashboard(){
-  const notice=$('#adminNotice');
-  const setNotice=t=>{if(notice)notice.textContent=t};
-  if(!REMOTE||!sb){setNotice('Cần kết nối Supabase và đăng nhập bằng tài khoản admin.');toast('Vui lòng đăng nhập tài khoản quản trị');go('login');return}
-  const {data:{user},error:userError}=await sb.auth.getUser();
-  if(userError||!user){setNotice('Phiên đăng nhập không hợp lệ.');toast('Vui lòng đăng nhập');go('login');return}
-  const {data:isAdmin,error:adminError}=await sb.rpc('is_admin');
-  if(adminError||isAdmin!==true){setNotice('Tài khoản hiện tại chưa được cấp quyền admin.');toast('Bạn không có quyền truy cập trang quản trị');go('shop');return}
-  const {data:stats,error}=await sb.rpc('psa_admin_dashboard_stats');
-  if(error){setNotice('Không tải được thống kê: '+error.message);return}
-  const fmt=n=>Number(n||0).toLocaleString('vi-VN');
-  $('#admUsers').textContent=fmt(stats.registered_users);
-  $('#admOrders').textContent=fmt(stats.orders_total);
-  $('#admRevenue').textContent=fmt(stats.revenue_total)+' ₫';
-  $('#admOnline').textContent=fmt(stats.online_users);
-  setNotice('Đã tải số liệu từ Supabase. Số khách online được tính theo hoạt động trong 5 phút gần nhất.');
-}
-async function updatePsaPresence(){
-  if(!REMOTE||!sb||document.visibilityState==='hidden')return;
-  const {data:{user}}=await sb.auth.getUser();
-  if(user)await sb.from('user_presence').upsert({user_id:user.id,last_seen_at:new Date().toISOString()});
-}
-document.addEventListener('visibilitychange',updatePsaPresence);
-setInterval(updatePsaPresence,60000);
 async function loadRemoteAccount(){
-  if(!REMOTE||!sb)return;
+  if(!REMOTE)return;
   const {data:{user}}=await sb.auth.getUser();
   if(!user)return;
-  const {data}=await sb.from('profiles').select('username,avatar_url,avatar').eq('auth_user_id',user.id).maybeSingle();
-  const name=data?.username||user.user_metadata?.username||user.email||'Tài khoản PSA';
-  const avatar=data?.avatar_url||data?.avatar||user.user_metadata?.avatar_url||localStorage.getItem('psa_avatar')||'';
-  localStorage.setItem(SESS_KEY,name);
-  if(avatar)localStorage.setItem('psa_avatar',avatar);
-  localStorage.setItem('psa_last_profile',JSON.stringify({name,avatar,id:user.id.slice(0,8).toUpperCase()}));
-  setPsaAuthUI(true);
-  window.PSA_CHAT_UID=user.id;
-  window.PSA_CHAT_PROFILE={name,avatar};
-  document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent=name);
-  document.querySelectorAll('[data-acc-id]').forEach(e=>e.textContent=user.id.slice(0,8).toUpperCase());
-  document.querySelectorAll('[data-av] .avimg').forEach(im=>{if(avatar){im.src=avatar;im.hidden=false;const init=im.parentElement.querySelector('.avinit');if(init)init.hidden=true;}});
+  const {data}=await sb.from('profiles').select('username,balance').eq('id',user.id).single();
+  if(data){document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent=data.username);document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(data.balance).toLocaleString('vi-VN')+' ₫');}
 }
 async function remoteTopup(){
   const a=Number($('#tpAmt').value);
@@ -911,8 +640,20 @@ const accs=()=>{try{return JSON.parse(localStorage.getItem(ACC_KEY)||'{}')}catch
 function lgSet(m){lgMode=m;$('#tabLogin').classList.toggle('dk',m==='login');$('#tabReg').classList.toggle('dk',m==='reg');$('#lgPass2Wrap').style.display=m==='reg'?'grid':'none';$('#lgBtn').textContent=m==='reg'?'Đăng ký':'Đăng nhập';$('#lgMsg').textContent=''}
 function lgMsg(t,ok){const e=$('#lgMsg');e.textContent=t;e.style.color=ok?'#1f7a3d':'#b42318'}
 function lgSubmit(){
-  if(!REMOTE||!sb)return lgMsg('Chưa kết nối Supabase. Không thể tạo tài khoản cục bộ.');
-  return remoteLogin();
+  if(REMOTE)return remoteLogin();
+  const u=$('#lgUser').value.trim(), p=$('#lgPass').value;
+  if(u.length<3)return lgMsg('Tên tài khoản tối thiểu 3 ký tự.');
+  if(p.length<6)return lgMsg('Mật khẩu tối thiểu 6 ký tự.');
+  const db=accs();
+  if(lgMode==='reg'){
+    if($('#lgPass2').value!==p)return lgMsg('Mật khẩu nhập lại không khớp.');
+    if(db[u])return lgMsg('Tên tài khoản đã tồn tại.');
+    db[u]=hashPw(p);localStorage.setItem(ACC_KEY,JSON.stringify(db));
+    lgSet('login');lgMsg('Đăng ký xong. Hãy đăng nhập.',true);return;
+  }
+  if(!db[u])return lgMsg('Tài khoản không tồn tại. Hãy đăng ký.');
+  if(db[u]!==hashPw(p))return lgMsg('Sai mật khẩu.');
+  localStorage.setItem(SESS_KEY,u);$('#lgPass').value='';toast('Xin chào '+u);go('account');
 }
 function tpHist(){const h=JSON.parse(localStorage.getItem(TP_KEY)||'[]');$('#tpHist').innerHTML=h.length?h.slice(-6).reverse().map(x=>`<div>${new Date(x.d).toLocaleString('vi-VN')} · ${Number(x.a).toLocaleString('vi-VN')} ₫ · <b>chờ xác nhận</b> · nội dung: ${esc(x.c)}</div>`).join(''):'Chưa có.'}
 function tpMake(){
@@ -929,34 +670,13 @@ function tpMake(){
 $('#tabLogin').addEventListener('click',()=>lgSet('login'));
 $('#tabReg').addEventListener('click',()=>lgSet('reg'));
 $('#lgBtn').addEventListener('click',lgSubmit);
-function setPsaAuthUI(isIn){document.body.classList.toggle('psa-authenticated',!!isIn);document.querySelectorAll('.ghostb').forEach(e=>e.hidden=!!isIn);document.querySelectorAll('.logoutb').forEach(e=>e.hidden=!isIn)}
-function clearPsaSignedInPresentation(){
-  // Keep the last displayed name/avatar as a local profile hint; Supabase remains the authority for authentication.
-  setPsaAuthUI(false);
-  renderAccount();renderTabs();
-}
-$('#logoutBtn').addEventListener('click',async()=>{
-  if(!REMOTE||!sb)return toast('Chưa kết nối Supabase.');
-  const {error}=await sb.auth.signOut();
-  if(error)return toast('Không thể đăng xuất: '+error.message);
-  clearPsaSignedInPresentation();
-  $('#lgUser').value='';$('#lgPass').value='';
-  toast('Đã đăng xuất');go('login');
-});
-if(REMOTE&&sb){
-  sb.auth.onAuthStateChange((event,session)=>{
-    if(session?.user){loadRemoteAccount();startWorldChat(session.user);loadTeamData();}
-    if(event==='SIGNED_OUT'){window.PSA_CHAT_UID=null;window.PSA_CHAT_PROFILE=null;stopWorldChat();teamUsers=[];teamInvites=[];teamPresence={};if(teamHeartbeatTimer)clearInterval(teamHeartbeatTimer);drawPlayers('');clearPsaSignedInPresentation();}
-  });
-  sb.auth.getSession().then(({data})=>{if(data.session){loadRemoteAccount();startWorldChat(data.session.user);loadTeamData();}else{clearPsaSignedInPresentation();$('#chatNote').textContent='Đăng nhập để trò chuyện trực tiếp cùng cộng đồng PSA.';}});
-}
 ['#lgUser','#lgPass','#lgPass2'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')lgSubmit()}));
 $('#tpMake').addEventListener('click',tpMake);
 $$('[data-amt]').forEach(b=>b.addEventListener('click',()=>{$('#tpAmt').value=b.dataset.amt}));
 const _go=go;
-go=function(id){ if(id==='topup')tpHist(); if(id==='admin')loadAdminDashboard(); _go(id); };
+go=function(id){ if(id==='topup')tpHist(); _go(id); };
 const sess=localStorage.getItem(SESS_KEY);
-if(sess){setPsaAuthUI(false);renderAccount();}else{try{const cached=JSON.parse(localStorage.getItem('psa_last_profile')||'{}');if(cached.name){localStorage.setItem(SESS_KEY,cached.name);if(cached.avatar)localStorage.setItem('psa_avatar',cached.avatar);}}catch(e){}setPsaAuthUI(false);renderAccount();}
+if(sess){ $$('.hdr').forEach(()=>{}); }
 
 const FEATURES={"fish":{"t":"Game câu cá","d":"Thả cần để bắt cá. Mỗi con cá cho điểm."},"ai-video": {"t": "PHATS AI VIDEO", "d": "Mô tả video bạn muốn. Hệ thống tạo video và gửi lại.", "note": "Tạo video AI cần dịch vụ máy chủ. Yêu cầu được ghi nhận và xử lý sau.", "fields": [{"k": "prompt", "l": "Mô tả video", "tag": "textarea"}, {"k": "sec", "l": "Độ dài (giây)", "type": "number"}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu của bạn", "st": "Chờ xử lý", "primary": "prompt"}, "community": {"t": "Cộng đồng", "d": "Đăng bài và xem bài trong cộng đồng PDM.", "fields": [{"k": "text", "l": "Nội dung bài", "tag": "textarea"}], "btn": "Đăng bài", "listT": "Bài bạn đã đăng", "primary": "text", "note": "Bài đăng hiện lưu trên thiết bị. Chia sẻ với mọi người cần máy chủ."}, "friends": {"t": "Bạn bè của tôi", "d": "Danh sách bạn bè.", "fields": [{"k": "name", "l": "Tên người chơi"}], "btn": "Thêm bạn", "listT": "Bạn bè", "primary": "name"}, "friend-req": {"t": "Lời mời kết bạn", "d": "Ghi lại lời mời bạn đã gửi hoặc nhận.", "fields": [{"k": "name", "l": "Tên người chơi"}, {"k": "dir", "l": "Loại", "tag": "select", "opts": ["Tôi gửi", "Tôi nhận"]}], "btn": "Ghi lời mời", "listT": "Lời mời", "primary": "name", "secondary": "dir"}, "chat-tps": {"t": "Chat TPS", "d": "Ghi chú trao đổi của nhóm TPS.", "fields": [{"k": "text", "l": "Tin nhắn", "tag": "textarea"}], "btn": "Lưu", "listT": "Tin nhắn", "primary": "text"}, "spend": {"t": "Quản lý chi tiêu & mục tiêu", "d": "Ghi thu chi và theo dõi số dư của bạn.", "fields": [{"k": "amount", "l": "Số tiền (₫)", "type": "number"}, {"k": "type", "l": "Loại", "tag": "select", "opts": ["Chi tiêu", "Thu nhập"]}, {"k": "cat", "l": "Danh mục"}, {"k": "note", "l": "Ghi chú"}], "btn": "Lưu giao dịch", "listT": "Giao dịch", "primary": "cat", "secondary": "note", "amountKey": "amount", "sumKey": "type"}, "survival": {"t": "PHATS SURVIVAL", "d": "Tạo đội chơi. Vào trận cần máy chủ game.", "note": "Vào trận và xếp hạng cần máy chủ game. Đội bạn tạo được lưu trên thiết bị.", "fields": [{"k": "team", "l": "Tên đội"}, {"k": "mode", "l": "Chế độ", "tag": "select", "opts": ["Solo", "Đội 2", "Đội 4"]}], "btn": "Tạo đội", "listT": "Đội của bạn", "primary": "team", "secondary": "mode"}, "game-lib": {"t": "Kho game của tôi", "d": "Các game bạn đang chơi.", "fields": [{"k": "name", "l": "Tên game"}, {"k": "hours", "l": "Số giờ đã chơi", "type": "number"}], "btn": "Thêm game", "listT": "Game của bạn", "primary": "name", "secondary": "hours"}, "ai-image": {"t": "Tạo ảnh AI", "d": "Mô tả ảnh bạn muốn.", "note": "Tạo ảnh AI cần dịch vụ máy chủ. Yêu cầu được ghi nhận.", "fields": [{"k": "prompt", "l": "Mô tả ảnh", "tag": "textarea"}, {"k": "size", "l": "Kích thước", "tag": "select", "opts": ["1024×1024", "1920×1080", "1080×1920"]}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu tạo ảnh", "st": "Chờ xử lý", "primary": "prompt", "secondary": "size"}, "travel": {"t": "PHATS TREVAL", "d": "Yêu cầu đặt vé và tour du lịch.", "fields": [{"k": "from", "l": "Điểm đi"}, {"k": "to", "l": "Điểm đến"}, {"k": "date", "l": "Ngày đi", "type": "date"}], "btn": "Gửi yêu cầu đặt", "listT": "Yêu cầu đặt", "st": "Chờ xác nhận", "primary": "to", "secondary": "from"}, "membership": {"t": "PHATS MEMBERSHIP", "d": "Chọn gói thành viên để nhận ưu đãi.", "static": [["Gói Tiêu chuẩn", "Giảm 5% dịch vụ"], ["Gói VIP Pro", "Giảm 15%, ưu tiên hỗ trợ"]], "fields": [{"k": "plan", "l": "Chọn gói", "tag": "select", "opts": ["Tiêu chuẩn", "VIP Pro"]}], "btn": "Đăng ký gói", "listT": "Gói đã chọn", "st": "Chờ thanh toán", "primary": "plan"}, "lang": {"t": "Học tiếng Trung / Hàn", "d": "Đăng ký lớp học.", "fields": [{"k": "lang", "l": "Ngôn ngữ", "tag": "select", "opts": ["Tiếng Trung", "Tiếng Hàn"]}, {"k": "level", "l": "Trình độ", "tag": "select", "opts": ["Cơ bản", "Trung cấp", "Nâng cao"]}], "btn": "Đăng ký học", "listT": "Lớp đã đăng ký", "st": "Chờ xếp lớp", "primary": "lang", "secondary": "level"}, "trading": {"t": "PHATS AI TRADING", "d": "Không phải tư vấn đầu tư. Hãy cân nhắc rủi ro trước khi giao dịch.", "note": "Giao dịch tự động cần kết nối sàn và máy chủ. Trang này chỉ ghi nhận yêu cầu.", "fields": [{"k": "cap", "l": "Vốn dự kiến (₫)", "type": "number"}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu", "st": "Chờ xem xét", "primary": "cap"}, "capcut": {"t": "Các mẫu CapCut", "d": "Chọn mẫu video để dùng trong CapCut.", "static": [["Mẫu tin tức", "Nhịp nhanh, chữ lớn"], ["Mẫu sản phẩm", "Zoom và chuyển cảnh mượt"], ["Mẫu lời chúc", "Nhạc nhẹ, chữ mềm"]], "fields": [{"k": "pick", "l": "Mẫu muốn lấy", "tag": "select", "opts": ["Mẫu tin tức", "Mẫu sản phẩm", "Mẫu lời chúc"]}], "btn": "Yêu cầu mẫu", "listT": "Yêu cầu", "st": "Đã gửi", "primary": "pick"}, "finance": {"t": "Tài chính", "d": "Tính số tiền cần tiết kiệm mỗi tháng để đạt mục tiêu.", "fields": [{"k": "goal", "l": "Mục tiêu (₫)", "type": "number"}, {"k": "now", "l": "Đã có (₫)", "type": "number"}, {"k": "months", "l": "Số tháng", "type": "number"}], "btn": "Tính", "calc": 1}, "music": {"t": "Âm nhạc", "d": "Danh sách nhạc yêu thích.", "fields": [{"k": "song", "l": "Tên bài hát"}, {"k": "artist", "l": "Ca sĩ"}], "btn": "Thêm", "listT": "Bài hát", "primary": "song", "secondary": "artist"}, "ai-code": {"t": "AI viết code", "d": "Mô tả việc bạn cần viết code.", "note": "Viết code bằng AI cần dịch vụ máy chủ. Yêu cầu được ghi nhận.", "fields": [{"k": "task", "l": "Yêu cầu", "tag": "textarea"}, {"k": "lang", "l": "Ngôn ngữ", "tag": "select", "opts": ["JavaScript", "Python", "Khác"]}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu", "st": "Chờ xử lý", "primary": "task", "secondary": "lang"}, "mmo": {"t": "Kiếm tiền với MMO", "d": "Checklist bắt đầu kiếm tiền online.", "static": [["Bước 1", "Chọn một kênh và đặt mục tiêu thu nhập"], ["Bước 2", "Thử 3 nguồn trong 30 ngày, đo kết quả"], ["Bước 3", "Ghi chi phí và doanh thu mỗi tuần"]], "fields": [{"k": "step", "l": "Bước đã làm"}], "btn": "Đánh dấu", "listT": "Tiến độ", "primary": "step"}, "web": {"t": "Thiết kế Website", "d": "Gửi yêu cầu thiết kế website.", "fields": [{"k": "biz", "l": "Tên doanh nghiệp"}, {"k": "need", "l": "Nhu cầu", "tag": "textarea"}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu", "st": "Chờ báo giá", "primary": "biz", "secondary": "need"}, "cooking": {"t": "Học nấu ăn", "d": "Công thức món ăn. Ghi lại món bạn đã nấu.", "static": [["Cơm chiên trứng", "10 phút · 2 người"], ["Canh chua", "30 phút · 4 người"], ["Gà xào sả ớt", "25 phút · 3 người"]], "fields": [{"k": "dish", "l": "Món đã nấu", "tag": "select", "opts": ["Cơm chiên trứng", "Canh chua", "Gà xào sả ớt"]}], "btn": "Ghi lại", "listT": "Món đã nấu", "primary": "dish"}, "booking": {"t": "Booking", "d": "Yêu cầu đặt vé máy bay hoặc khách sạn.", "fields": [{"k": "type", "l": "Loại", "tag": "select", "opts": ["Vé máy bay", "Khách sạn"]}, {"k": "detail", "l": "Chi tiết", "tag": "textarea"}], "btn": "Gửi yêu cầu", "listT": "Yêu cầu", "st": "Chờ xác nhận", "primary": "type", "secondary": "detail"}, "social": {"t": "Quản lý mạng xã hội", "d": "Lên lịch nội dung đăng.", "fields": [{"k": "post", "l": "Nội dung"}, {"k": "date", "l": "Ngày đăng", "type": "date"}], "btn": "Lên lịch", "listT": "Lịch đăng", "primary": "post", "secondary": "date"}};
 
@@ -1000,7 +720,7 @@ function renderFeature(id){
   sec.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=()=>{const l=featList(id);l.splice(+b.dataset.fdel,1);featSave(id,l);renderFeature(id)});
 }
 function renderFish(sec){
-  const f=safeJSON('psa_fish',{pts:0,n:0,log:[]});
+  const f=JSON.parse(localStorage.getItem('psa_fish')||'{"pts":0,"n":0,"log":[]}');
   sec.innerHTML=`<header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header>
   <h2 class="h1">Game câu cá</h2><p class="sub">Thả cần để bắt cá. Mỗi con cá cho điểm.</p>
   <div class="card rowi"><div><b>${f.pts}</b> <span class="muted">điểm</span></div><div><b>${f.n}</b> <span class="muted">con đã câu</span></div></div>
@@ -1022,7 +742,7 @@ const vnd=n=>Number(n||0).toLocaleString('vi-VN')+' ₫';
 const xpNow=()=>Number(localStorage.getItem('psa_xp')||0);
 const lvOf=x=>Math.floor(x/50);
 const tierOf=l=>l>=40?'VIP Pro':l>=20?'Vàng':l>=10?'Bạc':'Basic';
-const acName=()=>localStorage.getItem('psa_session')||(()=>{try{return JSON.parse(localStorage.getItem('psa_last_profile')||'{}').name||'Khách PSA'}catch(e){return 'Khách PSA'}})();
+const acName=()=>localStorage.getItem('psa_session')||'Khách PSA';
 const acId=()=>{let h=0;for(const c of acName())h=(h*31+c.charCodeAt(0))>>>0;return 'PSA'+String(100000+h%900000)};
 const initialsOf=n=>n.split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase()||'P';
 function addXp(n){const old=lvOf(xpNow());localStorage.setItem('psa_xp',String(xpNow()+n));const nw=lvOf(xpNow());renderAccount();if(nw>old)pushNotif('Chúc mừng! Bạn đạt cấp '+nw+(nw>=10?' và được cấp tích xanh.':'.'))}
@@ -1060,13 +780,6 @@ renderAccount(); updDot();
 
 renderShop(); renderChat(); renderTeam(); renderSupport(); renderReels();
 go((location.hash||'#shop').slice(1)||'shop');
-
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-admin-action]');
-  if(!b)return;
-  const labels={refresh:'Chưa kết nối nguồn dữ liệu quản trị nên chưa thể tải thống kê.',products:'Quản lý sản phẩm sẽ được kết nối với bảng sản phẩm.',orders:'Quản lý đơn hàng sẽ được kết nối với bảng đơn hàng.',wallet:'Quản lý nạp/rút cần quyền admin và dữ liệu giao dịch.',events:'Tạo và quản lý sự kiện cần bảng sự kiện.',settings:'Cài đặt hệ thống chỉ mở cho tài khoản có quyền admin.',reports:'Báo cáo sẽ lấy dữ liệu giao dịch đã xác nhận.',games:'Quản lý game và dịch vụ cần bảng danh mục.',users:'Danh sách người dùng cần quyền đọc dữ liệu quản trị.', 'add-product':'Chức năng thêm sản phẩm cần hoàn tất API lưu sản phẩm.', 'approve-order':'Duyệt đơn cần API kiểm tra và cập nhật trạng thái đơn.', 'create-event':'Tạo sự kiện cần API lưu sự kiện.', 'send-notice':'Gửi thông báo cần hệ thống thông báo và quyền admin.'};
-  const n=document.getElementById('adminNotice');if(n)n.textContent=labels[b.dataset.adminAction]||'Chức năng đang được chuẩn bị.';
-});
 </script>
 </body>
 </html>
