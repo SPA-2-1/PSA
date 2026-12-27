@@ -14,7 +14,7 @@ set search_path = public
 as $$
   select exists (
     select 1 from public.profiles p
-    where p.id = auth.uid() and p.role = 'admin'
+    where p.auth_user_id = auth.uid() and p.role = 'admin'
   );
 $$;
 revoke all on function public.is_psa_admin() from public;
@@ -191,7 +191,7 @@ create policy "presence_owner_upsert" on public.user_presence for all to authent
 -- Admin can inspect all profiles/top-ups; role changes remain admin-only.
 drop policy if exists "profiles_admin_read" on public.profiles;
 create policy "profiles_admin_read" on public.profiles for select to authenticated
-  using (id=auth.uid() or public.is_psa_admin());
+  using (auth_user_id=auth.uid() or public.is_psa_admin());
 drop policy if exists "profiles_admin_update" on public.profiles;
 create policy "profiles_admin_update" on public.profiles for update to authenticated
   using (public.is_psa_admin()) with check (public.is_psa_admin());
