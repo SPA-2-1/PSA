@@ -957,6 +957,7 @@ function psaUpdateIdentity(user, profile){
     else{im.removeAttribute('src');im.hidden=true;ini.hidden=false;ini.textContent=initialsOf(name)}
   });
   psaSetAuthUI(user);
+  if(typeof renderTabs==='function')renderTabs();
 }
 async function loadRemoteAccount(userArg){
   if(!REMOTE)return null;
@@ -1022,6 +1023,7 @@ async function psaLogout(){
   window.PSA_AUTH_USER_ID=null;
   window.PSA_AUTH_USER_NAME=null;
   window.PSA_AUTH_AVATAR=null;
+  if(typeof renderTabs==='function')renderTabs();
   document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent='Đăng nhập');
   document.querySelectorAll('[data-acc-id]').forEach(e=>e.textContent='');
   document.querySelectorAll('[data-acc-id-wrap],[data-acc-tier]').forEach(e=>e.hidden=true);
