@@ -1091,26 +1091,23 @@ async function loadRemoteAccount(userArg){
   if(!REMOTE)return null;
   const {data:{user},error:userError}=userArg?{data:{user:userArg},error:null}:await sb.auth.getUser();
   if(userError)throw userError;
-  if(!user){psaSetAuthUI(null);renderAccount();return null}
-  let profile=null;
-  const {data,error}=await sb.from('profiles')
-    .select('username,avatar_url,avatar,auth_user_id')
-    .eq('auth_user_id',user.id)
-    .maybeSingle();
-  if(error)console.warn('Không đọc được hồ sơ PSA:',error.message);
-  profile=data||null;
-  const {data:wallet,error:walletError}=await sb.from('wallet_balances')
-    .select('balance')
-    .eq('user_id',user.id)
-    .maybeSingle();
-  if(walletError)console.warn('Không đọc được số dư ví:',walletError.message);
-  psaUpdateIdentity(user,profile);
-  teamCurrentUser=user;
-  if(REMOTE)sb.from('team_presence').upsert({user_id:user.id,last_seen_at:new Date().toISOString()},{onConflict:'user_id'}).then(({error})=>{if(error)console.warn('Không cập nhật trạng thái online:',error.message)});
-  if(wallet && wallet.balance!==undefined){
-    document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(wallet.balance||0).toLocaleString('vi-VN')+' ₫');
+  if(!user){
+    window.PSA_AUTH_USER_ID=null;window.PSA_AUTH_USER_NAME=null;window.PSA_AUTH_AVATAR=null;
+    psaSetAuthUI(null);renderAccount();return null;
   }
-  return {user,profile};
+  const {data:profile,error:profileError}=await sb.from('profiles')
+    .select('username,avatar_url,avatar,auth_user_id')
+    .eq('auth_user_id',user.id).maybeSingle();
+  if(profileError)throw profileError;
+  psaUpdateIdentity(user,profile||null);
+  teamCurrentUser=user;
+  const {data:balance,error:balanceError}=await sb.rpc('psa_wallet_balance');
+  if(balanceError)throw balanceError;
+  localStorage.setItem('psa_balance',String(Number(balance)||0));
+  document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(balance||0).toLocaleString('vi-VN')+' ₫');
+  renderAccount();
+  if(REMOTE)sb.from('team_presence').upsert({user_id:user.id,last_seen_at:new Date().toISOString()},{onConflict:'user_id'}).then(({error})=>{if(error)console.warn('Không cập nhật trạng thái online:',error.message)});
+  return {user,profile:profile||null,balance:Number(balance)||0};
 }
 async function remoteLogin(){
   if(!REMOTE)return lgMsg('Chưa kết nối Supabase.');
@@ -1180,17 +1177,48 @@ if(REMOTE){
   });
 }
 async function remoteTopup(){
-  const a=Number($('#tpAmt').value);
-  if(!Number.isFinite(a)||a<10000)return toast('Số tiền tối thiểu 10.000 ₫');
-  const {data:{user}}=await sb.auth.getUser();
-  if(!user){toast('Hãy đăng nhập trước khi nạp');go('login');return}
-  const code='PSA'+(user.user_metadata?.username||'U').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)+Math.floor(1000+Math.random()*9000);
-  const {error}=await sb.from('topups').insert({user_id:user.id,amount:a,code});
-  if(error)return toast('Không tạo được lệnh nạp: '+error.message);
-  const o=$('#tpOut');o.style.display='block';
-  o.innerHTML=`Số tiền: <b>${a.toLocaleString('vi-VN')} ₫</b><br>Nội dung chuyển khoản: <b>${esc(code)}</b><br><span class="muted">Ví sẽ được cộng sau khi cổng thanh toán xác nhận.</span>`;
+  if(!REMOTE)return toast('Máy chủ ví chưa được cấu hình.');
+  const amount=Number($('#tpAmt').value);
+  if(!Number.isSafeInteger(amount)||amount<10000||amount>50000000)return toast('Số tiền nạp từ 10.000 ₫ đến 50.000.000 ₫.');
+  const {data:{user},error:userError}=await sb.auth.getUser();
+  if(userError||!user){toast('Hãy đăng nhập trước khi nạp.');go('login');return;}
+  const {data:topup,error}=await sb.rpc('create_topup',{p_amount:amount});
+  if(error||!topup?.code){console.error('create_topup failed',error);return toast('Không tạo được lệnh nạp. Vui lòng thử lại.');}
+  const payment=window.PSA_CONFIG?.PAYMENT||{};
+  const configured=!!(payment.BANK_ID&&payment.ACCOUNT_NO&&payment.ACCOUNT_NAME);
+  const qrUrl=configured
+    ? 'https://img.vietqr.io/image/'+encodeURIComponent(payment.BANK_ID)+'-'+encodeURIComponent(payment.ACCOUNT_NO)+'-compact2.png?amount='+amount+'&addInfo='+encodeURIComponent(topup.code)+'&accountName='+encodeURIComponent(payment.ACCOUNT_NAME)
+    : '';
+  const out=$('#tpOut');out.style.display='block';
+  const qr=qrUrl
+    ? '<img src="'+qrUrl+'" alt="QR nạp tiền PSA" style="display:block;width:min(260px,100%);margin:0 auto 12px;border-radius:12px;background:#fff;padding:8px">'
+    : '<p class="muted">Chưa cấu hình tài khoản ngân hàng nhận tiền nên chưa thể hiển thị QR.</p>';
+  out.innerHTML=qr+
+    '<p>Số tiền: <b>'+amount.toLocaleString('vi-VN')+' ₫</b></p>'+
+    '<p>Ngân hàng: <b>'+esc(payment.BANK_NAME||payment.BANK_ID||'Chưa cấu hình')+'</b><br>'+
+    'Số tài khoản: <b>'+esc(payment.ACCOUNT_NO||'Chưa cấu hình')+'</b><br>'+
+    'Chủ tài khoản: <b>'+esc(payment.ACCOUNT_NAME||'Chưa cấu hình')+'</b></p>'+
+    '<p>Nội dung chuyển khoản: <b>'+esc(topup.code)+'</b></p>'+
+    '<p class="muted">'+(configured?'Chỉ chuyển đúng số tiền và nội dung trên. Ví được cộng sau khi SePay xác nhận giao dịch.':'Lệnh nạp đã được tạo nhưng chưa thể thanh toán cho đến khi cấu hình ngân hàng.')+'</p>';
+  await tpHist();
 }
-
+async function tpHist(){
+  const target=$('#tpHist');if(!target)return;
+  if(!REMOTE){target.textContent='Máy chủ ví chưa được cấu hình.';return;}
+  const {data:{user},error:userError}=await sb.auth.getUser();
+  if(userError||!user){target.textContent='Đăng nhập để xem lịch sử nạp.';return;}
+  const {data,error}=await sb.from('wallet_topups')
+    .select('amount,transfer_note,status,created_at')
+    .eq('user_id',user.id).order('created_at',{ascending:false}).limit(20);
+  if(error){console.error('wallet_topups history failed',error);target.textContent='Không tải được lịch sử nạp.';return;}
+  target.innerHTML=data?.length?data.map(row=>{
+    const status=row.status==='approved'?'Đã cộng tiền':row.status==='rejected'?'Từ chối':'Đang chờ';
+    return '<div style="padding:8px 0;border-bottom:1px solid var(--line)">'+
+      esc(new Date(row.created_at).toLocaleString('vi-VN'))+' · '+
+      Number(row.amount).toLocaleString('vi-VN')+' ₫ · <b>'+status+'</b><br>'+
+      '<span class="muted">Mã: '+esc(row.transfer_note)+'</span></div>';
+  }).join(''):'Chưa có giao dịch nạp.';
+}
 /* ===== Tài khoản & nạp tiền (lưu trên thiết bị) ===== */
 const ACC_KEY='psa_accounts', SESS_KEY='psa_session', TP_KEY='psa_topups';
 let lgMode='login';
