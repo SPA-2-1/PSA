@@ -611,9 +611,11 @@ function psaSetAuthUI(user){
 function psaUpdateIdentity(user, profile){
   if(!user)return;
   const name=profile?.username || psaUserName(user);
-  const avatar=profile?.avatar_url || profile?.avatar || user.user_metadata?.avatar_url || user.user_metadata?.avatar || '';
+  const avatar=user.user_metadata?.avatar_url || user.user_metadata?.avatar || profile?.avatar_url || profile?.avatar || '';
   const stableId='PSA'+String(user.id).replace(/-/g,'').slice(0,10).toUpperCase();
   window.PSA_AUTH_USER_ID=user.id;
+  window.PSA_AUTH_USER_NAME=name;
+  window.PSA_AUTH_AVATAR=avatar;
   document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent=name);
   document.querySelectorAll('[data-acc-id]').forEach(e=>e.textContent=stableId);
   document.querySelectorAll('[data-acc-balance]').forEach(e=>{
@@ -635,13 +637,19 @@ async function loadRemoteAccount(userArg){
   let profile=null;
   const {data,error}=await sb.from('profiles')
     .select('username,avatar_url,avatar,auth_user_id')
-    .or('auth_user_id.eq.'+user.id+',id.eq.'+user.id)
-    .limit(1);
+    .eq('auth_user_id',user.id)
+    .maybeSingle();
   if(error)console.warn('Không đọc được hồ sơ PSA:',error.message);
-  profile=data?.[0]||null;
-  // Current PSA profiles use a numeric primary key and auth_user_id UUID.
-  // Avoid selecting wallet data here: wallet balance is kept in wallet_balances.
+  profile=data||null;
+  const {data:wallet,error:walletError}=await sb.from('wallet_balances')
+    .select('balance')
+    .eq('user_id',user.id)
+    .maybeSingle();
+  if(walletError)console.warn('Không đọc được số dư ví:',walletError.message);
   psaUpdateIdentity(user,profile);
+  if(wallet && wallet.balance!==undefined){
+    document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(wallet.balance||0).toLocaleString('vi-VN')+' ₫');
+  }
   return {user,profile};
 }
 async function remoteLogin(){
@@ -672,6 +680,8 @@ async function psaLogout(){
   if(error)return toast('Đăng xuất thất bại: '+error.message);
   psaSetAuthUI(null);
   window.PSA_AUTH_USER_ID=null;
+  window.PSA_AUTH_USER_NAME=null;
+  window.PSA_AUTH_AVATAR=null;
   document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent='Khách PSA');
   document.querySelectorAll('[data-acc-id]').forEach(e=>e.textContent='PSA100001');
   document.querySelectorAll('[data-av]').forEach(w=>{
@@ -822,8 +832,7 @@ function addXp(n){const old=lvOf(xpNow());localStorage.setItem('psa_xp',String(x
 function accCardHTML(){return `<div class="dracc"><div class="avbig" data-av><img class="avimg" alt="" hidden><span class="avinit"></span><span class="avpen"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON_PEN}</svg></span></div><div style="min-width:0"><div class="pname"><span data-acc-name></span><span class="vtick" data-acc-tick hidden>✔</span></div><div class="meta"><span data-acc-tier></span> · Cấp <span data-acc-lv></span></div></div></div>`}
 const ICON_PEN='<path d="M4 20h4L19 9l-4-4L4 16z"/>';
 function renderAccount(){
-  const remoteUser=REMOTE?sb.auth.getSession().then(({data})=>data.session?.user||null):Promise.resolve(null);
-  const xp=xpNow(), lv=lvOf(xp), pct=(xp%50)/50*100, name=acName(), av=localStorage.getItem('psa_avatar');
+  const xp=xpNow(), lv=lvOf(xp), pct=(xp%50)/50*100, name=(REMOTE&&window.PSA_AUTH_USER_NAME)||acName(), av=(REMOTE&&window.PSA_AUTH_AVATAR)||localStorage.getItem('psa_avatar');
   $$('[data-acc-name]').forEach(e=>e.textContent=name);
   $$('[data-acc-tick]').forEach(e=>e.hidden=lv<10);
   $$('[data-acc-lv]').forEach(e=>e.textContent=lv);
@@ -838,7 +847,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-av]'))$('#avFil
 $('#avFile').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f)return;
   const r=new FileReader();
-  r.onload=async()=>{const im=new Image();im.onload=async()=>{const c=document.createElement('canvas');c.width=c.height=160;const k=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,160,160);try{const dataUrl=c.toDataURL('image/jpeg',.85);if(REMOTE){const {data:{user}}=await sb.auth.getUser();if(!user)return toast('Hãy đăng nhập để lưu ảnh đại diện');const {error}=await sb.auth.updateUser({data:{avatar:dataUrl}});if(error)throw error;await loadRemoteAccount(user);toast('Đã đồng bộ ảnh đại diện với tài khoản')}else{localStorage.setItem('psa_avatar',dataUrl);toast('Đã cập nhật ảnh đại diện')}}catch(err){console.error(err);toast('Không lưu được ảnh đại diện: '+(err.message||''))}renderAccount()};im.src=r.result};
+  r.onload=async()=>{const im=new Image();im.onload=async()=>{const c=document.createElement('canvas');c.width=c.height=160;const k=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,160,160);try{const dataUrl=c.toDataURL('image/jpeg',.78);if(REMOTE){const {data:{user}}=await sb.auth.getUser();if(!user)return toast('Hãy đăng nhập để lưu ảnh đại diện');const {data:updated,error}=await sb.from('profiles').update({avatar:dataUrl,avatar_url:dataUrl}).eq('auth_user_id',user.id).select('id').maybeSingle();if(error)throw error;if(!updated){const {error:metaError}=await sb.auth.updateUser({data:{avatar_url:dataUrl}});if(metaError)throw metaError;}await loadRemoteAccount(user);toast('Đã đồng bộ ảnh đại diện với tài khoản')}else{localStorage.setItem('psa_avatar',dataUrl);toast('Đã cập nhật ảnh đại diện')}}catch(err){console.error(err);toast('Không lưu được ảnh đại diện: '+(err.message||''))}renderAccount()};im.src=r.result};
   r.readAsDataURL(f); e.target.value='';
 });
 const NKEY='psa_notifs';
