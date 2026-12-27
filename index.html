@@ -268,10 +268,15 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
 .dotg{width:8px;height:8px;border-radius:4px;background:var(--ok);flex:none}
 .contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .contacts button{height:38px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink)}
-.dracc{display:flex;gap:12px;align-items:center;margin:0 16px 12px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.dracc .avbig{width:48px;height:48px}
-.dracc .pname{font-size:14px}
-.dracc .meta{font-size:12px;color:var(--mut);margin-top:2px}
+.dracc{display:grid;gap:13px;margin:0 14px 16px;padding:15px;border-radius:20px;background:radial-gradient(130% 110% at 100% 0%,rgba(201,162,74,.22),transparent 58%),linear-gradient(145deg,#202026,#111114 72%);border:1px solid rgba(217,182,92,.48);box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.04)}
+.dracc-top{display:flex;gap:12px;align-items:center;min-width:0}
+.dracc .avbig{width:52px;height:52px;border-width:2px}
+.dracc .pname{font-size:15px;letter-spacing:.01em}
+.dracc .meta{font-size:12px;color:var(--mut);margin-top:4px}
+.dracc-wallet{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:14px;background:rgba(0,0,0,.24);border:1px solid rgba(217,182,92,.18)}
+.dracc-wallet-label{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.dracc-wallet strong{display:block;font-size:17px;line-height:1.2;color:var(--gold2);font-weight:800;white-space:nowrap}
+.dracc-wallet button{width:auto!important;flex:none;padding:8px 11px!important;border:1px solid rgba(217,182,92,.5)!important;border-radius:999px!important;background:var(--gg)!important;color:#17120A!important;font-size:11px!important;font-weight:800!important;white-space:nowrap}
 #notifSheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:70;justify-content:center;align-items:flex-start;padding:70px 14px 0}
 #notifSheet.open{display:flex}
 .nbox{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:14px;max-height:70vh;overflow:auto}
@@ -1442,7 +1447,7 @@ const acName=()=>localStorage.getItem('psa_session')||'Khách PSA';
 const acId=()=>{const userId=REMOTE?window.PSA_AUTH_USER_ID:null;if(userId)return 'PSA'+String(userId).replace(/-/g,'').slice(0,10).toUpperCase();let h=0;for(const c of acName())h=(h*31+c.charCodeAt(0))>>>0;return 'PSA'+String(100000+h%900000)};
 const initialsOf=n=>n.split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase()||'P';
 function addXp(n){const old=lvOf(xpNow());localStorage.setItem('psa_xp',String(xpNow()+n));const nw=lvOf(xpNow());renderAccount();if(nw>old)pushNotif('Chúc mừng! Bạn đạt cấp '+nw+(nw>=10?' và được cấp tích xanh.':'.'))}
-function accCardHTML(){return `<div class="dracc"><div class="avbig" data-av><img class="avimg" alt="" hidden><span class="avinit"></span><span class="avpen"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON_PEN}</svg></span></div><div style="min-width:0"><div class="pname"><span data-acc-name></span><span class="vtick" data-acc-tick hidden>✔</span></div><div class="meta"><span data-acc-tier></span> · Cấp <span data-acc-lv></span></div></div></div>`}
+function accCardHTML(){return `<div class="dracc"><div class="dracc-top"><div class="avbig" data-av><img class="avimg" alt="" hidden><span class="avinit"></span><span class="avpen"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON_PEN}</svg></span></div><div style="min-width:0;flex:1"><div class="pname"><span data-acc-name></span><span class="vtick" data-acc-tick hidden>✔</span></div><div class="meta"><span data-acc-tier></span> · Cấp <span data-acc-lv></span></div></div></div><div class="dracc-wallet"><div><span class="dracc-wallet-label">Số dư ví PSA</span><strong data-acc-balance>0 ₫</strong></div><button type="button" data-go="topup">+ Nạp tiền</button></div></div>`}
 const ICON_PEN='<path d="M4 20h4L19 9l-4-4L4 16z"/>';
 function renderAccount(){
   const xp=xpNow(), lv=lvOf(xp), pct=(xp%50)/50*100;
