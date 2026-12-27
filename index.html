@@ -369,6 +369,9 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
 @media(min-width:700px){.psac-wrap{max-width:720px;margin:0 auto}.psac-stories{justify-content:flex-start}.psac-post{padding:16px}}
 
 </style>
+<style id="psa-friend-invitations-css">
+.psa-fi{display:grid;gap:14px}.psa-fi .fi-hero{padding:20px;border:1px solid #4a402a;border-radius:20px;background:linear-gradient(120deg,#1b1914,#111 65%,#211c12)}.psa-fi .fi-eyebrow{font-size:10px;letter-spacing:1.5px;color:#e7c66f;font-weight:800}.psa-fi .fi-hero h3{font-size:24px;margin:8px 0 6px}.psa-fi .fi-hero p,.psa-fi .fi-muted{color:#a49f94;font-size:12px;line-height:1.5}.psa-fi .fi-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.psa-fi .fi-stat{background:#111;border:1px solid #403722;border-radius:13px;padding:10px}.psa-fi .fi-stat b{display:block;color:#f0d98b;font-size:20px}.psa-fi .fi-stat span{font-size:10px;color:#a49f94}.psa-fi .fi-search{width:100%;height:46px;border:1px solid #403722;border-radius:13px;background:#151515;color:#fff;padding:0 13px;outline:none}.psa-fi .fi-search:focus,.psa-fi input:focus,.psa-fi select:focus{border-color:#e7c66f}.psa-fi .fi-tabs{display:flex;gap:7px;overflow:auto;padding-bottom:2px}.psa-fi .fi-tab{white-space:nowrap;border:1px solid #393327;background:#171715;color:#a49f94;border-radius:11px;padding:9px 12px;font-size:12px}.psa-fi .fi-tab.active{background:#302818;border-color:#8e7134;color:#f0d98b}.psa-fi .fi-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:3px;border-radius:9px;background:#a98432;color:#151109;font-size:10px;font-weight:800}.psa-fi .fi-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.psa-fi .fi-head b{font-size:14px}.psa-fi .fi-list{display:grid;gap:9px}.psa-fi .fi-card{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;background:linear-gradient(145deg,#191919,#131311);border:1px solid #403722;border-radius:15px}.psa-fi .fi-avatar{width:43px;height:43px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#e8cd80,#98752d);color:#17130a;font-weight:900}.psa-fi .fi-person{flex:1;min-width:0}.psa-fi .fi-person b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.psa-fi .fi-person small{display:block;color:#a49f94;font-size:11px;margin-top:3px}.psa-fi .fi-person em{display:block;color:#817b6d;font-size:10px;font-style:normal;margin-top:3px}.psa-fi .fi-actions{display:flex;gap:6px;flex:none}.psa-fi .fi-btn{border-radius:10px;padding:8px 9px;font-size:10px;font-weight:800;white-space:nowrap}.psa-fi .fi-accept{background:linear-gradient(110deg,#f0d98b,#a98432);color:#17130a}.psa-fi .fi-mutedbtn{background:#242321;border:1px solid #49402e;color:#d1c8b5}.psa-fi .fi-empty{padding:28px 14px;text-align:center;color:#a49f94;background:#151515;border:1px dashed #51452d;border-radius:15px;font-size:12px}.psa-fi .fi-form{display:grid;gap:9px}.psa-fi .fi-form input,.psa-fi .fi-form select{width:100%;height:42px;border:1px solid #403722;border-radius:11px;background:#0d0d0d;color:#f4f0e7;padding:0 11px;outline:none}.psa-fi .fi-note{font-size:11px;color:#a49f94;line-height:1.5;padding:10px 12px;border:1px solid #403722;border-radius:12px;background:#111}@media(max-width:390px){.psa-fi .fi-card{gap:8px;padding:10px}.psa-fi .fi-avatar{width:38px;height:38px}.psa-fi .fi-actions{gap:4px}.psa-fi .fi-btn{padding:8px 7px;font-size:9px}}
+</style>
 </head>
 <body>
 <div id="app">
@@ -1283,6 +1286,71 @@ function renderCommunity(sec){
  draw();
 }
 
+function renderFriendInvites(sec){
+  const KEY='psa_friend_invites_v1';
+  let rows=[];
+  try{rows=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){rows=null}
+  if(!Array.isArray(rows)){
+    const legacy=featList('friend-req');
+    rows=legacy.map((x,i)=>({id:'legacy-'+i,name:x.name||'Thành viên PSA',user:x.user||'',type:x.dir==='Tôi nhận'?'incoming':'sent',status:x.dir==='Tôi nhận'?'incoming':'sent',time:x.d||Date.now()}));
+    localStorage.setItem(KEY,JSON.stringify(rows));
+  }
+  let tab='incoming',query='';
+  const dateToday=new Date().toDateString();
+  const fmtTime=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?'':d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+  const save=()=>localStorage.setItem(KEY,JSON.stringify(rows));
+  sec.innerHTML=`<header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header>
+  <h2 class="h1">Lời mời kết bạn</h2><p class="sub">Quản lý lời mời đã nhận và lời mời bạn đã gửi trong PSA.</p>
+  <div class="psa-fi">
+    <section class="fi-hero"><div class="fi-eyebrow">PSA SOCIAL • KẾT NỐI CỘNG ĐỒNG</div><h3>PSA FRIENDS</h3><p>Theo dõi lời mời kết bạn và quản lý kết nối của bạn.</p>
+      <div class="fi-stats"><div class="fi-stat"><b id="fiIncoming">0</b><span>Đang chờ bạn</span></div><div class="fi-stat"><b id="fiSent">0</b><span>Đã gửi</span></div><div class="fi-stat"><b id="fiAccepted">0</b><span>Đã chấp nhận hôm nay</span></div></div>
+    </section>
+    <form class="card fi-form" id="fiAddForm"><b style="font-size:13px">Ghi nhận lời mời</b><input id="fiName" maxlength="60" placeholder="Tên người dùng" required><input id="fiUser" maxlength="40" placeholder="@username (không bắt buộc)"><select id="fiDirection"><option value="sent">Tôi gửi</option><option value="incoming">Tôi nhận</option></select><button class="gold" type="submit" style="width:100%">Thêm vào danh sách</button></form>
+    <input class="fi-search" id="fiSearch" type="search" placeholder="Tìm theo tên hoặc tên người dùng…">
+    <div class="fi-tabs"><button class="fi-tab active" data-fitab="incoming">Đã nhận <span class="fi-badge" id="fiIncomingBadge">0</span></button><button class="fi-tab" data-fitab="sent">Đã gửi <span class="fi-badge" id="fiSentBadge">0</span></button><button class="fi-tab" data-fitab="accepted">Đã chấp nhận</button></div>
+    <div class="fi-head"><b id="fiTitle">Lời mời bạn nhận được</b><span class="fi-muted" id="fiCount">0 lời mời</span></div>
+    <div class="fi-list" id="fiList"></div>
+    <p class="fi-note">Lưu ý: danh sách hiện được lưu trên thiết bị này. Để gửi/nhận lời mời thật giữa các tài khoản và đồng bộ trên nhiều thiết bị, cần kết nối bảng lời mời và chính sách bảo mật Supabase.</p>
+  </div>`;
+  const $f=id=>sec.querySelector('#'+id);
+  const make=(label,cls,handler)=>{const b=document.createElement('button');b.type='button';b.className='fi-btn '+cls;b.textContent=label;b.addEventListener('click',handler);return b};
+  function render(){
+    const incoming=rows.filter(x=>x.type==='incoming').length,sent=rows.filter(x=>x.type==='sent').length,accepted=rows.filter(x=>x.type==='accepted'&&new Date(x.acceptedAt||0).toDateString()===dateToday).length;
+    $f('fiIncoming').textContent=incoming;$f('fiSent').textContent=sent;$f('fiAccepted').textContent=accepted;$f('fiIncomingBadge').textContent=incoming;$f('fiSentBadge').textContent=sent;
+    const titles={incoming:'Lời mời bạn nhận được',sent:'Lời mời bạn đã gửi',accepted:'Lời mời đã chấp nhận'};
+    $f('fiTitle').textContent=titles[tab];
+    const found=rows.filter(x=>x.type===tab&&((x.name||'')+' '+(x.user||'')).toLowerCase().includes(query.toLowerCase()));
+    $f('fiCount').textContent=found.length+(tab==='accepted'?' người':' lời mời');
+    const list=$f('fiList');list.replaceChildren();
+    if(!found.length){const empty=document.createElement('div');empty.className='fi-empty';empty.textContent='Chưa có lời mời nào trong mục này.';list.append(empty);return}
+    found.forEach(p=>{
+      const card=document.createElement('article');card.className='fi-card';
+      const av=document.createElement('div');av.className='fi-avatar';av.textContent=(p.name||'P').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+      const person=document.createElement('div');person.className='fi-person';
+      const name=document.createElement('b');name.textContent=p.name||'Thành viên PSA';
+      const user=document.createElement('small');user.textContent=p.user||'Thành viên PSA';
+      const when=document.createElement('em');when.textContent=fmtTime(p.time)||'Vừa cập nhật';
+      person.append(name,user,when);card.append(av,person);
+      const actions=document.createElement('div');actions.className='fi-actions';
+      if(tab==='incoming'){
+        actions.append(make('Chấp nhận','fi-accept',()=>{p.type='accepted';p.acceptedAt=Date.now();p.time=Date.now();save();render();toast('Đã chấp nhận lời mời')}));
+        actions.append(make('Từ chối','fi-mutedbtn',()=>{if(confirm('Từ chối lời mời của '+(p.name||'thành viên này')+'?')){rows=rows.filter(x=>x.id!==p.id);save();render();toast('Đã từ chối lời mời')}}));
+      }else if(tab==='sent'){
+        actions.append(make('Thu hồi','fi-mutedbtn',()=>{if(confirm('Thu hồi lời mời đã ghi nhận này?')){rows=rows.filter(x=>x.id!==p.id);save();render();toast('Đã thu hồi lời mời')}}));
+      }else actions.append(make('Đã kết bạn','fi-mutedbtn',()=>toast('Lời mời đã được chấp nhận')));
+      card.append(actions);list.append(card);
+    });
+  }
+  sec.querySelectorAll('[data-fitab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.fitab;sec.querySelectorAll('[data-fitab]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+  $f('fiSearch').addEventListener('input',e=>{query=e.target.value;render()});
+  $f('fiAddForm').addEventListener('submit',e=>{
+    e.preventDefault();const name=$f('fiName').value.trim(),user=$f('fiUser').value.trim(),type=$f('fiDirection').value;
+    if(!name)return toast('Nhập tên người dùng trước');
+    rows.unshift({id:'local-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,user:user?(user.startsWith('@')?user:'@'+user):'',type,time:Date.now()});
+    save();tab=type;sec.querySelectorAll('[data-fitab]').forEach(x=>x.classList.toggle('active',x.dataset.fitab===tab));e.target.reset();render();toast('Đã thêm vào danh sách trên thiết bị');
+  });
+  render();
+}
 function renderFeature(id){
   const F=FEATURES[id], sec=$('#s-feature');
   if(id==='community')return renderCommunity(sec);
