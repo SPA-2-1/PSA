@@ -92,6 +92,10 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
 .msg.me small{color:rgba(23,18,10,.65)}
 .chat-image-btn svg{display:block}
 .chat-image-btn{width:42px;height:42px;border-radius:14px}
+.chat-image-btn:disabled,#sendBtn:disabled{opacity:.55;cursor:wait}
+.chat-image-preview{display:block;max-width:min(220px,100%);max-height:220px;margin-top:7px;border-radius:10px;border:1px solid rgba(198,161,91,.25);object-fit:cover}
+.chat-file-note{font-size:11px;color:var(--mut);padding:0 8px}
+.msg-image{display:block;max-width:min(220px,100%);max-height:240px;border-radius:10px;margin-top:6px;object-fit:contain;background:#090909}
 
 .comp{display:flex;gap:8px;align-items:center;margin-top:12px}
 .comp input{flex:1;min-width:0;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);padding:0 16px;outline:0;color:var(--ink)}
@@ -318,7 +322,7 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
   <div class="chatbox" id="chatBox">
     <div class="bot"><span class="bot-avatar">🤖</span><div><b>PDM BOT ✔</b>Chào mừng bạn đến với cộng đồng PSA!</div></div>
   </div>
-  <div class="comp"><input id="chatIn" placeholder="Nhập tin nhắn..."><button class="sq chat-image-btn" type="button" aria-label="Gửi hình ảnh" data-toast="Tính năng gửi ảnh sẽ được bổ sung"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg></button><button class="sq gold" id="sendBtn" aria-label="Gửi">➤</button></div>
+  <div class="comp"><input id="chatIn" placeholder="Nhập tin nhắn..."><input id="chatFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden><button class="sq chat-image-btn" id="chatImageBtn" type="button" aria-label="Chọn ảnh" title="Gửi ảnh"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg></button><button class="sq gold" id="sendBtn" aria-label="Gửi">➤</button></div><p class="note" id="chatFileNote" aria-live="polite"></p>
   <p class="note" id="chatNote">Đăng nhập để trò chuyện trực tiếp cùng cộng đồng PSA.</p>
 </section>
 
@@ -584,7 +588,9 @@ function renderChat(messages){
     const bubble=document.createElement('div');bubble.className='msg'+(mine?' me':'');
     const small=document.createElement('small');small.textContent=mine?'Bạn':name;
     const body=document.createElement('span');body.textContent=m.content||m.text||'';
-    bubble.append(small,body);row.innerHTML=av;row.appendChild(bubble);box.appendChild(row);
+    bubble.append(small,body);
+    if(m.image_url){const image=document.createElement('img');image.className='msg-image';image.src=m.image_url;image.alt='Ảnh được gửi trong chat';image.loading='lazy';image.addEventListener('click',()=>window.open(m.image_url,'_blank','noopener'));bubble.appendChild(image)}
+    row.innerHTML=av;row.appendChild(bubble);box.appendChild(row);
   });
   box.scrollTop=box.scrollHeight;
 }
@@ -649,16 +655,41 @@ document.addEventListener('click',e=>{
 });
 $('#shopQ').addEventListener('input',e=>drawSvc(e.target.value));
 $('#teamQ').addEventListener('input',e=>drawPlayers(e.target.value));
+let selectedChatImage=null;
+$('#chatImageBtn').addEventListener('click',()=>{
+  if(!REMOTE||!sb){toast('Chat ảnh cần kết nối máy chủ.');return}
+  $('#chatFile').click();
+});
+$('#chatFile').addEventListener('change',e=>{
+  const f=e.target.files?.[0];selectedChatImage=f||null;
+  const note=$('#chatFileNote');
+  if(!f){note.textContent='';return}
+  if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)||f.size>5*1024*1024){
+    selectedChatImage=null;e.target.value='';note.textContent='Chỉ nhận JPG, PNG, WEBP, GIF tối đa 5 MB.';return;
+  }
+  note.textContent='Ảnh đã chọn: '+f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB';
+});
 async function send(){
-  const v=$('#chatIn').value.trim();if(!v)return;
+  const v=$('#chatIn').value.trim(),file=selectedChatImage;
+  if(!v&&!file)return;
   if(!REMOTE||!sb){toast('Chat cộng đồng cần kết nối máy chủ.');return}
   const {data:{user}}=await sb.auth.getUser();
   if(!user){toast('Đăng nhập để gửi tin nhắn.');go('login');return}
-  $('#sendBtn').disabled=true;
-  const {error}=await sb.from('world_messages').insert({user_id:user.id,content:v});
-  $('#sendBtn').disabled=false;
-  if(error){toast('Không gửi được tin nhắn: '+error.message);return}
-  $('#chatIn').value='';addXp(5);
+  $('#sendBtn').disabled=true;$('#chatImageBtn').disabled=true;
+  try{
+    let imageUrl=null;
+    if(file){
+      const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif' })[file.type];
+      const path=user.id+'/'+Date.now()+'-'+crypto.randomUUID()+'.'+ext;
+      const {error:uploadError}=await sb.storage.from('community-media').upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});
+      if(uploadError)throw uploadError;
+      imageUrl=sb.storage.from('community-media').getPublicUrl(path).data.publicUrl;
+    }
+    const {error}=await sb.from('world_messages').insert({user_id:user.id,content:v,image_url:imageUrl});
+    if(error)throw error;
+    $('#chatIn').value='';$('#chatFile').value='';selectedChatImage=null;$('#chatFileNote').textContent='';addXp(5);
+  }catch(error){toast('Không gửi được: '+(error.message||'Lỗi tải ảnh'))}
+  finally{$('#sendBtn').disabled=false;$('#chatImageBtn').disabled=false}
 }
 $('#sendBtn').addEventListener('click',send);
 $('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
@@ -673,7 +704,7 @@ async function startWorldChat(user){
   if(!REMOTE||!sb||!user)return;
   window.PSA_CHAT_UID=user.id;
   $('#chatNote').textContent='Tin nhắn cộng đồng được đồng bộ trực tiếp. Bạn cần đăng nhập để gửi tin.';
-  const {data,error}=await sb.from('world_messages').select('id,user_id,username,avatar_url,content,created_at').order('created_at',{ascending:true}).limit(100);
+  const {data,error}=await sb.from('world_messages').select('id,user_id,username,avatar_url,content,image_url,created_at').order('created_at',{ascending:true}).limit(100);
   if(error){$('#chatNote').textContent='Không tải được tin nhắn: '+error.message;return}
   renderChat(data||[]);
   if(worldChatChannel)await sb.removeChannel(worldChatChannel);
@@ -685,7 +716,9 @@ async function startWorldChat(user){
     const bubble=document.createElement('div');bubble.className='msg'+(msg.user_id===window.PSA_CHAT_UID?' me':'');
     const small=document.createElement('small');small.textContent=msg.user_id===window.PSA_CHAT_UID?'Bạn':name;
     const body=document.createElement('span');body.textContent=msg.content||'';
-    row.innerHTML=avatar; bubble.append(small,body);row.appendChild(bubble);$('#chatBox').appendChild(row);$('#chatBox').scrollTop=$('#chatBox').scrollHeight;
+    bubble.append(small,body);
+    if(msg.image_url){const image=document.createElement('img');image.className='msg-image';image.src=msg.image_url;image.alt='Ảnh được gửi trong chat';image.loading='lazy';image.addEventListener('click',()=>window.open(msg.image_url,'_blank','noopener'));bubble.appendChild(image)}
+    row.innerHTML=avatar;row.appendChild(bubble);$('#chatBox').appendChild(row);$('#chatBox').scrollTop=$('#chatBox').scrollHeight;
   }).subscribe();
 }
 function stopWorldChat(){if(worldChatChannel&&sb){sb.removeChannel(worldChatChannel);worldChatChannel=null}}
