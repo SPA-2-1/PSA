@@ -208,7 +208,7 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
 .avbig{position:relative;width:64px;height:64px;border-radius:32px;border:2px solid var(--gold);overflow:hidden;display:grid;place-items:center;background:#1F1F24;flex:none;cursor:pointer}
 .avimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .avinit{font-weight:800;color:var(--gold2);font-size:18px}
-.avpen{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:11px;background:var(--gg);color:#17120A;display:grid;place-items:center}
+.avpen{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:11px;background:var(--gg);color:#17120A;display:grid;place-items:center}.avpen{display:none}.psa-authenticated .avpen{display:grid}
 .pinfo{min-width:0;flex:1}
 .pname{font-weight:800;font-size:16px;display:flex;align-items:center;gap:6px;color:var(--ink)}
 .vtick{color:var(--gold);font-size:14px}
@@ -847,6 +847,7 @@ function renderAccount(){
   const xp=xpNow(), lv=lvOf(xp), pct=(xp%50)/50*100;
   const signedIn=REMOTE?!!window.PSA_AUTH_USER_ID:!!localStorage.getItem(SESS_KEY);
   const name=signedIn?((REMOTE&&window.PSA_AUTH_USER_NAME)||acName()):'Đăng nhập';
+  document.body.classList.toggle('psa-authenticated',signedIn);
   const av=signedIn?((REMOTE&&window.PSA_AUTH_AVATAR)||(!REMOTE?localStorage.getItem('psa_avatar'):'')):'';
   $$('[data-acc-name]').forEach(e=>e.textContent=name);
   $$('[data-acc-tick]').forEach(e=>e.hidden=lv<10);
