@@ -409,15 +409,13 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
   <div class="card">
     <div class="row" style="margin-bottom:10px"><button class="pill dk" id="tabLogin">Đăng nhập</button><button class="pill" id="tabReg">Đăng ký</button></div>
     <div id="passwordLoginFields">
-      <label class="fld">Tên tài khoản<input id="lgUser" autocomplete="username" maxlength="20"></label>
-      <label class="fld">Mật khẩu<input id="lgPass" type="password" autocomplete="current-password"></label>
+      <label class="fld">Địa chỉ Gmail<input id="lgUser" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="example@gmail.com"></label>
+      <label class="fld">Mật khẩu PSA<input id="lgPass" type="password" autocomplete="current-password"></label>
       <label class="fld" id="lgPass2Wrap" style="display:none">Nhập lại mật khẩu<input id="lgPass2" type="password" autocomplete="new-password"></label>
       <button class="gold" id="lgBtn" style="width:100%">Đăng nhập</button>
     </div>
-    <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--mut);font-size:11px"><span style="height:1px;background:var(--line);flex:1"></span>HOẶC<span style="height:1px;background:var(--line);flex:1"></span></div>
-    <button class="pill" id="googleLoginBtn" type="button" style="width:100%;height:46px;justify-content:center;border-color:var(--line2);font-weight:700">◎ &nbsp; Tiếp tục với Google</button>
     <p id="lgMsg" class="muted" style="min-height:18px;font-size:12px;margin:10px 0 0"></p>
-    <p class="muted" style="font-size:11px;margin:10px 0 0">Đăng nhập bằng Google được bảo mật qua Supabase Auth. PSA không nhận hoặc lưu mật khẩu Gmail.</p>
+    <p class="muted" style="font-size:11px;margin:10px 0 0">Dùng địa chỉ Gmail của bạn và mật khẩu tài khoản PSA. Không nhập mật khẩu Gmail.</p>
   </div>
 </section>
 
@@ -656,39 +654,27 @@ async function loadRemoteAccount(userArg){
   }
   return {user,profile};
 }
-async function googleLogin(){
-  if(!REMOTE)return lgMsg('Chưa kết nối Supabase.');
-  const btn=$('#googleLoginBtn');
-  btn.disabled=true;btn.textContent='Đang chuyển đến Google…';
-  try{
-    const redirectTo=window.location.origin+window.location.pathname;
-    const {error}=await sb.auth.signInWithOAuth({
-      provider:'google',
-      options:{redirectTo,queryParams:{access_type:'offline',prompt:'select_account'}}
-    });
-    if(error)throw error;
-  }catch(err){
-    console.error('Google OAuth error:',err);
-    lgMsg('Không thể đăng nhập Google: '+(err.message||'Vui lòng thử lại.'));
-    btn.disabled=false;btn.textContent='◎  Tiếp tục với Google';
-  }
-}
 async function remoteLogin(){
   if(!REMOTE)return lgMsg('Chưa kết nối Supabase.');
-  const u=$('#lgUser').value.trim(), p=$('#lgPass').value;
-  if(u.length<3)return lgMsg('Tên tài khoản tối thiểu 3 ký tự.');
+  const input=$('#lgUser').value.trim().toLowerCase(), p=$('#lgPass').value;
+  const isEmail=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(input);
+  if(lgMode==='reg'&&!isEmail)return lgMsg('Vui lòng nhập địa chỉ Gmail hợp lệ.');
+  if(lgMode==='login'&&!isEmail&&input.length<3)return lgMsg('Vui lòng nhập Gmail hoặc tên tài khoản cũ.');
   if(p.length<6)return lgMsg('Mật khẩu tối thiểu 6 ký tự.');
   try{
     if(lgMode==='reg'){
       if($('#lgPass2').value!==p)return lgMsg('Mật khẩu nhập lại không khớp.');
-      const {data,error}=await sb.auth.signUp({email:mailOf(u),password:p,options:{data:{username:u}}});
+      const username=input.split('@')[0].replace(/[^a-z0-9_]/g,'').slice(0,20)||'PSAUser';
+      const {data,error}=await sb.auth.signUp({email:input,password:p,options:{data:{username}}});
       if(error)return lgMsg(error.message);
       if(data.user && data.session)await loadRemoteAccount(data.user);
       lgSet('login');
-      return lgMsg(data.session?'Đăng ký thành công.':'Đã gửi yêu cầu xác minh email, hãy kiểm tra hộp thư.',true);
+      return lgMsg(data.session?'Đăng ký thành công.':'Đã gửi yêu cầu xác minh đến Gmail, hãy kiểm tra hộp thư.',true);
     }
-    const {data,error}=await sb.auth.signInWithPassword({email:mailOf(u),password:p});
-    if(error)return lgMsg('Sai tài khoản hoặc mật khẩu.');
+    // Accept full Gmail addresses for new accounts and preserve legacy PSA usernames.
+    const email=isEmail?input:mailOf(input);
+    const {data,error}=await sb.auth.signInWithPassword({email,password:p});
+    if(error)return lgMsg('Không đăng nhập được. Hãy kiểm tra Gmail và mật khẩu PSA.');
     $('#lgPass').value='';
     await loadRemoteAccount(data.user);
     toast('Xin chào '+psaUserName(data.user));
@@ -774,7 +760,6 @@ function tpMake(){
 $('#tabLogin').addEventListener('click',()=>lgSet('login'));
 $('#tabReg').addEventListener('click',()=>lgSet('reg'));
 $('#lgBtn').addEventListener('click',lgSubmit);
-$('#googleLoginBtn').addEventListener('click',googleLogin);
 ['#lgUser','#lgPass','#lgPass2'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')lgSubmit()}));
 $('#tpMake').addEventListener('click',tpMake);
 $$('[data-amt]').forEach(b=>b.addEventListener('click',()=>{$('#tpAmt').value=b.dataset.amt}));
