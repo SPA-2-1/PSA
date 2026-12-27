@@ -250,6 +250,32 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
 .nitem b{display:block;font-size:13px;color:var(--ink);font-weight:600}
 .nitem small{color:var(--mut);font-size:11px}
 .nitem.unread b{color:var(--gold2)}
+
+/* PSA Admin dashboard */
+.admin-live{font-size:10px;letter-spacing:2px;color:var(--gold2);border:1px solid var(--line2);border-radius:30px;padding:7px 11px}
+.admin-hero{padding:20px 18px;margin:10px 0 20px;border:1px solid var(--line2);border-radius:22px;background:radial-gradient(ellipse at 90% 0%,rgba(217,182,92,.18),transparent 55%),var(--card)}
+.admin-kicker{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:800}
+.admin-hero h1{font:italic 700 29px Georgia,serif;color:var(--gold2);margin:9px 0 5px}
+.admin-hero p{color:var(--mut);margin:0;font-size:13px}
+.admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 11px}
+.admin-section-head h2{font-size:17px;margin:0 0 3px}
+.admin-section-head small{font-size:10px;color:var(--mut)}
+.admin-refresh{width:36px;height:36px;border:1px solid var(--line2);border-radius:50%;color:var(--gold2);font-size:20px}
+.admin-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.admin-stat{padding:14px 12px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(217,182,92,.07),transparent 60%),var(--card);min-width:0}
+.admin-stat span,.admin-stat small{display:block;color:var(--mut);font-size:10px}
+.admin-stat b{display:block;font-size:23px;color:var(--gold2);margin:5px 0;overflow-wrap:anywhere}
+.admin-modules{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.admin-module{position:relative;min-height:124px;text-align:left;padding:13px 12px;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.admin-module:active,.admin-quick button:active{border-color:var(--gold)}
+.admin-symbol{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:rgba(217,182,92,.12);color:var(--gold2);font-size:19px}
+.admin-module b{font-size:12px;line-height:1.3}
+.admin-module small{font-size:10px;color:var(--mut);line-height:1.4;padding-right:7px}
+.admin-module i{position:absolute;right:11px;top:13px;color:var(--gold);font-style:normal;font-size:20px}
+.admin-quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.admin-quick button{border:1px solid var(--line2);border-radius:14px;padding:13px 9px;background:var(--card);color:var(--gold2);font-size:12px;font-weight:700}
+.admin-notice{margin:16px 0;padding:12px 13px;border-radius:13px;background:rgba(217,182,92,.07);border:1px solid var(--line);font-size:11px;line-height:1.6;color:var(--mut)}
+@media(min-width:500px){.admin-modules{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -419,27 +445,40 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
   </div>
 </section>
 
-<!-- ===== QUẢN TRỊ ===== -->
+<!-- ===== QUẢN TRỊ PSA ===== -->
 <section class="screen" id="s-admin">
-  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header>
-  <h2 class="h1">Trung tâm quản trị</h2>
-  <p class="sub">Quản lý sản phẩm, đơn hàng, người dùng và nạp rút.</p>
-  <div class="stat2">
-    <div class="card"><b>12.680</b><span class="muted">Người dùng</span></div>
-    <div class="card"><b>3.420</b><span class="muted">Đơn hàng</span></div>
-    <div class="card"><b>156,8M ₫</b><span class="muted">Doanh thu</span></div>
-    <div class="card"><b>3.275</b><span class="muted">Đang online</span></div>
+  <header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div class="admin-live">ADMIN</div></header>
+  <div class="admin-hero">
+    <span class="admin-kicker">PSA CONTROL CENTER</span>
+    <h1>Trung tâm quản trị</h1>
+    <p>Quản lý toàn bộ hoạt động của PSA trên một màn hình.</p>
   </div>
-  <div class="admgrid">
-    <button class="admtile" data-toast="Quản lý sản phẩm: cần máy chủ để lưu dữ liệu">Quản lý sản phẩm</button>
-    <button class="admtile" data-toast="Quản lý đơn hàng: cần máy chủ">Quản lý đơn hàng</button>
-    <button class="admtile" data-toast="Quản lý người dùng: cần máy chủ">Quản lý người dùng</button>
-    <button class="admtile" data-go="topup">Quản lý nạp / rút</button>
-    <button class="admtile" data-toast="Quản lý game & dịch vụ: cần máy chủ">Game & dịch vụ</button>
-    <button class="admtile" data-toast="Sự kiện & khuyến mãi: cần máy chủ">Sự kiện & khuyến mãi</button>
-    <button class="admtile" data-toast="Thống kê & báo cáo: cần máy chủ">Thống kê & báo cáo</button>
-    <button class="admtile" data-toast="Cài đặt hệ thống: cần máy chủ">Cài đặt hệ thống</button>
+  <div class="admin-section-head"><div><h2>Tổng quan hệ thống</h2><small>Dữ liệu thật sẽ hiển thị sau khi kết nối cơ sở dữ liệu quản trị.</small></div><button class="admin-refresh" data-admin-action="refresh">↻</button></div>
+  <div class="admin-stats">
+    <article class="admin-stat"><span>Người đăng ký</span><b id="admUsers">—</b><small>Tổng tài khoản trên web</small></article>
+    <article class="admin-stat"><span>Đơn khách đã đặt</span><b id="admOrders">—</b><small>Tổng số đơn hàng</small></article>
+    <article class="admin-stat"><span>Tổng doanh thu</span><b id="admRevenue">—</b><small>Đơn đã thanh toán</small></article>
+    <article class="admin-stat"><span>Đang online</span><b id="admOnline">—</b><small>Phiên hoạt động hiện tại</small></article>
   </div>
+  <div class="admin-section-head"><div><h2>Quản lý</h2><small>Chọn nhóm chức năng cần thao tác.</small></div></div>
+  <div class="admin-modules">
+    <button class="admin-module" data-admin-action="products"><span class="admin-symbol">▦</span><b>Quản lý sản phẩm</b><small>Thêm, sửa, ẩn và xóa sản phẩm</small><i>›</i></button>
+    <button class="admin-module" data-admin-action="orders"><span class="admin-symbol">▤</span><b>Quản lý đơn hàng</b><small>Xem đơn, cập nhật trạng thái</small><i>›</i></button>
+    <button class="admin-module" data-admin-action="wallet"><span class="admin-symbol">₫</span><b>Quản lý nạp / rút</b><small>Kiểm tra giao dịch và số dư</small><i>›</i></button>
+    <button class="admin-module" data-admin-action="events"><span class="admin-symbol">✧</span><b>Sự kiện & khuyến mãi</b><small>Tạo mã giảm giá, chương trình</small><i>›</i></button>
+    <button class="admin-module" data-admin-action="settings"><span class="admin-symbol">⚙</span><b>Cài đặt hệ thống</b><small>Cấu hình website và quyền hạn</small><i>›</i></button>
+    <button class="admin-module" data-admin-action="reports"><span class="admin-symbol">▥</span><b>Thống kê & báo cáo</b><small>Doanh thu, đơn hàng, tăng trưởng</small><i>›</i></button>
+    <button class="admin-module" data-admin-action="games"><span class="admin-symbol">⌘</span><b>Quản lý game & dịch vụ</b><small>Danh mục, giá và trạng thái</small><i>›</i></button>
+    <button class="admin-module" data-admin-action="users"><span class="admin-symbol">♙</span><b>Quản lý người dùng</b><small>Tài khoản, trạng thái, phân quyền</small><i>›</i></button>
+  </div>
+  <div class="admin-section-head"><div><h2>Thao tác nhanh</h2><small>Các tác vụ quản trị thường dùng.</small></div></div>
+  <div class="admin-quick">
+    <button data-admin-action="add-product">＋ Thêm sản phẩm</button>
+    <button data-admin-action="approve-order">✓ Duyệt đơn</button>
+    <button data-admin-action="create-event">✧ Tạo sự kiện</button>
+    <button data-admin-action="send-notice">♧ Gửi thông báo</button>
+  </div>
+  <div class="admin-notice" id="adminNotice">Bảng điều khiển đang ở chế độ giao diện. Chưa hiển thị số liệu giả và chưa cho phép thao tác ghi dữ liệu khi chưa xác thực quyền admin ở máy chủ.</div>
 </section>
 
 <!-- ===== NẠP TIỀN ===== -->
@@ -780,6 +819,13 @@ renderAccount(); updDot();
 
 renderShop(); renderChat(); renderTeam(); renderSupport(); renderReels();
 go((location.hash||'#shop').slice(1)||'shop');
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-admin-action]');
+  if(!b)return;
+  const labels={refresh:'Chưa kết nối nguồn dữ liệu quản trị nên chưa thể tải thống kê.',products:'Quản lý sản phẩm sẽ được kết nối với bảng sản phẩm.',orders:'Quản lý đơn hàng sẽ được kết nối với bảng đơn hàng.',wallet:'Quản lý nạp/rút cần quyền admin và dữ liệu giao dịch.',events:'Tạo và quản lý sự kiện cần bảng sự kiện.',settings:'Cài đặt hệ thống chỉ mở cho tài khoản có quyền admin.',reports:'Báo cáo sẽ lấy dữ liệu giao dịch đã xác nhận.',games:'Quản lý game và dịch vụ cần bảng danh mục.',users:'Danh sách người dùng cần quyền đọc dữ liệu quản trị.', 'add-product':'Chức năng thêm sản phẩm cần hoàn tất API lưu sản phẩm.', 'approve-order':'Duyệt đơn cần API kiểm tra và cập nhật trạng thái đơn.', 'create-event':'Tạo sự kiện cần API lưu sự kiện.', 'send-notice':'Gửi thông báo cần hệ thống thông báo và quyền admin.'};
+  const n=document.getElementById('adminNotice');if(n)n.textContent=labels[b.dataset.adminAction]||'Chức năng đang được chuẩn bị.';
+});
 </script>
 </body>
 </html>
