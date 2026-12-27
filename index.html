@@ -805,7 +805,6 @@ document.addEventListener('click',e=>{
   if(t.dataset.teamInvite!==undefined){sendTeamInvite(t.dataset.teamInvite);return}
   if(t.dataset.teamRespond!==undefined){respondTeamInvite(t.dataset.teamRespond,t.dataset.accept==='true');return}
   if(t.dataset.teamOpen){openTeamChat(t.dataset.teamOpen);return}
-  if(t.dataset.inv!==undefined){const id=t.dataset.inv;invited[id]=!invited[id];if(invited[id])addXp(10);localStorage.setItem('psa_inv',JSON.stringify(invited));drawPlayers($('#teamQ').value);toast(invited[id]?'Đã gửi lời mời (lưu trên thiết bị)':'Đã hủy lời mời');return}
   if(t.hasAttribute('data-like')){liked=!liked;likeN+=liked?100:-100;renderReels();toast(liked?'Đã thích video':'Đã bỏ thích');return}
   if(t.hasAttribute('data-share')){if(navigator.share)navigator.share({title:'PSA Reels',text:'PHATS REELS'}).catch(()=>{});else toast('Đã sao chép liên kết');return}
   if(t.dataset.toast){toast(t.dataset.toast);return}
@@ -1214,6 +1213,7 @@ if(REMOTE){
     if(error)console.warn('Không khôi phục được phiên đăng nhập:',error.message);
     if(data?.session?.user){
       await loadRemoteAccount(data.session.user);
+      startTeamRealtime();
       renderAccount();
       await startWorldChat();
       if(location.hash==='#login')go('account');
