@@ -335,7 +335,7 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
     <button class="li" data-toast="PSA — nền tảng dịch vụ số"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i><span class="t">Về PSA</span><span class="chev">›</span></button>
   </div>
   <button class="ghostb" data-go="login">Đăng nhập / Đăng ký</button>
-  <button class="logoutb" data-toast="Đăng xuất cần máy chủ xác thực">Đăng xuất</button>
+  <button class="logoutb" id="logoutBtn" type="button">Đăng xuất</button>
 </section>
 
 <section class="screen" id="s-support">
@@ -415,7 +415,7 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
     <label class="fld" id="lgPass2Wrap" style="display:none">Nhập lại mật khẩu<input id="lgPass2" type="password" autocomplete="new-password"></label>
     <p id="lgMsg" class="muted" style="min-height:18px;font-size:12px;margin:6px 0"></p>
     <button class="gold" id="lgBtn" style="width:100%">Đăng nhập</button>
-    <p class="muted" style="font-size:11px;margin:10px 0 0">Tài khoản lưu trên thiết bị này. Đăng nhập trên nhiều máy cần máy chủ.</p>
+    <p class="muted" style="font-size:11px;margin:10px 0 0">Supabase lưu phiên đăng nhập an toàn trên thiết bị. Không lưu mật khẩu dạng văn bản.</p>
   </div>
 </section>
 
@@ -599,26 +599,109 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 const REMOTE = !!(window.PSA_CONFIG && window.PSA_CONFIG.SUPABASE_URL && window.PSA_CONFIG.SUPABASE_ANON_KEY && window.supabase);
 const sb = REMOTE ? window.supabase.createClient(window.PSA_CONFIG.SUPABASE_URL, window.PSA_CONFIG.SUPABASE_ANON_KEY) : null;
 const mailOf = u => u.toLowerCase() + '@users.psa.app';
+function psaUserName(user){
+  return user?.user_metadata?.username || user?.email?.split('@')[0] || 'PSA User';
+}
+function psaSetAuthUI(user){
+  const signedIn=!!user;
+  document.body.classList.toggle('psa-authenticated',signedIn);
+  document.querySelectorAll('.ghostb').forEach(e=>e.hidden=signedIn);
+  document.querySelectorAll('.logoutb').forEach(e=>e.hidden=!signedIn);
+}
+function psaUpdateIdentity(user, profile){
+  if(!user)return;
+  const name=profile?.username || psaUserName(user);
+  const avatar=user.user_metadata?.avatar_url || user.user_metadata?.avatar || profile?.avatar_url || profile?.avatar || '';
+  const stableId='PSA'+String(user.id).replace(/-/g,'').slice(0,10).toUpperCase();
+  window.PSA_AUTH_USER_ID=user.id;
+  window.PSA_AUTH_USER_NAME=name;
+  window.PSA_AUTH_AVATAR=avatar;
+  document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent=name);
+  document.querySelectorAll('[data-acc-id]').forEach(e=>e.textContent=stableId);
+  document.querySelectorAll('[data-acc-balance]').forEach(e=>{
+    if(profile && profile.balance!==undefined)e.textContent=Number(profile.balance||0).toLocaleString('vi-VN')+' ₫';
+  });
+  document.querySelectorAll('[data-av]').forEach(w=>{
+    const im=w.querySelector('.avimg'),ini=w.querySelector('.avinit');
+    if(!im||!ini)return;
+    if(avatar){im.src=avatar;im.hidden=false;ini.hidden=true}
+    else{im.removeAttribute('src');im.hidden=true;ini.hidden=false;ini.textContent=initialsOf(name)}
+  });
+  psaSetAuthUI(user);
+}
+async function loadRemoteAccount(userArg){
+  if(!REMOTE)return null;
+  const {data:{user},error:userError}=userArg?{data:{user:userArg},error:null}:await sb.auth.getUser();
+  if(userError)throw userError;
+  if(!user){psaSetAuthUI(null);renderAccount();return null}
+  let profile=null;
+  const {data,error}=await sb.from('profiles')
+    .select('username,avatar_url,avatar,auth_user_id')
+    .eq('auth_user_id',user.id)
+    .maybeSingle();
+  if(error)console.warn('Không đọc được hồ sơ PSA:',error.message);
+  profile=data||null;
+  const {data:wallet,error:walletError}=await sb.from('wallet_balances')
+    .select('balance')
+    .eq('user_id',user.id)
+    .maybeSingle();
+  if(walletError)console.warn('Không đọc được số dư ví:',walletError.message);
+  psaUpdateIdentity(user,profile);
+  if(wallet && wallet.balance!==undefined){
+    document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(wallet.balance||0).toLocaleString('vi-VN')+' ₫');
+  }
+  return {user,profile};
+}
 async function remoteLogin(){
+  if(!REMOTE)return lgMsg('Chưa kết nối Supabase.');
   const u=$('#lgUser').value.trim(), p=$('#lgPass').value;
   if(u.length<3)return lgMsg('Tên tài khoản tối thiểu 3 ký tự.');
   if(p.length<6)return lgMsg('Mật khẩu tối thiểu 6 ký tự.');
-  if(lgMode==='reg'){
-    if($('#lgPass2').value!==p)return lgMsg('Mật khẩu nhập lại không khớp.');
-    const {error}=await sb.auth.signUp({email:mailOf(u),password:p,options:{data:{username:u}}});
-    if(error)return lgMsg(error.message);
-    lgSet('login');return lgMsg('Đăng ký xong. Hãy đăng nhập.',true);
-  }
-  const {error}=await sb.auth.signInWithPassword({email:mailOf(u),password:p});
-  if(error)return lgMsg('Sai tài khoản hoặc mật khẩu.');
-  $('#lgPass').value='';toast('Xin chào '+u);go('account');loadRemoteAccount();
+  try{
+    if(lgMode==='reg'){
+      if($('#lgPass2').value!==p)return lgMsg('Mật khẩu nhập lại không khớp.');
+      const {data,error}=await sb.auth.signUp({email:mailOf(u),password:p,options:{data:{username:u}}});
+      if(error)return lgMsg(error.message);
+      if(data.user && data.session)await loadRemoteAccount(data.user);
+      lgSet('login');
+      return lgMsg(data.session?'Đăng ký thành công.':'Đã gửi yêu cầu xác minh email, hãy kiểm tra hộp thư.',true);
+    }
+    const {data,error}=await sb.auth.signInWithPassword({email:mailOf(u),password:p});
+    if(error)return lgMsg('Sai tài khoản hoặc mật khẩu.');
+    $('#lgPass').value='';
+    await loadRemoteAccount(data.user);
+    toast('Xin chào '+psaUserName(data.user));
+    go('account');
+  }catch(err){console.error(err);lgMsg('Không thể tải hồ sơ. Vui lòng thử lại.')}
 }
-async function loadRemoteAccount(){
+async function psaLogout(){
   if(!REMOTE)return;
-  const {data:{user}}=await sb.auth.getUser();
-  if(!user)return;
-  const {data}=await sb.from('profiles').select('username,balance').eq('id',user.id).single();
-  if(data){document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent=data.username);document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(data.balance).toLocaleString('vi-VN')+' ₫');}
+  const {error}=await sb.auth.signOut({scope:'local'});
+  if(error)return toast('Đăng xuất thất bại: '+error.message);
+  psaSetAuthUI(null);
+  window.PSA_AUTH_USER_ID=null;
+  window.PSA_AUTH_USER_NAME=null;
+  window.PSA_AUTH_AVATAR=null;
+  document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent='Khách PSA');
+  document.querySelectorAll('[data-acc-id]').forEach(e=>e.textContent='PSA100001');
+  document.querySelectorAll('[data-av]').forEach(w=>{
+    const im=w.querySelector('.avimg'),ini=w.querySelector('.avinit');
+    if(im){im.removeAttribute('src');im.hidden=true}
+    if(ini){ini.hidden=false;ini.textContent='K'}
+  });
+  go('login');
+  toast('Đã đăng xuất khỏi thiết bị này');
+}
+$('#logoutBtn').addEventListener('click',psaLogout);
+if(REMOTE){
+  sb.auth.onAuthStateChange((event,session)=>{
+    if(session?.user){
+      // Defer async profile/database work outside the auth callback.
+      setTimeout(()=>loadRemoteAccount(session.user).catch(err=>console.warn(err)),0);
+    }else if(event==='SIGNED_OUT'){
+      psaSetAuthUI(null);
+    }
+  });
 }
 async function remoteTopup(){
   const a=Number($('#tpAmt').value);
@@ -743,13 +826,13 @@ const xpNow=()=>Number(localStorage.getItem('psa_xp')||0);
 const lvOf=x=>Math.floor(x/50);
 const tierOf=l=>l>=40?'VIP Pro':l>=20?'Vàng':l>=10?'Bạc':'Basic';
 const acName=()=>localStorage.getItem('psa_session')||'Khách PSA';
-const acId=()=>{let h=0;for(const c of acName())h=(h*31+c.charCodeAt(0))>>>0;return 'PSA'+String(100000+h%900000)};
+const acId=()=>{const userId=REMOTE?window.PSA_AUTH_USER_ID:null;if(userId)return 'PSA'+String(userId).replace(/-/g,'').slice(0,10).toUpperCase();let h=0;for(const c of acName())h=(h*31+c.charCodeAt(0))>>>0;return 'PSA'+String(100000+h%900000)};
 const initialsOf=n=>n.split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase()||'P';
 function addXp(n){const old=lvOf(xpNow());localStorage.setItem('psa_xp',String(xpNow()+n));const nw=lvOf(xpNow());renderAccount();if(nw>old)pushNotif('Chúc mừng! Bạn đạt cấp '+nw+(nw>=10?' và được cấp tích xanh.':'.'))}
 function accCardHTML(){return `<div class="dracc"><div class="avbig" data-av><img class="avimg" alt="" hidden><span class="avinit"></span><span class="avpen"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON_PEN}</svg></span></div><div style="min-width:0"><div class="pname"><span data-acc-name></span><span class="vtick" data-acc-tick hidden>✔</span></div><div class="meta"><span data-acc-tier></span> · Cấp <span data-acc-lv></span></div></div></div>`}
 const ICON_PEN='<path d="M4 20h4L19 9l-4-4L4 16z"/>';
 function renderAccount(){
-  const xp=xpNow(), lv=lvOf(xp), pct=(xp%50)/50*100, name=acName(), av=localStorage.getItem('psa_avatar');
+  const xp=xpNow(), lv=lvOf(xp), pct=(xp%50)/50*100, name=(REMOTE&&window.PSA_AUTH_USER_NAME)||acName(), av=(REMOTE&&window.PSA_AUTH_AVATAR)||localStorage.getItem('psa_avatar');
   $$('[data-acc-name]').forEach(e=>e.textContent=name);
   $$('[data-acc-tick]').forEach(e=>e.hidden=lv<10);
   $$('[data-acc-lv]').forEach(e=>e.textContent=lv);
@@ -764,7 +847,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-av]'))$('#avFil
 $('#avFile').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f)return;
   const r=new FileReader();
-  r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const k=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,160,160);try{localStorage.setItem('psa_avatar',c.toDataURL('image/jpeg',.85));toast('Đã cập nhật ảnh đại diện')}catch(err){toast('Không lưu được ảnh, thử ảnh khác')}renderAccount()};im.src=r.result};
+  r.onload=async()=>{const im=new Image();im.onload=async()=>{const c=document.createElement('canvas');c.width=c.height=160;const k=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,160,160);try{const dataUrl=c.toDataURL('image/jpeg',.78);if(REMOTE){const {data:{user}}=await sb.auth.getUser();if(!user)return toast('Hãy đăng nhập để lưu ảnh đại diện');const {data:updated,error}=await sb.from('profiles').update({avatar:dataUrl,avatar_url:dataUrl}).eq('auth_user_id',user.id).select('id').maybeSingle();if(error)throw error;if(!updated){const {error:metaError}=await sb.auth.updateUser({data:{avatar_url:dataUrl}});if(metaError)throw metaError;}await loadRemoteAccount(user);toast('Đã đồng bộ ảnh đại diện với tài khoản')}else{localStorage.setItem('psa_avatar',dataUrl);toast('Đã cập nhật ảnh đại diện')}}catch(err){console.error(err);toast('Không lưu được ảnh đại diện: '+(err.message||''))}renderAccount()};im.src=r.result};
   r.readAsDataURL(f); e.target.value='';
 });
 const NKEY='psa_notifs';
@@ -780,6 +863,19 @@ renderAccount(); updDot();
 
 renderShop(); renderChat(); renderTeam(); renderSupport(); renderReels();
 go((location.hash||'#shop').slice(1)||'shop');
+if(REMOTE){
+  psaSetAuthUI(null);
+  sb.auth.getSession().then(async({data,error})=>{
+    if(error)console.warn('Không khôi phục được phiên đăng nhập:',error.message);
+    if(data?.session?.user){
+      await loadRemoteAccount(data.session.user);
+      renderAccount();
+    }else{
+      psaSetAuthUI(null);
+      renderAccount();
+    }
+  }).catch(err=>console.warn(err));
+}
 </script>
 </body>
 </html>
