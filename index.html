@@ -562,7 +562,8 @@ function renderTabs(){
 function go(id){
   $$('.screen').forEach(x=>x.classList.remove('on'));
   const sec=document.getElementById('s-'+id);
-  if(FEATURES[id]){renderFeature(id);$('#s-feature').classList.add('on')}
+  if(id==='game-lib' && sec){sec.classList.add('on')}
+  else if(FEATURES[id]){renderFeature(id);$('#s-feature').classList.add('on')}
   else if(sec){sec.classList.add('on')}
   else{$('#genTitle').textContent=(ROUTES.find(r=>r[0]===id)||[0,'PSA'])[1];document.getElementById('s-generic').classList.add('on')}
   window.scrollTo(0,0);
