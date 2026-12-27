@@ -78,13 +78,21 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
 .qtile small{color:var(--mut);font-size:11px;font-weight:400}
 
 /* chat */
-.chatbox{background:#0F0F12;border:1px solid var(--line);border-radius:20px;padding:14px;min-height:380px;display:flex;flex-direction:column;gap:10px}
-.bot{display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:rgba(217,182,92,.08);border:1px solid rgba(217,182,92,.35);max-width:92%;color:var(--ink)}
-.bot b{display:block;color:var(--gold2);font-size:13px}
-.msg{max-width:78%;padding:10px 14px;border-radius:16px;background:var(--card2);color:var(--ink);font-size:14px}
-.msg small{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:2px}
-.msg.me{align-self:flex-end;background:var(--gg);color:#17120A}
-.msg.me small{color:rgba(23,18,10,.6)}
+.chatbox{background:#0F0F12;border:1px solid var(--line);border-radius:20px;padding:11px;min-height:340px;display:flex;flex-direction:column;gap:8px}
+.bot{display:flex;gap:9px;align-items:center;padding:10px;border-radius:14px;background:rgba(217,182,92,.08);border:1px solid rgba(217,182,92,.35);max-width:92%;color:var(--ink);font-size:13px;line-height:1.4}
+.bot-avatar{width:34px;height:34px;display:grid;place-items:center;flex:none;font-size:23px}
+.bot b{display:block;color:var(--gold2);font-size:12px;margin-bottom:2px}
+.msg-row{display:flex;align-items:flex-end;gap:7px;max-width:90%}
+.msg-row.me{align-self:flex-end;flex-direction:row-reverse}
+.chat-avatar{width:27px;height:27px;flex:none;border-radius:50%;object-fit:cover;border:1px solid var(--gold);background:#242424}
+.chat-avatar-fallback{display:grid;place-items:center;color:var(--gold2);font-size:11px;font-weight:700}
+.msg{max-width:100%;padding:8px 11px;border-radius:14px;background:var(--card2);color:var(--ink);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.msg small{display:block;font-size:10px;font-weight:700;color:var(--mut);margin-bottom:2px}
+.msg.me{background:var(--gg);color:#17120A}
+.msg.me small{color:rgba(23,18,10,.65)}
+.chat-image-btn svg{display:block}
+.chat-image-btn{width:42px;height:42px;border-radius:14px}
+
 .comp{display:flex;gap:8px;align-items:center;margin-top:12px}
 .comp input{flex:1;min-width:0;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);padding:0 16px;outline:0;color:var(--ink)}
 .comp input:focus,.search:focus-within,.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,182,92,.15)}
@@ -308,10 +316,10 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
   <h2 class="h1">Chat thế giới</h2>
   <p class="sub">Trò chuyện nhanh cùng cộng đồng PSA.</p>
   <div class="chatbox" id="chatBox">
-    <div class="bot"><span style="font-size:30px">🤖</span><div><b>PDM BOT ✔</b>Chào mừng bạn đến với cộng đồng PSA!</div></div>
+    <div class="bot"><span class="bot-avatar">🤖</span><div><b>PDM BOT ✔</b>Chào mừng bạn đến với cộng đồng PSA!</div></div>
   </div>
-  <div class="comp"><input id="chatIn" placeholder="Nhập tin nhắn..."><button class="sq" data-toast="Gửi ảnh cần máy chủ">🖼</button><button class="sq gold" id="sendBtn" aria-label="Gửi">➤</button></div>
-  <p class="note">ⓘ Bạn hiện tại lưu tin nhắn trên thiết bị của bạn. Muốn chat trực tiếp với người khác qua Internet cần kết nối máy chủ và tài khoản đăng nhập.</p>
+  <div class="comp"><input id="chatIn" placeholder="Nhập tin nhắn..."><button class="sq chat-image-btn" type="button" aria-label="Gửi hình ảnh" data-toast="Tính năng gửi ảnh sẽ được bổ sung"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg></button><button class="sq gold" id="sendBtn" aria-label="Gửi">➤</button></div>
+  <p class="note" id="chatNote">Đăng nhập để trò chuyện trực tiếp cùng cộng đồng PSA.</p>
 </section>
 
 <!-- ===== ĐỒNG ĐỘI ===== -->
@@ -564,10 +572,20 @@ const ARTKEYS=['tai','mmo','book','web'];
 function drawSvc(q){
   $('#svc').innerHTML=SVC.map((x,i)=>({x,i})).filter(o=>o.x.t.toLowerCase().includes(q.toLowerCase())).map(o=>`<button class="sc ${o.x.dk?'dk':''}" data-toast="Mở ${esc(o.x.t)}"><h3>${esc(o.x.t)}</h3><p>${esc(o.x.d)}</p><span class="ar">→</span></button>`).join('');
 }
-function renderChat(){
+function renderChat(messages){
   const box=$('#chatBox');
-  box.querySelectorAll('.msg').forEach(m=>m.remove());
-  chat.forEach(m=>{const d=document.createElement('div');d.className='msg'+(m.me?' me':'');d.innerHTML=`<small>${esc(m.who)}</small>${esc(m.text)}`;box.appendChild(d)});
+  box.querySelectorAll('.msg-row').forEach(m=>m.remove());
+  (messages||chat).forEach(m=>{
+    const mine=!!m.me||(window.PSA_CHAT_UID&&m.user_id===window.PSA_CHAT_UID);
+    const name=m.username||m.who||'Thành viên PSA';
+    const avatar=m.avatar_url||'';
+    const row=document.createElement('div');row.className='msg-row'+(mine?' me':'');
+    const av=avatar?'<img class="chat-avatar" src="'+esc(avatar)+'" alt="">':'<span class="chat-avatar chat-avatar-fallback">'+esc(name.trim().slice(0,1).toUpperCase()||'P')+'</span>';
+    const bubble=document.createElement('div');bubble.className='msg'+(mine?' me':'');
+    const small=document.createElement('small');small.textContent=mine?'Bạn':name;
+    const body=document.createElement('span');body.textContent=m.content||m.text||'';
+    bubble.append(small,body);row.innerHTML=av;row.appendChild(bubble);box.appendChild(row);
+  });
   box.scrollTop=box.scrollHeight;
 }
 function renderTeam(){
@@ -631,7 +649,17 @@ document.addEventListener('click',e=>{
 });
 $('#shopQ').addEventListener('input',e=>drawSvc(e.target.value));
 $('#teamQ').addEventListener('input',e=>drawPlayers(e.target.value));
-function send(){const v=$('#chatIn').value.trim();if(!v)return;chat.push({who:'Bạn',text:v,me:1});chat.push({who:'PDM BOT',text:'Cảm ơn bạn đã tham gia cộng đồng PSA!'});localStorage.setItem('psa_chat',JSON.stringify(chat));$('#chatIn').value='';addXp(5);renderChat()}
+async function send(){
+  const v=$('#chatIn').value.trim();if(!v)return;
+  if(!REMOTE||!sb){toast('Chat cộng đồng cần kết nối máy chủ.');return}
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user){toast('Đăng nhập để gửi tin nhắn.');go('login');return}
+  $('#sendBtn').disabled=true;
+  const {error}=await sb.from('world_messages').insert({user_id:user.id,content:v});
+  $('#sendBtn').disabled=false;
+  if(error){toast('Không gửi được tin nhắn: '+error.message);return}
+  $('#chatIn').value='';addXp(5);
+}
 $('#sendBtn').addEventListener('click',send);
 $('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
@@ -640,6 +668,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 /* ===== Chế độ máy chủ (khi đã điền assets/config.js) ===== */
 const REMOTE = !!(window.PSA_CONFIG && window.PSA_CONFIG.SUPABASE_URL && window.PSA_CONFIG.SUPABASE_ANON_KEY && window.supabase);
 const sb = REMOTE ? window.supabase.createClient(window.PSA_CONFIG.SUPABASE_URL, window.PSA_CONFIG.SUPABASE_ANON_KEY) : null;
+let worldChatChannel=null;
+async function startWorldChat(user){
+  if(!REMOTE||!sb||!user)return;
+  window.PSA_CHAT_UID=user.id;
+  $('#chatNote').textContent='Tin nhắn cộng đồng được đồng bộ trực tiếp. Bạn cần đăng nhập để gửi tin.';
+  const {data,error}=await sb.from('world_messages').select('id,user_id,username,avatar_url,content,created_at').order('created_at',{ascending:true}).limit(100);
+  if(error){$('#chatNote').textContent='Không tải được tin nhắn: '+error.message;return}
+  renderChat(data||[]);
+  if(worldChatChannel)await sb.removeChannel(worldChatChannel);
+  worldChatChannel=sb.channel('psa-world-chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'world_messages'},payload=>{
+    const msg=payload.new;
+    const row=document.createElement('div');row.className='msg-row'+(msg.user_id===window.PSA_CHAT_UID?' me':'');
+    const name=msg.username||'Thành viên PSA';
+    const avatar=msg.avatar_url?'<img class="chat-avatar" src="'+esc(msg.avatar_url)+'" alt="">':'<span class="chat-avatar chat-avatar-fallback">'+esc(name.slice(0,1).toUpperCase())+'</span>';
+    const bubble=document.createElement('div');bubble.className='msg'+(msg.user_id===window.PSA_CHAT_UID?' me':'');
+    const small=document.createElement('small');small.textContent=msg.user_id===window.PSA_CHAT_UID?'Bạn':name;
+    const body=document.createElement('span');body.textContent=msg.content||'';
+    row.innerHTML=avatar; bubble.append(small,body);row.appendChild(bubble);$('#chatBox').appendChild(row);$('#chatBox').scrollTop=$('#chatBox').scrollHeight;
+  }).subscribe();
+}
+function stopWorldChat(){if(worldChatChannel&&sb){sb.removeChannel(worldChatChannel);worldChatChannel=null}}
+
 const mailOf = email => email.trim().toLowerCase();
 async function remoteLogin(){
   if(!REMOTE||!sb)return lgMsg('Chưa kết nối Supabase. Hãy cấu hình assets/config.js.');
@@ -686,8 +736,10 @@ async function loadRemoteAccount(){
   if(!REMOTE||!sb)return;
   const {data:{user}}=await sb.auth.getUser();
   if(!user)return;
-  const {data}=await sb.from('profiles').select('username').eq('auth_user_id',user.id).maybeSingle();
+  const {data}=await sb.from('profiles').select('username,avatar_url,avatar').eq('auth_user_id',user.id).maybeSingle();
   const name=data?.username||user.email||'Tài khoản PSA';
+  window.PSA_CHAT_UID=user.id;
+  window.PSA_CHAT_PROFILE={name,avatar:data?.avatar_url||data?.avatar||''};
   document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent=name);
   document.querySelectorAll('[data-acc-id]').forEach(e=>e.textContent=user.id.slice(0,8).toUpperCase());
 }
@@ -749,10 +801,10 @@ $('#logoutBtn').addEventListener('click',async()=>{
 });
 if(REMOTE&&sb){
   sb.auth.onAuthStateChange((event,session)=>{
-    if(session?.user){loadRemoteAccount();if(event==='SIGNED_IN')toast('Đăng nhập thành công');}
-    if(event==='SIGNED_OUT')clearPsaSignedInPresentation();
+    if(session?.user){loadRemoteAccount();startWorldChat(session.user);if(event==='SIGNED_IN')toast('Đăng nhập thành công');}
+    if(event==='SIGNED_OUT'){window.PSA_CHAT_UID=null;window.PSA_CHAT_PROFILE=null;stopWorldChat();clearPsaSignedInPresentation();}
   });
-  sb.auth.getSession().then(({data})=>{if(data.session)loadRemoteAccount();else clearPsaSignedInPresentation();});
+  sb.auth.getSession().then(({data})=>{if(data.session){loadRemoteAccount();startWorldChat(data.session.user);}else{clearPsaSignedInPresentation();$('#chatNote').textContent='Đăng nhập để trò chuyện trực tiếp cùng cộng đồng PSA.';}});
 }
 ['#lgUser','#lgPass','#lgPass2'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')lgSubmit()}));
 $('#tpMake').addEventListener('click',tpMake);
