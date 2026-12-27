@@ -337,6 +337,37 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
 #s-spend .fin-note{font-size:11px;color:var(--mut);line-height:1.5;margin-top:8px}
 @media(max-width:350px){#s-spend .fin-stat b{font-size:13px}}
 
+
+/* PSA COMMUNITY — styles isolated from the existing app */
+.psac-wrap{color:#f4f1e8;display:grid;gap:12px}
+.psac-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.psac-brand{font-weight:800;font-size:20px;letter-spacing:.2px;color:#f0d68b}
+.psac-sub{color:#aaa;font-size:12px;margin-top:3px}
+.psac-compose,.psac-post,.psac-stories,.psac-search{background:#141414;border:1px solid rgba(212,175,55,.28);border-radius:16px;padding:13px}
+.psac-compose textarea{width:100%;min-height:76px;resize:vertical;background:#0c0c0c;color:#fff;border:1px solid #49402b;border-radius:12px;padding:11px;font:inherit;font-size:14px}
+.psac-compose-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.psac-select,.psac-search input,.psac-comment-input{background:#0c0c0c;color:#eee;border:1px solid #49402b;border-radius:10px;padding:9px 10px;font:inherit;font-size:13px;min-width:0}
+.psac-btn{border:1px solid rgba(212,175,55,.35);border-radius:11px;padding:9px 12px;background:#201c12;color:#f0d68b;font:600 12px inherit;cursor:pointer}
+.psac-btn.gold{background:linear-gradient(135deg,#f6e29c,#d4af37 55%,#b58c28);color:#17130a;border:0;font-weight:800}
+.psac-stories{display:flex;gap:9px;overflow-x:auto}
+.psac-story{flex:0 0 92px;height:118px;border:1px solid #9f7d2b;border-radius:13px;background:linear-gradient(155deg,#34302a,#111);display:flex;flex-direction:column;justify-content:space-between;padding:9px;color:#f4e4b0;font-size:11px;text-align:left}
+.psac-story strong{font-size:19px}
+.psac-post{display:grid;gap:10px}
+.psac-post-head{display:flex;align-items:center;gap:9px}
+.psac-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f6e29c,#b58c28);color:#17130a;font-weight:800;flex:none}
+.psac-author{font-size:13px;font-weight:800}.psac-meta{font-size:10px;color:#929292}
+.psac-post-text{font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.psac-actions{display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid #29251b;padding-top:9px}
+.psac-actions .psac-btn{flex:1}
+.psac-actions .is-on{color:#17130a;background:#e5c66f}
+.psac-comments{display:grid;gap:6px}
+.psac-comment{background:#202020;border-radius:9px;padding:7px 9px;font-size:12px;color:#ddd;overflow-wrap:anywhere}
+.psac-comment-form{display:flex;gap:6px}
+.psac-comment-input{flex:1;width:100%}
+.psac-empty{color:#999;text-align:center;padding:22px 8px;font-size:12px}
+.psac-search input{width:100%}
+@media(min-width:700px){.psac-wrap{max-width:720px;margin:0 auto}.psac-stories{justify-content:flex-start}.psac-post{padding:16px}}
+
 </style>
 </head>
 <body>
@@ -1209,8 +1240,52 @@ const FEATURES={"fish":{"t":"Game câu cá","d":"Thả cần để bắt cá. M�
 const FISH_NAMES=[['Cá rô',10],['Cá chép',20],['Cá vàng',35],['Cá lóc',50],['Cá hiếm',100]];
 function featList(id){try{return JSON.parse(localStorage.getItem('psa_f_'+id)||'[]')}catch(e){return[]}}
 function featSave(id,l){localStorage.setItem('psa_f_'+id,JSON.stringify(l))}
+
+function psaCommunityKey(){return 'psa_community_v1_'+String(window.PSA_AUTH_USER_ID||'guest').replace(/[^a-zA-Z0-9_-]/g,'_')}
+function psaCommunityLoad(){try{const x=JSON.parse(localStorage.getItem(psaCommunityKey())||'[]');return Array.isArray(x)?x:[]}catch(e){return[]}}
+function psaCommunitySave(items){try{localStorage.setItem(psaCommunityKey(),JSON.stringify(items));return true}catch(e){toast('Bộ nhớ thiết bị đã đầy, không thể lưu bài.');return false}}
+function renderCommunity(sec){
+ const userName=String(window.PSA_AUTH_USER_NAME||'Bạn');
+ const items=psaCommunityLoad();
+ sec.innerHTML=`<header class="hdr"><button class="hbtn" data-menu>☰</button><div class="logo">PSA</div><div></div></header>
+ <div class="psac-wrap">
+  <div class="psac-head"><div><div class="psac-brand">Cộng đồng PSA</div><div class="psac-sub">Chia sẻ khoảnh khắc, kết nối thành viên PSA.</div></div><span class="psac-avatar">${esc(userName.slice(0,1).toUpperCase())}</span></div>
+  <div class="psac-stories"><button class="psac-story" type="button" data-story><strong>＋</strong><span>Tạo tin</span></button><div class="psac-story"><strong>PSA</strong><span>Tin cộng đồng</span></div><div class="psac-story"><strong>✦</strong><span>Khoảnh khắc nổi bật</span></div></div>
+  <form class="psac-compose" id="psacForm"><textarea id="psacText" maxlength="2000" placeholder="Bạn đang nghĩ gì?" required></textarea><div class="psac-compose-row"><select class="psac-select" id="psacPrivacy" aria-label="Quyền xem"><option>Công khai</option><option>Bạn bè</option></select><button class="psac-btn gold" type="submit">＋ Đăng bài</button></div></form>
+  <div class="psac-search"><input id="psacSearch" type="search" placeholder="Tìm kiếm bài viết..." aria-label="Tìm kiếm bài viết"></div>
+  <div id="psacFeed" aria-live="polite"></div>
+ </div>`;
+ const feed=sec.querySelector('#psacFeed'), search=sec.querySelector('#psacSearch');
+ function draw(){
+  const q=search.value.trim().toLocaleLowerCase('vi');
+  const filtered=psaCommunityLoad().filter(p=>(p.text||'').toLocaleLowerCase('vi').includes(q)||(p.author||'').toLocaleLowerCase('vi').includes(q));
+  feed.replaceChildren();
+  if(!filtered.length){const empty=document.createElement('div');empty.className='psac-empty';empty.textContent=q?'Không tìm thấy bài viết phù hợp.':'Chưa có bài viết. Hãy đăng bài đầu tiên!';feed.append(empty);return}
+  filtered.forEach(p=>{
+   const idx=psaCommunityLoad().findIndex(x=>x.id===p.id);
+   const card=document.createElement('article');card.className='psac-post';
+   const head=document.createElement('div');head.className='psac-post-head';
+   const av=document.createElement('span');av.className='psac-avatar';av.textContent=(p.author||'B').slice(0,1).toUpperCase();
+   const info=document.createElement('div');info.innerHTML='<div class="psac-author">'+esc(p.author||'Thành viên PSA')+'</div><div class="psac-meta">'+esc(p.privacy||'Công khai')+' · '+new Date(p.createdAt||Date.now()).toLocaleString('vi-VN')+'</div>';
+   head.append(av,info);card.append(head);
+   const body=document.createElement('div');body.className='psac-post-text';body.textContent=p.text||'';card.append(body);
+   const actions=document.createElement('div');actions.className='psac-actions';
+   [['like',p.liked?'Đã thích':'Thích'],['comment','Bình luận ('+(p.comments||[]).length+')'],['share','Chia sẻ'],['save',p.saved?'Đã lưu':'Lưu']].forEach(([action,label])=>{const b=document.createElement('button');b.type='button';b.className='psac-btn'+((action==='like'&&p.liked)||(action==='save'&&p.saved)?' is-on':'');b.textContent=label;b.dataset.action=action;b.dataset.id=p.id;actions.append(b)});
+   card.append(actions);
+   const comments=document.createElement('div');comments.className='psac-comments';(p.comments||[]).forEach(c=>{const el=document.createElement('div');el.className='psac-comment';el.textContent=c.author+': '+c.text;comments.append(el)});
+   const form=document.createElement('form');form.className='psac-comment-form';form.dataset.comment=p.id;const input=document.createElement('input');input.className='psac-comment-input';input.placeholder='Viết bình luận...';input.maxLength=500;input.required=true;const send=document.createElement('button');send.className='psac-btn';send.textContent='Gửi';form.append(input,send);comments.append(form);card.append(comments);feed.append(card);
+  });
+ }
+ sec.querySelector('#psacForm').addEventListener('submit',e=>{e.preventDefault();const text=sec.querySelector('#psacText').value.trim();if(!text)return;const data=psaCommunityLoad();data.unshift({id:'p'+Date.now()+Math.random().toString(16).slice(2),author:userName,text,privacy:sec.querySelector('#psacPrivacy').value,createdAt:Date.now(),liked:false,saved:false,comments:[]});if(psaCommunitySave(data)){e.target.reset();draw();toast('Đã đăng bài lên cộng đồng PSA.')}});
+ search.addEventListener('input',draw);
+ sec.addEventListener('submit',e=>{const form=e.target.closest('[data-comment]');if(!form)return;e.preventDefault();const input=form.querySelector('input');const value=input.value.trim();if(!value)return;const data=psaCommunityLoad(),p=data.find(x=>x.id===form.dataset.comment);if(!p)return;p.comments=Array.isArray(p.comments)?p.comments:[];p.comments.push({author:userName,text:value});if(psaCommunitySave(data))draw()});
+ sec.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b){const data=psaCommunityLoad(),p=data.find(x=>x.id===b.dataset.id);if(!p)return;const action=b.dataset.action;if(action==='like')p.liked=!p.liked;if(action==='save')p.saved=!p.saved;if(action==='share'){const url=location.origin+location.pathname+'#community';if(navigator.share)navigator.share({title:'Cộng đồng PSA',text:p.text,url}).catch(()=>{});else if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(()=>toast('Đã sao chép liên kết cộng đồng.')).catch(()=>toast('Không thể sao chép liên kết.'));else toast('Chia sẻ chưa được hỗ trợ trên trình duyệt này.');return}if(psaCommunitySave(data))draw();return}if(e.target.closest('[data-story]'))toast('Tạo tin đang được hoàn thiện.');});
+ draw();
+}
+
 function renderFeature(id){
   const F=FEATURES[id], sec=$('#s-feature');
+  if(id==='community')return renderCommunity(sec);
   if(id==='fish')return renderFish(sec);
   const items=featList(id);
   const fields=(F.fields||[]).map(f=>{
