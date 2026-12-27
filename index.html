@@ -642,7 +642,7 @@ const mailOf = email => email.trim().toLowerCase();
 async function remoteLogin(){
   if(!REMOTE||!sb)return lgMsg('Chưa kết nối Supabase. Hãy cấu hình assets/config.js.');
   const email=mailOf($('#lgUser').value), p=$('#lgPass').value;
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return lgMsg('Vui lòng nhập email hợp lệ.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return lgMsg('Vui lòng nhập email hợp lệ.');
   if(p.length<6)return lgMsg('Mật khẩu tối thiểu 6 ký tự.');
   if(lgMode==='reg'){
     if($('#lgPass2').value!==p)return lgMsg('Mật khẩu nhập lại không khớp.');
