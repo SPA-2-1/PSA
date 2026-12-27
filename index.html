@@ -793,7 +793,13 @@ function go(id){
     toast('Mục này chỉ dành cho quản trị viên PSA.');
     id=window.PSA_AUTH_USER_ID?'account':'login';
   }
-  $$('.screen').forEach(x=>x.classList.remove('on'));
+  // Open PHATS CLOUD directly from the admin Documents menu.
+  if(id==='documents'){
+    closeMenu();
+    window.location.href=new URL('documents/PHATS-CLOUD.html',document.baseURI).href;
+    return;
+  }
+  $('.screen').forEach(x=>x.classList.remove('on'));
   const sec=document.getElementById('s-'+id);
   if(id==='game-lib' && sec){sec.classList.add('on')}
   else if(FEATURES[id]){renderFeature(id);$('#s-feature').classList.add('on')}
