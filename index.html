@@ -361,7 +361,7 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
     <button class="li" data-toast="PSA — nền tảng dịch vụ số"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i><span class="t">Về PSA</span><span class="chev">›</span></button>
   </div>
   <button class="ghostb" data-go="login">Đăng nhập / Đăng ký</button>
-  <button class="logoutb" data-toast="Đăng xuất cần máy chủ xác thực">Đăng xuất</button>
+  <button class="logoutb" id="logoutBtn">Đăng xuất</button>
 </section>
 
 <section class="screen" id="s-support">
@@ -436,12 +436,12 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
   <p class="sub">Đăng nhập để nạp tiền, theo dõi đơn hàng và đồng đội.</p>
   <div class="card">
     <div class="row" style="margin-bottom:10px"><button class="pill dk" id="tabLogin">Đăng nhập</button><button class="pill" id="tabReg">Đăng ký</button></div>
-    <label class="fld">Tên tài khoản<input id="lgUser" autocomplete="username" maxlength="20"></label>
+    <label class="fld">Email<input id="lgUser" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required></label>
     <label class="fld">Mật khẩu<input id="lgPass" type="password" autocomplete="current-password"></label>
     <label class="fld" id="lgPass2Wrap" style="display:none">Nhập lại mật khẩu<input id="lgPass2" type="password" autocomplete="new-password"></label>
     <p id="lgMsg" class="muted" style="min-height:18px;font-size:12px;margin:6px 0"></p>
     <button class="gold" id="lgBtn" style="width:100%">Đăng nhập</button>
-    <p class="muted" style="font-size:11px;margin:10px 0 0">Tài khoản lưu trên thiết bị này. Đăng nhập trên nhiều máy cần máy chủ.</p>
+    <p class="muted" style="font-size:11px;margin:10px 0 0">Tài khoản được xác thực và lưu trên Supabase. Bạn có thể đăng nhập trên nhiều thiết bị bằng email này.</p>
   </div>
 </section>
 
@@ -638,20 +638,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 /* ===== Chế độ máy chủ (khi đã điền assets/config.js) ===== */
 const REMOTE = !!(window.PSA_CONFIG && window.PSA_CONFIG.SUPABASE_URL && window.PSA_CONFIG.SUPABASE_ANON_KEY && window.supabase);
 const sb = REMOTE ? window.supabase.createClient(window.PSA_CONFIG.SUPABASE_URL, window.PSA_CONFIG.SUPABASE_ANON_KEY) : null;
-const mailOf = u => u.toLowerCase() + '@users.psa.app';
+const mailOf = email => email.trim().toLowerCase();
 async function remoteLogin(){
-  const u=$('#lgUser').value.trim(), p=$('#lgPass').value;
-  if(u.length<3)return lgMsg('Tên tài khoản tối thiểu 3 ký tự.');
+  if(!REMOTE||!sb)return lgMsg('Chưa kết nối Supabase. Hãy cấu hình assets/config.js.');
+  const email=mailOf($('#lgUser').value), p=$('#lgPass').value;
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return lgMsg('Vui lòng nhập email hợp lệ.');
   if(p.length<6)return lgMsg('Mật khẩu tối thiểu 6 ký tự.');
   if(lgMode==='reg'){
     if($('#lgPass2').value!==p)return lgMsg('Mật khẩu nhập lại không khớp.');
-    const {error}=await sb.auth.signUp({email:mailOf(u),password:p,options:{data:{username:u}}});
+    const {data,error}=await sb.auth.signUp({email,password:p,options:{emailRedirectTo:location.origin+location.pathname}});
     if(error)return lgMsg(error.message);
-    lgSet('login');return lgMsg('Đăng ký xong. Hãy đăng nhập.',true);
+    if(data.session){lgSet('login');lgMsg('Đăng ký thành công. Bạn đã đăng nhập.',true);go('account');await loadRemoteAccount();}
+    else{lgSet('login');lgMsg('Đã gửi email xác nhận. Mở hộp thư và xác minh trước khi đăng nhập.',true);}
+    return;
   }
-  const {error}=await sb.auth.signInWithPassword({email:mailOf(u),password:p});
-  if(error)return lgMsg('Sai tài khoản hoặc mật khẩu.');
-  $('#lgPass').value='';toast('Xin chào '+u);go('account');loadRemoteAccount();
+  const {data,error}=await sb.auth.signInWithPassword({email,password:p});
+  if(error)return lgMsg(error.message.includes('Email not confirmed')?'Bạn cần xác nhận email trước khi đăng nhập.': 'Email hoặc mật khẩu không chính xác.');
+  $('#lgPass').value='';toast('Đăng nhập thành công');go('account');await loadRemoteAccount();
 }
 async function loadAdminDashboard(){
   const notice=$('#adminNotice');
@@ -678,11 +681,13 @@ async function updatePsaPresence(){
 document.addEventListener('visibilitychange',updatePsaPresence);
 setInterval(updatePsaPresence,60000);
 async function loadRemoteAccount(){
-  if(!REMOTE)return;
+  if(!REMOTE||!sb)return;
   const {data:{user}}=await sb.auth.getUser();
   if(!user)return;
-  const {data}=await sb.from('profiles').select('username,balance').eq('id',user.id).single();
-  if(data){document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent=data.username);document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(data.balance).toLocaleString('vi-VN')+' ₫');}
+  const {data}=await sb.from('profiles').select('username').eq('auth_user_id',user.id).maybeSingle();
+  const name=data?.username||user.email||'Tài khoản PSA';
+  document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent=name);
+  document.querySelectorAll('[data-acc-id]').forEach(e=>e.textContent=user.id.slice(0,8).toUpperCase());
 }
 async function remoteTopup(){
   const a=Number($('#tpAmt').value);
@@ -704,20 +709,8 @@ const accs=()=>{try{return JSON.parse(localStorage.getItem(ACC_KEY)||'{}')}catch
 function lgSet(m){lgMode=m;$('#tabLogin').classList.toggle('dk',m==='login');$('#tabReg').classList.toggle('dk',m==='reg');$('#lgPass2Wrap').style.display=m==='reg'?'grid':'none';$('#lgBtn').textContent=m==='reg'?'Đăng ký':'Đăng nhập';$('#lgMsg').textContent=''}
 function lgMsg(t,ok){const e=$('#lgMsg');e.textContent=t;e.style.color=ok?'#1f7a3d':'#b42318'}
 function lgSubmit(){
-  if(REMOTE)return remoteLogin();
-  const u=$('#lgUser').value.trim(), p=$('#lgPass').value;
-  if(u.length<3)return lgMsg('Tên tài khoản tối thiểu 3 ký tự.');
-  if(p.length<6)return lgMsg('Mật khẩu tối thiểu 6 ký tự.');
-  const db=accs();
-  if(lgMode==='reg'){
-    if($('#lgPass2').value!==p)return lgMsg('Mật khẩu nhập lại không khớp.');
-    if(db[u])return lgMsg('Tên tài khoản đã tồn tại.');
-    db[u]=hashPw(p);localStorage.setItem(ACC_KEY,JSON.stringify(db));
-    lgSet('login');lgMsg('Đăng ký xong. Hãy đăng nhập.',true);return;
-  }
-  if(!db[u])return lgMsg('Tài khoản không tồn tại. Hãy đăng ký.');
-  if(db[u]!==hashPw(p))return lgMsg('Sai mật khẩu.');
-  localStorage.setItem(SESS_KEY,u);$('#lgPass').value='';toast('Xin chào '+u);go('account');
+  if(!REMOTE||!sb)return lgMsg('Chưa kết nối Supabase. Không thể tạo tài khoản cục bộ.');
+  return remoteLogin();
 }
 function tpHist(){const h=JSON.parse(localStorage.getItem(TP_KEY)||'[]');$('#tpHist').innerHTML=h.length?h.slice(-6).reverse().map(x=>`<div>${new Date(x.d).toLocaleString('vi-VN')} · ${Number(x.a).toLocaleString('vi-VN')} ₫ · <b>chờ xác nhận</b> · nội dung: ${esc(x.c)}</div>`).join(''):'Chưa có.'}
 function tpMake(){
@@ -734,6 +727,19 @@ function tpMake(){
 $('#tabLogin').addEventListener('click',()=>lgSet('login'));
 $('#tabReg').addEventListener('click',()=>lgSet('reg'));
 $('#lgBtn').addEventListener('click',lgSubmit);
+$('#logoutBtn').addEventListener('click',async()=>{
+  if(!REMOTE||!sb)return toast('Chưa kết nối Supabase.');
+  const {error}=await sb.auth.signOut();
+  if(error)return toast('Không thể đăng xuất: '+error.message);
+  $('#lgUser').value='';$('#lgPass').value='';toast('Đã đăng xuất');go('login');
+});
+if(REMOTE&&sb){
+  sb.auth.onAuthStateChange((event,session)=>{
+    if(session?.user){loadRemoteAccount();if(event==='SIGNED_IN')toast('Đăng nhập thành công');}
+    if(event==='SIGNED_OUT')document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent='Khách PSA');
+  });
+  sb.auth.getSession().then(({data})=>{if(data.session)loadRemoteAccount();});
+}
 ['#lgUser','#lgPass','#lgPass2'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')lgSubmit()}));
 $('#tpMake').addEventListener('click',tpMake);
 $$('[data-amt]').forEach(b=>b.addEventListener('click',()=>{$('#tpAmt').value=b.dataset.amt}));
