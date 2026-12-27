@@ -729,18 +729,30 @@ function tpMake(){
 $('#tabLogin').addEventListener('click',()=>lgSet('login'));
 $('#tabReg').addEventListener('click',()=>lgSet('reg'));
 $('#lgBtn').addEventListener('click',lgSubmit);
+function clearPsaSignedInPresentation(){
+  // Clear only cached identity presentation; preserve wallet history and other user data.
+  localStorage.removeItem(SESS_KEY);
+  localStorage.removeItem('psa_avatar');
+  document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent='Khách PSA');
+  document.querySelectorAll('[data-acc-id]').forEach(e=>e.textContent='—');
+  document.querySelectorAll('[data-av] .avimg').forEach(im=>{im.removeAttribute('src');im.hidden=true});
+  renderAccount();
+  renderTabs();
+}
 $('#logoutBtn').addEventListener('click',async()=>{
   if(!REMOTE||!sb)return toast('Chưa kết nối Supabase.');
   const {error}=await sb.auth.signOut();
   if(error)return toast('Không thể đăng xuất: '+error.message);
-  $('#lgUser').value='';$('#lgPass').value='';toast('Đã đăng xuất');go('login');
+  clearPsaSignedInPresentation();
+  $('#lgUser').value='';$('#lgPass').value='';
+  toast('Đã đăng xuất');go('login');
 });
 if(REMOTE&&sb){
   sb.auth.onAuthStateChange((event,session)=>{
     if(session?.user){loadRemoteAccount();if(event==='SIGNED_IN')toast('Đăng nhập thành công');}
-    if(event==='SIGNED_OUT')document.querySelectorAll('[data-acc-name]').forEach(e=>e.textContent='Khách PSA');
+    if(event==='SIGNED_OUT')clearPsaSignedInPresentation();
   });
-  sb.auth.getSession().then(({data})=>{if(data.session)loadRemoteAccount();});
+  sb.auth.getSession().then(({data})=>{if(data.session)loadRemoteAccount();else clearPsaSignedInPresentation();});
 }
 ['#lgUser','#lgPass','#lgPass2'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')lgSubmit()}));
 $('#tpMake').addEventListener('click',tpMake);
