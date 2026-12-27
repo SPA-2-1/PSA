@@ -659,7 +659,7 @@ async function loadAdminDashboard(){
   if(!REMOTE||!sb){setNotice('Cần kết nối Supabase và đăng nhập bằng tài khoản admin.');toast('Vui lòng đăng nhập tài khoản quản trị');go('login');return}
   const {data:{user},error:userError}=await sb.auth.getUser();
   if(userError||!user){setNotice('Phiên đăng nhập không hợp lệ.');toast('Vui lòng đăng nhập');go('login');return}
-  const {data:profile,error:profileError}=await sb.from('profiles').select('role').eq('id',user.id).single();
+  const {data:profile,error:profileError}=await sb.from('profiles').select('role').eq('auth_user_id',user.id).single();
   if(profileError||profile?.role!=='admin'){setNotice('Tài khoản hiện tại chưa được cấp quyền admin.');toast('Bạn không có quyền truy cập trang quản trị');go('shop');return}
   const {data:stats,error}=await sb.rpc('psa_admin_dashboard_stats');
   if(error){setNotice('Không tải được thống kê: '+error.message);return}
