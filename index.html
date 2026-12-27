@@ -314,7 +314,7 @@ body.psa-authenticated .ghostb{display:none!important}body:not(.psa-authenticate
   <div class="row" style="margin:12px 0"><label class="search"><span style="color:var(--mut);display:grid"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="shopQ" placeholder="Tìm dịch vụ, sản phẩm..."></label><button class="sqb" data-toast="Chế độ xem lưới" aria-label="Xem lưới">▦</button></div>
   <div class="scroll" id="chips"></div>
   <h2 class="h1" style="font-size:24px">Danh mục nổi bật</h2>
-  <div class="svc" id="svc"></div>
+  <div class="svc" id="svc"><button class="sc dk" data-toast="Mở Dịch vụ Tài chính"><h3>Dịch vụ Tài chính</h3><p>Hỗ trợ quản lý tài chính, thanh toán và giải pháp phát triển tài sản.</p><span class="ar">→</span></button><button class="sc" data-toast="Mở Kiếm tiền online"><h3>Kiếm tiền online (MMO)</h3><p>Công cụ và giải pháp xây dựng nguồn thu nhập online.</p><span class="ar">→</span></button><button class="sc dk" data-toast="Mở Booking"><h3>Booking &amp; Đặt dịch vụ</h3><p>Đặt vé máy bay, khách sạn và dịch vụ du lịch.</p><span class="ar">→</span></button><button class="sc" data-toast="Mở Thiết kế Website"><h3>Thiết kế Website</h3><p>Thiết kế website chuyên nghiệp, tối ưu trải nghiệm.</p><span class="ar">→</span></button></div>
 </section>
 
 <!-- ===== CHAT ===== -->
@@ -521,7 +521,7 @@ body.psa-authenticated .ghostb{display:none!important}body:not(.psa-authenticate
 
 <section class="screen" id="s-feature"></section>
 <section class="screen" id="s-generic"><header class="hdr"><button class="hbtn" data-menu><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="logo">PSA</div><div></div></header><h2 class="h1" id="genTitle"></h2><p class="sub">Mục này đang được dựng theo thiết kế Obsidian Gold. Nội dung sẽ có ở bản tiếp theo.</p></section>
-<nav class="tabbar" id="tabbar"></nav>
+<nav class="tabbar" id="tabbar"><button class="on" data-go="shop"><span class="i">⌂</span>Trang chủ</button><button data-go="chat"><span class="i">▢</span>Chat thế giới</button><button data-go="team"><span class="i">♧</span>Đồng đội</button><button data-go="account"><span class="i">♙</span>Tài khoản</button><button data-go="support"><span class="i">♧</span>Hỗ trợ</button></nav>
 
 <div class="ov" id="drawer" onclick="if(event.target===this)closeMenu()">
   <div class="drawer" id="drawerPanel"></div>
@@ -583,7 +583,9 @@ const ART={
 };
 const ARTKEYS=['tai','mmo','book','web'];
 function drawSvc(q){
-  $('#svc').innerHTML=SVC.map((x,i)=>({x,i})).filter(o=>o.x.t.toLowerCase().includes(q.toLowerCase())).map(o=>`<button class="sc ${o.x.dk?'dk':''}" data-toast="Mở ${esc(o.x.t)}"><h3>${esc(o.x.t)}</h3><p>${esc(o.x.d)}</p><span class="ar">→</span></button>`).join('');
+  const items=SVC.filter(x=>x.t.toLowerCase().includes(String(q||'').toLowerCase()));
+  const html=items.map(x=>`<button class="sc ${x.dk?'dk':''}" data-toast="Mở ${esc(x.t)}"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><span class="ar">→</span></button>`).join('');
+  if(html)$('#svc').innerHTML=html;
 }
 function renderChat(messages){
   const box=$('#chatBox');
