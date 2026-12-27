@@ -717,7 +717,23 @@ function go(id){
   document.documentElement.scrollTop=0;document.body.scrollTop=0;
   history.replaceState(null,'','#'+id);
 }
-function openMenu(){try{renderTabs();renderAccount()}catch(err){console.error('PSA menu render:',err)}$('#drawerPanel').style.minHeight='100%';$('#drawer').classList.add('on')}
+function openMenu(){
+  const panel=document.getElementById('drawerPanel');
+  const overlay=document.getElementById('drawer');
+  if(!panel||!overlay)return;
+  try{
+    const active=document.querySelector('.screen.on');
+    const current=active?.id?.replace('s-','')||'shop';
+    const profile=accCardHTML();
+    const sections=MENU.map(sec=>`<div class="msec">${sec.sec||''}</div>${sec.items.map(item=>`<button type="button" class="${current===item[0]?'cur':''}" data-go="${item[0]}"><span class="mico">${item[1].charAt(0)}</span><span>${item[1]}</span></button>`).join('')}`).join('');
+    panel.innerHTML=profile+sections;
+    panel.scrollTop=0;
+  }catch(err){
+    console.error('PSA drawer render failed:',err);
+    panel.innerHTML='<div style="padding:24px;color:#F5F1E8"><b>Menu PSA</b><p>Không tải được danh sách. Vui lòng tải lại trang.</p></div>';
+  }
+  overlay.classList.add('on');
+}
 function closeMenu(){$('#drawer').classList.remove('on')}
 
 document.addEventListener('click',e=>{
