@@ -717,7 +717,7 @@ function go(id){
   document.documentElement.scrollTop=0;document.body.scrollTop=0;
   history.replaceState(null,'','#'+id);
 }
-function openMenu(){$('#drawer').classList.add('on')}
+function openMenu(){try{renderTabs();renderAccount()}catch(err){console.error('PSA menu render:',err)}$('#drawerPanel').style.minHeight='100%';$('#drawer').classList.add('on')}
 function closeMenu(){$('#drawer').classList.remove('on')}
 
 document.addEventListener('click',e=>{
