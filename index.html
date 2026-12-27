@@ -655,11 +655,12 @@ function teamBotActive(botName){
 let teamProfiles=[],teamPresence={},teamInvites=[],teamChannel=null,teamMessageChannel=null,teamRoomId=null,teamCurrentUser=null,teamProfileMap={},teamPresenceTimer=null;
 const TEAM_BOTS=PLAYERS;
 function teamAvatar(name,url){return url?'<img src="'+esc(url)+'" alt="" loading="lazy">':esc(initialsOf(name||'PSA'))}
+function teamCountdown(createdAt){const left=Math.max(0,120000-(Date.now()-new Date(createdAt).getTime()));return Math.floor(left/60000)+':'+String(Math.floor(left%60000/1000)).padStart(2,'0')}
 function teamCard(p){
   const isBot=!!p.bot, online=isBot?teamBotActive(p.n):!!teamPresence[p.auth_user_id];
   if(isBot&&!online)return '';
   const uid=p.auth_user_id||'',out=teamInvites.find(x=>x.sender_id===teamCurrentUser?.id&&x.receiver_id===uid&&x.status==='pending'&&Date.now()-new Date(x.created_at).getTime()<120000);
-  const status=out?'Đang chờ phản hồi':(online?'● Đang online':'○ Offline');
+  const status=out?'Đang chờ phản hồi · '+teamCountdown(out.created_at):(online?'● Đang online':'○ Offline');
   const init=initialsOf(p.username||p.n||'PSA');
   const tags=(p.favorite_game||p.game||'').split(',').filter(Boolean).slice(0,3);
   return '<div class="player team-user"><div class="av">'+teamAvatar(p.username||p.n,p.avatar_url||p.avatar)+'</div><div><div class="team-user-name">'+esc(p.username||p.n)+(isBot?' <span class="tag">BOT</span>':'')+'</div><div class="team-user-meta">'+esc([p.gender,p.birth_year,p.location].filter(Boolean).join(' · ')|| (isBot?'Thành viên mô phỏng PSA':'Thành viên PSA'))+'</div><div>'+tags.map(t=>'<span class="tag">'+esc(t.trim())+'</span>').join('')+'</div><div class="'+(online?'team-status':'team-user-meta')+'">'+(isBot?'Bot hoạt động 4 giờ/ngày':status)+'</div></div><button class="team-user-action" data-team-invite="'+esc(uid)+'" '+(!teamCurrentUser||isBot||uid===teamCurrentUser.id||out?'disabled':'')+'>'+(isBot?'PSA BOT':out?'Đang chờ':'Mời lập đội')+'</button></div>';
@@ -687,7 +688,7 @@ function renderTeamInvites(){
   if(!teamCurrentUser){box.innerHTML='<p class="team-empty">Đăng nhập để nhận và gửi lời mời ghép đội.</p>';return}
   const incoming=teamInvites.filter(x=>x.receiver_id===teamCurrentUser.id&&x.status==='pending'&&Date.now()-new Date(x.created_at).getTime()<120000);
   const outgoing=teamInvites.filter(x=>x.sender_id===teamCurrentUser.id&&['accepted','declined'].includes(x.status)).slice(0,3);
-  const html=incoming.map(x=>{const p=teamProfileMap[x.sender_id]||{};return '<div class="team-invite-card"><b>'+esc(p.username||'Thành viên PSA')+' mời bạn lập đội</b><p>Lời mời tự hết hạn sau 2 phút.</p><div class="team-invite-actions"><button class="team-accept" data-team-respond="'+x.id+'" data-accept="true">Chấp nhận</button><button class="team-decline" data-team-respond="'+x.id+'" data-accept="false">Từ chối</button></div></div>'}).join('');
+  const html=incoming.map(x=>{const p=teamProfileMap[x.sender_id]||{};return '<div class="team-invite-card"><b>'+esc(p.username||'Thành viên PSA')+' mời bạn lập đội</b><p>Lời mời hết hạn sau '+teamCountdown(x.created_at)+'.</p><div class="team-invite-actions"><button class="team-accept" data-team-respond="'+x.id+'" data-accept="true">Chấp nhận</button><button class="team-decline" data-team-respond="'+x.id+'" data-accept="false">Từ chối</button></div></div>'}).join('');
   const notices=outgoing.map(x=>'<div class="team-invite-card"><b>'+(x.status==='accepted'?'✓ Đã chấp nhận lời mời':'✕ Đã từ chối lời mời')+'</b><p>'+esc((teamProfileMap[x.receiver_id]||{}).username||'Thành viên PSA')+'</p>'+(x.status==='accepted'&&x.conversation_id?'<button class="team-user-action" data-team-open="'+x.conversation_id+'">Mở chat đội</button>':'')+'</div>').join('');
   box.innerHTML=html+notices||'<p class="team-empty">Chưa có lời mời mới.</p>';
 }
@@ -748,6 +749,7 @@ async function sendTeamMessage(e){
   const {error}=await sb.from('team_messages').insert({conversation_id:teamRoomId,sender_id:teamCurrentUser.id,content});
   input.disabled=false;if(error){toast('Không gửi được tin nhắn.');return}input.value='';
 }
+setInterval(()=>{if($('#s-team').classList.contains('on')){drawPlayers($('#teamQ').value);renderTeamInvites()}},1000);
 setInterval(async()=>{if(REMOTE&&window.PSA_AUTH_USER_ID&&document.visibilityState==='visible'){await sb.from('team_presence').upsert({user_id:window.PSA_AUTH_USER_ID,last_seen_at:new Date().toISOString()},{onConflict:'user_id'})}},45000);
 function stopTeamRealtime(){if(psaTeamRealtime&&REMOTE)sb.removeChannel(psaTeamRealtime);if(teamChannel&&REMOTE)sb.removeChannel(teamChannel);if(teamMessageChannel&&REMOTE)sb.removeChannel(teamMessageChannel);psaTeamRealtime=null;teamChannel=null;teamMessageChannel=null}
 function renderSupport(){
