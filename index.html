@@ -848,6 +848,8 @@ function renderAccount(){
   const signedIn=REMOTE?!!window.PSA_AUTH_USER_ID:!!localStorage.getItem(SESS_KEY);
   const name=signedIn?((REMOTE&&window.PSA_AUTH_USER_NAME)||acName()):'Đăng nhập';
   document.body.classList.toggle('psa-authenticated',signedIn);
+  document.querySelectorAll('.ghostb').forEach(e=>e.hidden=signedIn);
+  document.querySelectorAll('.logoutb').forEach(e=>e.hidden=!signedIn);
   const av=signedIn?((REMOTE&&window.PSA_AUTH_AVATAR)||(!REMOTE?localStorage.getItem('psa_avatar'):'')):'';
   $$('[data-acc-name]').forEach(e=>e.textContent=name);
   $$('[data-acc-tick]').forEach(e=>e.hidden=lv<10);
