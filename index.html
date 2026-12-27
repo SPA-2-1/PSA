@@ -1252,7 +1252,7 @@ function renderFriendInvites(sec){
     if(!found.length){const empty=document.createElement('div');empty.className='fi-empty';empty.textContent='Chưa có lời mời nào trong mục này.';list.append(empty);return}
     found.forEach(p=>{
       const card=document.createElement('article');card.className='fi-card';
-      const av=document.createElement('div');av.className='fi-avatar';av.textContent=(p.name||'P').trim().split(/\\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+      const av=document.createElement('div');av.className='fi-avatar';av.textContent=(p.name||'P').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
       const person=document.createElement('div');person.className='fi-person';
       const name=document.createElement('b');name.textContent=p.name||'Thành viên PSA';
       const user=document.createElement('small');user.textContent=p.user||'Thành viên PSA';
