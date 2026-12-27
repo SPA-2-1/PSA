@@ -1,7 +1,7 @@
 # PSA Admin – cài đặt backend
 
 ## Phạm vi
-Migration này tạo dữ liệu quản trị cho sản phẩm, đơn hàng, chi tiết đơn, yêu cầu rút tiền, sự kiện, thông báo, game/dịch vụ và trạng thái online. RLS giới hạn dữ liệu khách hàng; thao tác quản trị yêu cầu `profiles.role = 'admin'`. Dashboard gọi RPC `psa_admin_dashboard_stats()` để lấy số liệu thật.
+Migration này tạo dữ liệu quản trị cho sản phẩm, đơn hàng, chi tiết đơn, yêu cầu rút tiền, sự kiện, thông báo, game/dịch vụ và trạng thái online. RLS giới hạn dữ liệu khách hàng; thao tác quản trị yêu cầu `profiles.role = 'admin' (liên kết qua `profiles.auth_user_id`)`. Dashboard gọi RPC `psa_admin_dashboard_stats()` để lấy số liệu thật.
 
 ## Cài đặt
 1. Đảm bảo dự án Supabase đang dùng đúng Project URL trong `assets/config.js`.
@@ -13,7 +13,7 @@ Migration này tạo dữ liệu quản trị cho sản phẩm, đơn hàng, chi
    ```sql
    update public.profiles
    set role = 'admin'
-   where id = 'THAY-BANG-AUTH-USER-UUID';
+   where auth_user_id = 'THAY-BANG-AUTH-USER-UUID';
    ```
 7. Đăng xuất rồi đăng nhập lại trên web, mở mục Quản trị.
 
