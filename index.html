@@ -799,7 +799,7 @@ function go(id){
     window.location.href=new URL('documents/PHATS-CLOUD.html',document.baseURI).href;
     return;
   }
-  $('.screen').forEach(x=>x.classList.remove('on'));
+  $$('.screen').forEach(x=>x.classList.remove('on'));
   const sec=document.getElementById('s-'+id);
   if(id==='game-lib' && sec){sec.classList.add('on')}
   else if(FEATURES[id]){renderFeature(id);$('#s-feature').classList.add('on')}
