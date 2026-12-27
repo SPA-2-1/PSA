@@ -1,30 +1,17 @@
 # PSA Admin – cài đặt backend
 
 ## Phạm vi
-Migration này tạo dữ liệu quản trị cho sản phẩm, đơn hàng, chi tiết đơn, yêu cầu rút tiền, sự kiện, thông báo, game/dịch vụ và trạng thái online. RLS giới hạn dữ liệu khách hàng; thao tác quản trị yêu cầu `profiles.role = 'admin' (liên kết qua `profiles.auth_user_id`)`. Dashboard gọi RPC `psa_admin_dashboard_stats()` để lấy số liệu thật.
+Trang quản trị sử dụng schema PSA đang tồn tại. Migration `002_psa_admin_backend.sql` chỉ bổ sung bảng `user_presence` và RPC `psa_admin_dashboard_stats()`; không tạo lại `profiles`, `orders`, `topups` hay thêm cột `profiles.role`.
 
 ## Cài đặt
-1. Đảm bảo dự án Supabase đang dùng đúng Project URL trong `assets/config.js`.
-2. Supabase Dashboard → SQL Editor → New query.
-3. Chạy `supabase/migrations/002_psa_admin_backend.sql` sau migration ví `001_psa_wallet.sql`.
-4. Tạo một tài khoản PSA qua trang đăng ký và đăng nhập ít nhất một lần để trigger tạo dòng `profiles`.
-5. Supabase → Authentication → Users, sao chép UUID của tài khoản quản trị đó.
-6. Trong SQL Editor, chạy câu lệnh sau với UUID thật:
-   ```sql
-   update public.profiles
-   set role = 'admin'
-   where auth_user_id = 'THAY-BANG-AUTH-USER-UUID';
-   ```
-7. Đăng xuất rồi đăng nhập lại trên web, mở mục Quản trị.
+1. Xác nhận `assets/config.js` trỏ đúng Supabase project PSA.
+2. Migration bổ sung bảng presence và RPC thống kê. Bản migration tương thích này đã được áp dụng trên project Supabase PSA.
+3. Quyền truy cập dashboard được kiểm tra bằng hàm `public.is_admin()` hiện có. Tài khoản quản trị phải khớp UUID được cấu hình tin cậy trong hàm này.
+4. Đăng nhập bằng tài khoản được cấp quyền, sau đó mở mục Quản trị.
 
-## Bảo mật
-- Không thêm nút tự cấp quyền admin ở frontend.
-- Không đưa `service_role` key vào `assets/config.js`, HTML hoặc GitHub.
-- Chỉ cấp role admin cho tài khoản do chủ website kiểm soát.
-- Số liệu online dựa trên heartbeat mỗi phút và phiên hoạt động trong 5 phút gần nhất.
-- Doanh thu tính từ đơn có trạng thái `confirmed`, `processing`, hoặc `completed`. Điều chỉnh quy tắc nếu nghiệp vụ PSA khác.
-
-## Trạng thái hiện tại
-- Đã có schema, RLS, RPC thống kê và kiểm tra role ở trang admin.
-- Các màn CRUD chi tiết (biểu mẫu thêm/sửa sản phẩm, duyệt đơn, xử lý rút tiền, tạo sự kiện và gửi thông báo) chưa được nối vào nút thao tác. Cần triển khai và kiểm thử từng luồng trước khi vận hành thật.
-- Bảng `orders` mới là nền dữ liệu. Không tự động ghi nhận doanh thu cho đến khi luồng thanh toán/đơn hàng cập nhật trạng thái an toàn từ backend.
+## Bảo mật và giới hạn
+- RPC thống kê chỉ cấp EXECUTE cho role `authenticated` và tự xác minh qua `public.is_admin()`.
+- Không đưa `service_role` key vào HTML, `assets/config.js` hoặc GitHub.
+- Heartbeat presence chỉ cho phép người dùng ghi/cập nhật dòng của chính họ.
+- Doanh thu hiện cộng `orders.amount` với trạng thái `paid` hoặc `delivered`, theo schema PSA hiện tại.
+- Dashboard cung cấp số liệu tổng hợp. Các luồng CRUD quản lý sản phẩm, đơn hàng, người dùng, rút tiền và thanh toán chưa hoàn thiện chỉ bằng thay đổi này; cần triển khai và kiểm thử riêng trước khi vận hành.
