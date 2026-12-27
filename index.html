@@ -818,7 +818,7 @@ $('#teamChatForm').addEventListener('submit',sendTeamMessage);
 let psaWorldChannel=null,psaWorldUserId=null,psaWorldBusy=false;
 let psaTeamRealtime=null;
 function startTeamRealtime(){
-  if(!REMOTE||psaTeamRealtime)return;
+  if(!REMOTE||!window.PSA_AUTH_USER_ID||psaTeamRealtime)return;
   psaTeamRealtime=sb.channel('psa-team-updates')
     .on('postgres_changes',{event:'*',schema:'public',table:'team_invites'},async(payload)=>{await loadTeamData().catch(console.warn);const row=payload.new;if(row&&row.status==='accepted'&&row.sender_id===teamCurrentUser?.id&&row.conversation_id){openTeamChat(row.conversation_id).catch(console.warn)}})
     .on('postgres_changes',{event:'*',schema:'public',table:'team_presence'},async()=>{await loadTeamData().catch(console.warn)})
@@ -968,6 +968,7 @@ async function loadRemoteAccount(userArg){
     .maybeSingle();
   if(walletError)console.warn('Không đọc được số dư ví:',walletError.message);
   psaUpdateIdentity(user,profile);
+  teamCurrentUser=user;
   if(REMOTE)sb.from('team_presence').upsert({user_id:user.id,last_seen_at:new Date().toISOString()},{onConflict:'user_id'}).then(({error})=>{if(error)console.warn('Không cập nhật trạng thái online:',error.message)});
   if(wallet && wallet.balance!==undefined){
     document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(wallet.balance||0).toLocaleString('vi-VN')+' ₫');
@@ -1030,7 +1031,7 @@ if(REMOTE){
   sb.auth.onAuthStateChange((event,session)=>{
     if(session?.user){
       // Defer async profile/database work outside the auth callback.
-      setTimeout(()=>{loadRemoteAccount(session.user).then(()=>{if($('#s-team').classList.contains('on'))loadTeamData().catch(console.warn)}).catch(err=>console.warn(err))},0);
+      setTimeout(()=>{loadRemoteAccount(session.user).then(()=>{startTeamRealtime();if($('#s-team').classList.contains('on'))loadTeamData().catch(console.warn)}).catch(err=>console.warn(err))},0);
     }else if(event==='SIGNED_OUT'){
       teamCurrentUser=null;teamProfiles=[];teamInvites=[];teamPresence={};stopTeamRealtime();
       psaSetAuthUI(null);
@@ -1208,7 +1209,6 @@ renderAccount(); updDot();
 renderShop(); renderChat(); renderTeam(); renderSupport(); renderReels();
 go((location.hash||'#shop').slice(1)||'shop');
 if(REMOTE){
-  startTeamRealtime();
   psaSetAuthUI(null);
   sb.auth.getSession().then(async({data,error})=>{
     if(error)console.warn('Không khôi phục được phiên đăng nhập:',error.message);
