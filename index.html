@@ -721,17 +721,27 @@ function openMenu(){
   const panel=document.getElementById('drawerPanel');
   const overlay=document.getElementById('drawer');
   if(!panel||!overlay)return;
+  const active=document.querySelector('.screen.on');
+  const current=active&&active.id?active.id.slice(2):'shop';
+  let html='';
   try{
-    const active=document.querySelector('.screen.on');
-    const current=active?.id?.replace('s-','')||'shop';
-    const profile=accCardHTML();
-    const sections=MENU.map(sec=>`<div class="msec">${sec.sec||''}</div>${sec.items.map(item=>`<button type="button" class="${current===item[0]?'cur':''}" data-go="${item[0]}"><span class="mico">${item[1].charAt(0)}</span><span>${item[1]}</span></button>`).join('')}`).join('');
-    panel.innerHTML=profile+sections;
-    panel.scrollTop=0;
+    const groups=Array.isArray(MENU)?MENU:[];
+    groups.forEach(function(group){
+      if(!group||!Array.isArray(group.items))return;
+      if(group.sec)html+='<div class="msec">'+String(group.sec)+'</div>';
+      group.items.forEach(function(item){
+        if(!Array.isArray(item)||item.length<2)return;
+        const id=String(item[0]),label=String(item[1]);
+        html+='<button type="button" class="'+(current===id?'cur':'')+'" data-go="'+id+'"><span class="mico">'+label.slice(0,1)+'</span><span>'+label+'</span></button>';
+      });
+    });
+    if(!html)throw new Error('Danh sách MENU rỗng hoặc sai cấu trúc');
+    panel.innerHTML=html;
   }catch(err){
-    console.error('PSA drawer render failed:',err);
-    panel.innerHTML='<div style="padding:24px;color:#F5F1E8"><b>Menu PSA</b><p>Không tải được danh sách. Vui lòng tải lại trang.</p></div>';
+    console.error('PSA menu error:',err);
+    panel.innerHTML='<div style="padding:24px;color:#F5F1E8"><b>Menu PSA</b><p>Không thể dựng danh sách menu: '+String(err&&err.message||err)+'</p></div>';
   }
+  panel.scrollTop=0;
   overlay.classList.add('on');
 }
 function closeMenu(){$('#drawer').classList.remove('on')}
