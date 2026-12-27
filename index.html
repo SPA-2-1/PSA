@@ -724,9 +724,9 @@ async function respondTeamInvite(id,accept){
 async function openTeamChat(roomId){
   if(!teamCurrentUser){const {data:{user}}=await sb.auth.getUser();teamCurrentUser=user}
   teamRoomId=roomId;const panel=$('#teamChatPanel');panel.hidden=false;
-  const {data:members,error:memberErr}=await sb.from('team_conversation_members').select('user_id').eq('conversation_id',roomId);
-  if(memberErr)throw memberErr;
-  const other=(members||[]).find(m=>m.user_id!==teamCurrentUser.id)?.user_id;
+  const {data:invite,error:inviteErr}=await sb.from('team_invites').select('sender_id,receiver_id').eq('conversation_id',roomId).maybeSingle();
+  if(inviteErr)throw inviteErr;
+  const other=invite?(invite.sender_id===teamCurrentUser.id?invite.receiver_id:invite.sender_id):null;
   const partner=teamProfileMap[other]||{};$('#teamChatTitle').textContent=partner.username||'Chat đội PSA';$('#teamChatSub').textContent='Trò chuyện riêng với đồng đội';
   const {data:messages,error}=await sb.from('team_messages').select('id,sender_id,content,created_at').eq('conversation_id',roomId).order('created_at',{ascending:true}).limit(100);
   if(error)throw error;renderTeamMessages(messages||[]);
@@ -748,7 +748,7 @@ async function sendTeamMessage(e){
   const {error}=await sb.from('team_messages').insert({conversation_id:teamRoomId,sender_id:teamCurrentUser.id,content});
   input.disabled=false;if(error){toast('Không gửi được tin nhắn.');return}input.value='';
 }
-setInterval(async()=>{if(REMOTE&&teamCurrentUser&&document.visibilityState==='visible'){await sb.from('team_presence').upsert({user_id:teamCurrentUser.id,last_seen_at:new Date().toISOString()},{onConflict:'user_id'})}},45000);
+setInterval(async()=>{if(REMOTE&&window.PSA_AUTH_USER_ID&&document.visibilityState==='visible'){await sb.from('team_presence').upsert({user_id:window.PSA_AUTH_USER_ID,last_seen_at:new Date().toISOString()},{onConflict:'user_id'})}},45000);
 function stopTeamRealtime(){if(psaTeamRealtime&&REMOTE)sb.removeChannel(psaTeamRealtime);if(teamChannel&&REMOTE)sb.removeChannel(teamChannel);if(teamMessageChannel&&REMOTE)sb.removeChannel(teamMessageChannel);psaTeamRealtime=null;teamChannel=null;teamMessageChannel=null}
 function renderSupport(){
   const topics=$('#topics');
@@ -800,6 +800,9 @@ document.addEventListener('click',e=>{
   if(t.dataset.go){go(t.dataset.go);return}
   if(t.dataset.chip!==undefined){$$('[data-chip]').forEach(b=>b.classList.toggle('dk',b===t));return}
   if(t.dataset.seg!==undefined){$$('[data-seg]').forEach(b=>b.classList.toggle('dk',b===t));return}
+  if(t.dataset.teamInvite!==undefined){sendTeamInvite(t.dataset.teamInvite);return}
+  if(t.dataset.teamRespond!==undefined){respondTeamInvite(t.dataset.teamRespond,t.dataset.accept==='true');return}
+  if(t.dataset.teamOpen){openTeamChat(t.dataset.teamOpen);return}
   if(t.dataset.inv!==undefined){const id=t.dataset.inv;invited[id]=!invited[id];if(invited[id])addXp(10);localStorage.setItem('psa_inv',JSON.stringify(invited));drawPlayers($('#teamQ').value);toast(invited[id]?'Đã gửi lời mời (lưu trên thiết bị)':'Đã hủy lời mời');return}
   if(t.hasAttribute('data-like')){liked=!liked;likeN+=liked?100:-100;renderReels();toast(liked?'Đã thích video':'Đã bỏ thích');return}
   if(t.hasAttribute('data-share')){if(navigator.share)navigator.share({title:'PSA Reels',text:'PHATS REELS'}).catch(()=>{});else toast('Đã sao chép liên kết');return}
@@ -963,6 +966,7 @@ async function loadRemoteAccount(userArg){
     .maybeSingle();
   if(walletError)console.warn('Không đọc được số dư ví:',walletError.message);
   psaUpdateIdentity(user,profile);
+  if(REMOTE)sb.from('team_presence').upsert({user_id:user.id,last_seen_at:new Date().toISOString()},{onConflict:'user_id'}).then(({error})=>{if(error)console.warn('Không cập nhật trạng thái online:',error.message)});
   if(wallet && wallet.balance!==undefined){
     document.querySelectorAll('[data-acc-balance]').forEach(e=>e.textContent=Number(wallet.balance||0).toLocaleString('vi-VN')+' ₫');
   }
