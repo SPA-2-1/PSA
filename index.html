@@ -209,6 +209,7 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
 .avimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .avinit{font-weight:800;color:var(--gold2);font-size:18px}
 .avpen{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:11px;background:var(--gg);color:#17120A;display:grid;place-items:center}
+.avpen{display:none}.psa-authenticated .avpen{display:grid}
 .pinfo{min-width:0;flex:1}
 .pname{font-weight:800;font-size:16px;display:flex;align-items:center;gap:6px;color:var(--ink)}
 .vtick{color:var(--gold);font-size:14px}
@@ -625,7 +626,7 @@ function psaUpdateIdentity(user, profile){
     const im=w.querySelector('.avimg'),ini=w.querySelector('.avinit');
     if(!im||!ini)return;
     if(avatar){im.src=avatar;im.hidden=false;ini.hidden=true}
-    else{im.removeAttribute('src');im.hidden=true;ini.hidden=false;ini.textContent=initialsOf(name)}
+    else{im.removeAttribute('src');im.hidden=true;ini.hidden=false;ini.textContent=signedIn?initialsOf(name):'P'}
   });
   psaSetAuthUI(user);
 }
