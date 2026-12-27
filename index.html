@@ -19,7 +19,9 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 'Be Viet
 button,input,select,textarea{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
 input::placeholder,textarea::placeholder{color:var(--mut)}
-#app{max-width:430px;margin:0 auto;padding:0 16px 104px;min-height:100vh;position:relative;overflow:hidden}
+#app{max-width:430px;margin:0 auto;padding:0 16px 104px;min-height:0;position:relative;overflow:visible}
+body.psa-shop-active #app{min-height:100vh;overflow:hidden}
+body:not(.psa-shop-active) #app{padding-bottom:0}
 .screen{display:none;padding:0 0 12px}
 .screen.on{display:block}
 
@@ -625,6 +627,7 @@ function renderTabs(){
 
 /* navigation */
 function go(id){
+  document.body.classList.toggle('psa-shop-active',id==='shop');
   if(id==='admin'){ loadAdminDashboard(); }
   $$('.screen').forEach(x=>x.classList.remove('on'));
   const sec=document.getElementById('s-'+id);
