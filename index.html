@@ -287,7 +287,7 @@ input::placeholder,textarea::placeholder{color:var(--mut)}
 .team-panel{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
 .team-panel-title{font-size:15px;font-weight:800;margin-bottom:10px;color:var(--gold2)}
 .team-empty{font-size:12px;color:var(--mut);margin:6px 0}
-.team-user{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(217,182,92,.1)}
+.team-user{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(217,182,92,.1)}
 .team-user .av{width:46px;height:46px;border-radius:50%;overflow:hidden}
 .team-user .av img{width:100%;height:100%;object-fit:cover}
 .team-user-name{font-size:13px;font-weight:700;overflow-wrap:anywhere}
@@ -748,7 +748,8 @@ async function sendTeamMessage(e){
   const {error}=await sb.from('team_messages').insert({conversation_id:teamRoomId,sender_id:teamCurrentUser.id,content});
   input.disabled=false;if(error){toast('Không gửi được tin nhắn.');return}input.value='';
 }
-function stopTeamRealtime(){if(teamChannel&&REMOTE)sb.removeChannel(teamChannel);if(teamMessageChannel&&REMOTE)sb.removeChannel(teamMessageChannel);teamChannel=null;teamMessageChannel=null}
+setInterval(async()=>{if(REMOTE&&teamCurrentUser&&document.visibilityState==='visible'){await sb.from('team_presence').upsert({user_id:teamCurrentUser.id,last_seen_at:new Date().toISOString()},{onConflict:'user_id'})}},45000);
+function stopTeamRealtime(){if(psaTeamRealtime&&REMOTE)sb.removeChannel(psaTeamRealtime);if(teamChannel&&REMOTE)sb.removeChannel(teamChannel);if(teamMessageChannel&&REMOTE)sb.removeChannel(teamMessageChannel);psaTeamRealtime=null;teamChannel=null;teamMessageChannel=null}
 function renderSupport(){
   const topics=$('#topics');
   if(!topics)return; // Mục chủ đề hỗ trợ chưa có trong giao diện hiện tại.
@@ -777,6 +778,7 @@ function go(id){
   closeMenu();
   renderTabs();renderAccount();
   if(id==='chat'&&REMOTE)startWorldChat();
+  if(id==='team'&&REMOTE){startTeamRealtime();loadTeamData().catch(e=>{console.warn(e);toast('Chưa tải được danh sách đồng đội.')})}
   document.documentElement.scrollTop=0;document.body.scrollTop=0;
   history.replaceState(null,'','#'+id);
 }
@@ -813,7 +815,7 @@ let psaTeamRealtime=null;
 function startTeamRealtime(){
   if(!REMOTE||psaTeamRealtime)return;
   psaTeamRealtime=sb.channel('psa-team-updates')
-    .on('postgres_changes',{event:'*',schema:'public',table:'team_invites'},async()=>{await loadTeamData().catch(console.warn)})
+    .on('postgres_changes',{event:'*',schema:'public',table:'team_invites'},async(payload)=>{await loadTeamData().catch(console.warn);const row=payload.new;if(row&&row.status==='accepted'&&row.sender_id===teamCurrentUser?.id&&row.conversation_id){openTeamChat(row.conversation_id).catch(console.warn)}})
     .on('postgres_changes',{event:'*',schema:'public',table:'team_presence'},async()=>{await loadTeamData().catch(console.warn)})
     .subscribe();
 }
