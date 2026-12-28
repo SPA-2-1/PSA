@@ -1148,6 +1148,7 @@ async function psaLogout(){
   }
   localStorage.removeItem(SESS_KEY);
   localStorage.removeItem('psa_avatar');
+  localStorage.removeItem('psa_balance');
   psaSetAuthUI(null);
   window.PSA_AUTH_USER_EMAIL='';
   window.PSA_AUTH_USER_ID=null;
@@ -1174,6 +1175,9 @@ if(REMOTE){
       // Defer async profile/database work outside the auth callback.
       setTimeout(()=>{loadRemoteAccount(session.user).then(()=>{startTeamRealtime();if($('#s-team').classList.contains('on'))loadTeamData().catch(console.warn)}).catch(err=>console.warn(err))},0);
     }else if(event==='SIGNED_OUT'){
+      localStorage.removeItem('psa_balance');
+      window.PSA_AUTH_USER_EMAIL='';window.PSA_AUTH_USER_ID=null;window.PSA_AUTH_USER_NAME=null;window.PSA_AUTH_AVATAR=null;
+      renderAccount();
       teamCurrentUser=null;teamProfiles=[];teamInvites=[];teamPresence={};teamProfileMap={};teamRoomId=null;$('#teamChatPanel').hidden=true;$('#teamChatMessages').innerHTML='';stopTeamRealtime();
       psaSetAuthUI(null);
       stopWorldChat();chat.splice(0);renderChat();
@@ -1465,7 +1469,8 @@ function renderAccount(){
   $$('[data-acc-xp]').forEach(e=>e.textContent=`EXP ${xp%50} / 50`);
   $$('[data-acc-bar]').forEach(e=>e.style.width=pct+'%');
   $$('[data-acc-id]').forEach(e=>e.textContent=signedIn?acId():'');
-  $$('[data-acc-balance]').forEach(e=>e.textContent=vnd(localStorage.getItem('psa_balance')||0));
+  $('[data-acc-balance]').forEach(e=>e.textContent=signedIn?vnd(localStorage.getItem('psa_balance')||0):'Đăng nhập để xem số dư');
+  document.querySelectorAll('[data-go="topup"]').forEach(e=>{e.hidden=!signedIn;e.style.display=signedIn?'':'none'});
   $$('[data-av]').forEach(w=>{const im=w.querySelector('.avimg'),ini=w.querySelector('.avinit');if(!im||!ini)return;if(av){im.src=av;im.hidden=false;ini.hidden=true}else{im.removeAttribute('src');im.hidden=true;ini.hidden=false;ini.textContent=signedIn?initialsOf(name):'P'}});
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-av]')){const signedIn=REMOTE?!!window.PSA_AUTH_USER_ID:!!localStorage.getItem(SESS_KEY);if(!signedIn){go('login');return}$('#avFile').click()}if(e.target.closest('[data-acc-login]')&&!(REMOTE?!!window.PSA_AUTH_USER_ID:!!localStorage.getItem(SESS_KEY)))go('login')});
